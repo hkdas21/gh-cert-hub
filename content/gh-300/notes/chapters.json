@@ -1,0 +1,253 @@
+{
+  "chapters": [
+    {
+      "id": "d1",
+      "domain": "d1",
+      "title": "Use GitHub Copilot responsibly",
+      "file": "01-use-github-copilot-responsibly.md",
+      "summary": "Risks and limits of generative AI, the six responsible AI principles, harms and mitigations, and why every Copilot output needs human validation.",
+      "docs": [
+        {
+          "title": "Application card: GitHub Copilot inline suggestions",
+          "url": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions",
+          "note": "Limitations, evaluations, safety components and best practices"
+        },
+        {
+          "title": "Responsible AI with GitHub Copilot (Microsoft Learn)",
+          "url": "https://learn.microsoft.com/en-us/training/modules/responsible-ai-with-github-copilot/",
+          "note": "Mitigating AI risks; the six principles"
+        },
+        {
+          "title": "Prompt engineering: review Copilot's output",
+          "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering#review-copilots-output",
+          "note": "Validate AI output like a colleague's work"
+        },
+        {
+          "title": "GitHub Terms of Service, Section J (AI Features)",
+          "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#j-ai-features-training-and-your-data",
+          "note": "Output is as-is; you review, test and validate"
+        },
+        {
+          "title": "GitHub Copilot CLI: security considerations",
+          "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli#security-considerations",
+          "note": "Trusted directories, tool approvals, sandboxing"
+        },
+        {
+          "title": "Copilot on GitHub.com: limitations and compatibility",
+          "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github#copilot-limitations-and-compatibility",
+          "note": "Review and test agent output before production"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "domain": "d2",
+      "title": "Use GitHub Copilot features",
+      "file": "02-use-github-copilot-features.md",
+      "summary": "Plans, IDE surfaces, Copilot CLI, agent mode, MCP, subagents, the cloud agent, code review, Spaces, PR summaries, Chat commands, prompt files and organization governance.",
+      "docs": [
+        {
+          "title": "Plans for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/get-started/plans",
+          "note": "Free, Student, Pro, Pro+, Max, Business, Enterprise; AI credits"
+        },
+        {
+          "title": "Asking GitHub Copilot questions in your IDE",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/chat-in-ide",
+          "note": "Ask, plan, agent and edit modes; participants, slash commands, feedback"
+        },
+        {
+          "title": "GitHub Copilot CLI",
+          "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli",
+          "note": "Interactive vs programmatic, approval flags, customization"
+        },
+        {
+          "title": "Installing GitHub Copilot CLI",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli",
+          "note": "npm, WinGet, Homebrew, install script; PAT authentication"
+        },
+        {
+          "title": "Using subagents in your IDE",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-subagents",
+          "note": "Delegate tasks to an agent with its own context window"
+        },
+        {
+          "title": "GitHub Copilot code review",
+          "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review",
+          "note": "Automatic reviews, effort levels, excluded files"
+        },
+        {
+          "title": "Managing policies and features for Copilot in your organization",
+          "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies",
+          "note": "Policies, models, preview opt-in"
+        },
+        {
+          "title": "REST API endpoints for Copilot user management",
+          "url": "https://docs.github.com/en/rest/copilot/copilot-user-management",
+          "note": "Seats for users and teams, seat details"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "domain": "d3",
+      "title": "Understand GitHub Copilot data and architecture",
+      "file": "03-understand-copilot-data-and-architecture.md",
+      "summary": "How prompts are built, filtered and answered; what data is retained or used for training; the suggestion lifecycle; and the inherent limits of LLMs.",
+      "docs": [
+        {
+          "title": "Hosting of models for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting",
+          "note": "Providers, zero data retention, content filters on every request"
+        },
+        {
+          "title": "Application card: inline suggestions — performance",
+          "url": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions#6-performance",
+          "note": "Input processing → model → response → output formatting"
+        },
+        {
+          "title": "Introduction to prompt engineering with GitHub Copilot (Learn)",
+          "url": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/",
+          "note": "User prompt process flow, Copilot data, LLMs"
+        },
+        {
+          "title": "Model training opt-out for individual subscribers",
+          "url": "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies#model-training-and-improvements",
+          "note": "Business/Enterprise never used for training"
+        },
+        {
+          "title": "References to matching public code",
+          "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides#references-to-matching-public-code",
+          "note": "~150 characters compared; under 1% of suggestions match"
+        },
+        {
+          "title": "Content exclusion: data sent to GitHub",
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion#data-sent-to-github",
+          "note": "Only the repository URL is sent to fetch policy"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "domain": "d4",
+      "title": "Apply prompt engineering and context crafting",
+      "file": "04-prompt-engineering-and-context-crafting.md",
+      "summary": "Prompt structure, where Copilot gets context, zero-shot vs few-shot prompting, best practices, and managing chat history.",
+      "docs": [
+        {
+          "title": "Prompt engineering for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering",
+          "note": "General→specific, examples, break down, avoid ambiguity, history"
+        },
+        {
+          "title": "Custom instructions for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions",
+          "note": "Personal, repository, organization; precedence"
+        },
+        {
+          "title": "Prompt files for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-files",
+          "note": "Reusable .prompt.md templates invoked on demand"
+        },
+        {
+          "title": "GitHub Copilot Chat cheat sheet",
+          "url": "https://docs.github.com/en/copilot/reference/chat-cheat-sheet",
+          "note": "Slash commands, chat variables, participants"
+        },
+        {
+          "title": "Introduction to prompt engineering with GitHub Copilot (Learn)",
+          "url": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/",
+          "note": "The 4 Ss, role prompting, chat history"
+        },
+        {
+          "title": "Zero-shot and few-shot learning",
+          "url": "https://learn.microsoft.com/en-us/dotnet/ai/conceptual/zero-shot-learning",
+          "note": "Definitions, trade-offs and caveats"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "domain": "d5",
+      "title": "Improve developer productivity with GitHub Copilot",
+      "file": "05-improve-developer-productivity.md",
+      "summary": "Using Copilot to generate, refactor, document and modernize code, learn faster, create sample data, write tests with edge cases, and suggest security and performance fixes.",
+      "docs": [
+        {
+          "title": "Writing tests with GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/tutorials/write-tests",
+          "note": "Unit and integration tests, edge cases, exception handling"
+        },
+        {
+          "title": "GitHub Copilot Cookbook",
+          "url": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook",
+          "note": "Refactoring, testing, security and debugging recipes"
+        },
+        {
+          "title": "Translating code to a different programming language",
+          "url": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/translate-code",
+          "note": "Modernize legacy scripts"
+        },
+        {
+          "title": "Develop unit tests using GitHub Copilot tools (Learn)",
+          "url": "https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/",
+          "note": "Chat, plan and agent modes for testing"
+        },
+        {
+          "title": "Getting code suggestions in your IDE",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/get-ide-code-suggestions",
+          "note": "Comment-driven generation, alternatives, next edit suggestions"
+        },
+        {
+          "title": "GitHub Copilot Chat cheat sheet",
+          "url": "https://docs.github.com/en/copilot/reference/chat-cheat-sheet",
+          "note": "/explain, /fix, /tests, /doc, /optimize"
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "domain": "d6",
+      "title": "Configure privacy, content exclusions, and safeguards",
+      "file": "06-privacy-content-exclusions-and-safeguards.md",
+      "summary": "Configuring and testing content exclusions, their limits, output ownership, the public-code filter and code referencing, and troubleshooting.",
+      "docs": [
+        {
+          "title": "Content exclusion for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion",
+          "note": "Effects, who configures, per-tool support, limitations"
+        },
+        {
+          "title": "Excluding content from GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot",
+          "note": "Repository, organization and enterprise syntax; testing"
+        },
+        {
+          "title": "Suggestions matching public code (individual settings)",
+          "url": "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies#enabling-or-disabling-suggestions-matching-public-code",
+          "note": "Block vs Allow"
+        },
+        {
+          "title": "Finding public code that matches Copilot suggestions",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/find-matching-code",
+          "note": "Code references in IDE logs, Chat and agent logs"
+        },
+        {
+          "title": "GitHub Terms of Service, Section J (AI Features)",
+          "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#j-ai-features-training-and-your-data",
+          "note": "Ownership of Input and Output, disclaimers"
+        },
+        {
+          "title": "Troubleshooting common issues with GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/how-tos/troubleshoot-copilot/troubleshoot-common-issues",
+          "note": "Missing suggestions, exclusions not applied, rate limits"
+        },
+        {
+          "title": "Feature availability when Copilot policies conflict",
+          "url": "https://docs.github.com/en/copilot/reference/enterprise-administrators/policy-conflicts",
+          "note": "Public-code policy uses the most restrictive org"
+        }
+      ]
+    }
+  ]
+}

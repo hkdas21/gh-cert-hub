@@ -1,0 +1,955 @@
+{
+  "questions": [
+    {
+      "id": "gh200-q-001",
+      "domain": "d1",
+      "type": "single",
+      "stem": "You are adding a manual trigger to a deployment workflow. Operators must pick the target from a fixed list (`staging` or `production`) in the **Run workflow** form, and free-text values must not be possible. Which input definition should you use?",
+      "options": [
+        "`type: choice` with an `options` list containing `staging` and `production`",
+        "`type: string` with an `options` list containing `staging` and `production`",
+        "`type: boolean` with `default: staging`",
+        "`type: string` with `default: staging` and `required: true`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A `workflow_dispatch` input of `type: choice` renders a dropdown limited to the values in `options`, and the choice resolves to a string in the `inputs` context. The tempting distractor is `type: string` with `options`: `options` is valid **only** for `choice` inputs, and a workflow that defines `options` on any other type is invalid and fails to run. A plain string input with a default still accepts free text.",
+      "docs": [
+        {
+          "title": "Workflow syntax: on.workflow_dispatch.inputs",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onworkflow_dispatchinputs"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-002",
+      "domain": "d1",
+      "type": "multiple",
+      "stem": "A job named `build` computes a version string in one of its steps. A downstream job named `publish` must read that value. You will reference it in `publish` as `needs.build.outputs.version`. Which two changes must you make to the `build` job? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Give the step an `id` and append `version=<value>` to the file referenced by `$GITHUB_OUTPUT`",
+        "Declare `outputs:` on the `build` job that maps `version` to `${{ steps.<step_id>.outputs.version }}`",
+        "Append `version=<value>` to the file referenced by `$GITHUB_ENV`",
+        "Append `version=<value>` to the file referenced by `$GITHUB_STEP_SUMMARY`",
+        "Add `version` to a workflow-level `env:` map"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Data flows step → job → downstream job: a step writes `name=value` to `$GITHUB_OUTPUT` (the step needs an `id` so it can be referenced), the job maps that step output in `jobs.<job_id>.outputs`, and the dependent job reads it through the `needs` context. `$GITHUB_ENV` is tempting, but it only exposes the variable to later steps of the **same** job; it never crosses job boundaries.",
+      "docs": [
+        {
+          "title": "Workflow syntax: jobs.<job_id>.outputs",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idoutputs"
+        },
+        {
+          "title": "Workflow commands: setting an output parameter",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#setting-an-output-parameter"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-003",
+      "domain": "d1",
+      "type": "yesno",
+      "stem": "A workflow contains the following block. For each statement, select **Yes** if it is true; otherwise select **No**.",
+      "exhibit": {
+        "lang": "yaml",
+        "code": "concurrency:\n  group: ci-${{ github.ref }}\n  cancel-in-progress: true"
+      },
+      "statements": [
+        {
+          "text": "When a new run is queued while another run in the same group is already pending, the older pending run is canceled and replaced.",
+          "answer": true
+        },
+        {
+          "text": "With `cancel-in-progress: true`, a run that is already executing in the same group is canceled when a new run starts.",
+          "answer": true
+        },
+        {
+          "text": "The groups `CI-refs/heads/main` and `ci-refs/heads/main` are treated as two different concurrency groups.",
+          "answer": false
+        },
+        {
+          "text": "The `group` expression at the workflow level could reference `secrets.DEPLOY_KEY`.",
+          "answer": false
+        }
+      ],
+      "explanation": "By default, only one run can be pending in a group: an existing pending run is canceled and replaced by the newly queued one. `cancel-in-progress: true` additionally cancels the run that is currently executing. Concurrency group names are case insensitive, so the two groups in statement 3 are the same group. At the workflow level, the concurrency expression can only use the `github`, `inputs`, and `vars` contexts, so `secrets` is not allowed.",
+      "docs": [
+        {
+          "title": "Workflow syntax: concurrency",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#concurrency"
+        },
+        {
+          "title": "Contexts reference: context availability",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#context-availability"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-004",
+      "domain": "d1",
+      "type": "single",
+      "stem": "How many jobs does the following matrix create?",
+      "exhibit": {
+        "lang": "yaml",
+        "code": "jobs:\n  test:\n    runs-on: ${{ matrix.os }}\n    strategy:\n      matrix:\n        os: [ubuntu-latest, windows-latest]\n        node: [20, 22]\n        include:\n          - os: windows-latest\n            node: 20\n            experimental: true"
+      },
+      "options": [
+        "4",
+        "5",
+        "3",
+        "6"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The base matrix produces 2 × 2 = 4 combinations. An `include` entry is merged into every existing combination it can be added to **without overwriting** an original value; `{os: windows-latest, node: 20, experimental: true}` matches the existing windows-latest/20 combination, so it just adds `experimental: true` to that job. A new combination (the tempting answer of 5) is created only when an include entry cannot be added to any existing combination.",
+      "docs": [
+        {
+          "title": "Workflow syntax: matrix include",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstrategymatrixinclude"
+        },
+        {
+          "title": "Running variations of jobs: expanding configurations",
+          "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations#expanding-or-adding-matrix-configurations"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-005",
+      "domain": "d1",
+      "type": "dropdown",
+      "stem": "Complete the workflow so that the `notify` job runs after both `build` and `test` have finished, whether they succeeded or failed, but **not** when the workflow run is canceled.",
+      "exhibit": {
+        "lang": "yaml",
+        "code": "jobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - run: make build\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: make test\n  notify:\n    runs-on: ubuntu-latest\n    [[1]]: [build, test]\n    if: ${{ [[2]] }}\n    steps:\n      - run: ./scripts/notify.sh"
+      },
+      "blanks": [
+        {
+          "options": [
+            "needs",
+            "requires",
+            "depends-on"
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "always()",
+            "!cancelled()",
+            "success()",
+            "failure()"
+          ],
+          "answer": 1
+        }
+      ],
+      "explanation": "`needs` creates the dependency on both jobs. Without a status-check function, `if` implicitly applies `success()`, so `notify` would be skipped after a failure. `always()` is tempting, but it returns true even when the run is canceled; the docs recommend `!cancelled()` to run regardless of success or failure while still respecting cancellation.",
+      "docs": [
+        {
+          "title": "Workflow syntax: jobs.<job_id>.needs",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds"
+        },
+        {
+          "title": "Expressions: status check functions",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#status-check-functions"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-006",
+      "domain": "d1",
+      "type": "single",
+      "stem": "A job runs directly on an `ubuntu-latest` runner (no `container:` key) and defines the service container shown. Which host and port should the test step use to reach PostgreSQL?",
+      "exhibit": {
+        "lang": "yaml",
+        "code": "services:\n  postgres:\n    image: postgres\n    env:\n      POSTGRES_PASSWORD: postgres\n    options: >-\n      --health-cmd pg_isready\n      --health-interval 10s\n      --health-timeout 5s\n      --health-retries 5\n    ports:\n      - 5432:5432"
+      },
+      "options": [
+        "`localhost:5432`",
+        "`postgres:5432`",
+        "`postgres:49153`",
+        "`host.docker.internal:5432`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "When a job runs directly on the runner machine, you must map the service port to the Docker host and connect with `localhost` and the mapped host port (here 5432:5432). Using the service label `postgres` as a hostname is tempting, but that only works when the job itself runs in a container on the same Docker network.",
+      "docs": [
+        {
+          "title": "Workflow syntax: jobs.<job_id>.services",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idservices"
+        },
+        {
+          "title": "Creating PostgreSQL service containers",
+          "url": "https://docs.github.com/en/actions/tutorials/use-containerized-services/create-postgresql-service-containers#running-jobs-directly-on-the-runner-machine"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-007",
+      "domain": "d1",
+      "type": "single",
+      "stem": "You want each test job to publish a Markdown table of results on the workflow run summary page so reviewers do not need to open the logs. What should the test step write the Markdown to?",
+      "options": [
+        "The file referenced by `$GITHUB_STEP_SUMMARY`",
+        "The file referenced by `$GITHUB_OUTPUT`",
+        "The `::notice::` workflow command",
+        "An artifact named `summary`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Appending GitHub Flavored Markdown to `$GITHUB_STEP_SUMMARY` adds it to the job summary, and summaries from all steps are grouped and shown on the run summary page. `$GITHUB_OUTPUT` sets step outputs for other steps and jobs; it is not rendered. A `notice` creates an annotation, not a formatted summary, and an artifact must be downloaded.",
+      "docs": [
+        {
+          "title": "Workflow commands: adding a job summary",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#adding-a-job-summary"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-008",
+      "domain": "d2",
+      "type": "single",
+      "stem": "A scheduled workflow is calling an external service that is temporarily down. You must stop new runs for a few days without removing the workflow file or losing its run history. What should you do?",
+      "options": [
+        "Disable the workflow from the Actions tab (or with `gh workflow disable`)",
+        "Delete the workflow file from the default branch",
+        "Disable GitHub Actions for the entire repository",
+        "Add `if: false` to every job in the workflow"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Disabling a workflow stops it from being triggered without deleting the file, and you can re-enable it later from the UI, REST API, or GitHub CLI. Deleting the file is tempting but removes the definition from the repository and requires restoring it. Disabling Actions for the repository affects every workflow, and editing jobs with `if: false` still creates (skipped) runs and changes code.",
+      "docs": [
+        {
+          "title": "Disabling and enabling a workflow",
+          "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-009",
+      "domain": "d2",
+      "type": "single",
+      "stem": "A matrix workflow ran 6 jobs; 5 passed and the `windows-latest` job failed because of a transient network error. You want to repeat only the failed work and anything that depends on it. What should you do?",
+      "options": [
+        "Select **Re-run jobs** > **Re-run failed jobs** on the workflow run",
+        "Select **Re-run all jobs** on the workflow run",
+        "Push an empty commit to trigger a new run",
+        "Enable `ACTIONS_STEP_DEBUG` and wait for the next scheduled run"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Re-running failed jobs repeats only the failed jobs plus the jobs that depend on them; jobs that are not re-run keep their outputs from the previous attempt. **Re-run all jobs** works but wastes minutes on the five passing jobs. A new commit creates a brand-new run with a different SHA. Re-runs are available up to 30 days after the initial run.",
+      "docs": [
+        {
+          "title": "Re-running workflows and jobs: failed jobs",
+          "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs#re-running-failed-jobs-in-a-workflow"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-010",
+      "domain": "d2",
+      "type": "yesno",
+      "stem": "For each statement about workflow artifacts, select **Yes** if it is true; otherwise select **No**.",
+      "statements": [
+        {
+          "text": "By default, GitHub keeps workflow artifacts and logs for 90 days.",
+          "answer": true
+        },
+        {
+          "text": "The `retention-days` input of `actions/upload-artifact` can exceed the retention limit set for the repository or organization.",
+          "answer": false
+        },
+        {
+          "text": "`gh run download RUN_ID -n coverage` downloads only the artifact named `coverage` from that run.",
+          "answer": true
+        },
+        {
+          "text": "Deleting a workflow run also deletes the artifacts associated with that run.",
+          "answer": true
+        }
+      ],
+      "explanation": "Artifacts and logs are retained for 90 days by default (configurable per repository, organization, or enterprise). A per-artifact `retention-days` value can shorten retention but cannot exceed the configured limit. `gh run download` with `-n` downloads a specific artifact, and deleting a run deletes its artifacts from storage.",
+      "docs": [
+        {
+          "title": "Downloading workflow artifacts",
+          "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts"
+        },
+        {
+          "title": "Store and share data: custom retention period",
+          "url": "https://docs.github.com/en/actions/tutorials/store-and-share-data#configuring-a-custom-artifact-retention-period"
+        },
+        {
+          "title": "Workflow artifacts: deleted workflow runs",
+          "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts#artifacts-from-deleted-workflow-runs"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-011",
+      "domain": "d2",
+      "type": "single",
+      "stem": "A job fails intermittently and the default logs do not show enough detail. You want more verbose output from the steps on the next run. What should you configure in the repository?",
+      "options": [
+        "A secret or variable named `ACTIONS_STEP_DEBUG` set to `true`",
+        "A secret or variable named `ACTIONS_RUNNER_DEBUG` set to `true`",
+        "An environment variable `RUNNER_DEBUG: 1` in the workflow's `env` block",
+        "The `--verbose` flag on the `runs-on` key"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Step debug logging is enabled with `ACTIONS_STEP_DEBUG` = `true` (as a secret or variable; the secret wins if both exist), and it also reveals `::debug::` messages. `ACTIONS_RUNNER_DEBUG` is tempting, but it enables runner diagnostic logging (extra runner and worker process logs in the log archive), not step verbosity. `RUNNER_DEBUG` is set by GitHub when debug logging is on; you do not enable it yourself. You can also tick **Enable debug logging** when re-running.",
+      "docs": [
+        {
+          "title": "Enabling debug logging: step debug logging",
+          "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/enable-debug-logging#enabling-step-debug-logging"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-012",
+      "domain": "d2",
+      "type": "multiple",
+      "stem": "Your team is choosing between a reusable workflow and a composite action to share CI logic. Which two statements correctly describe a **reusable workflow**? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "It is called at the job level with `jobs.<job_id>.uses`",
+        "It can contain multiple jobs, each with its own `runs-on`",
+        "It is called from a step with `steps[*].uses`",
+        "It can be stored in a subdirectory such as `.github/workflows/shared/`",
+        "It automatically receives `env` variables defined at the caller's workflow level"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Reusable workflows run as jobs: you call them with `jobs.<job_id>.uses`, and they can define several jobs and runners. A composite action, by contrast, bundles steps and is called from a step with `uses`. Reusable workflows must live directly in `.github/workflows` (subdirectories are not supported), and workflow-level `env` from the caller is not propagated; pass inputs instead.",
+      "docs": [
+        {
+          "title": "Reuse workflows",
+          "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows#creating-a-reusable-workflow"
+        },
+        {
+          "title": "Reusing workflow configurations: limitations",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations#limitations-of-reusable-workflows"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-013",
+      "domain": "d2",
+      "type": "single",
+      "stem": "You want every repository in the `octo-org` organization to see a standardized CI workflow when developers click **New workflow** on the Actions tab. Where must you store the template files?",
+      "options": [
+        "In a `workflow-templates` directory of the organization's `.github` repository, with a matching `.properties.json` metadata file",
+        "In the `.github/workflows` directory of the organization's `.github` repository",
+        "In a `.github/workflow-templates` directory of each repository",
+        "In any repository, tagged with the topic `workflow-template`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Organization workflow templates live in the `workflow-templates` directory of the `.github` repository, and each `.yml` file needs a metadata file with the same name ending in `.properties.json` (`name` and `description` are required). Templates can use `$default-branch` as a placeholder. Files in `.github/workflows` of the `.github` repository are ordinary workflows for that repository, not templates.",
+      "docs": [
+        {
+          "title": "Creating workflow templates for your organization",
+          "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates"
+        },
+        {
+          "title": "Reusing workflow configurations: workflow templates",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations#workflow-templates"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-014",
+      "domain": "d2",
+      "type": "single",
+      "stem": "A workflow uses `on: pull_request` with no `types`. A reviewer adds a label to an open pull request, but no workflow run appears. Why?",
+      "options": [
+        "Without `types`, `pull_request` runs only for the `opened`, `synchronize`, and `reopened` activity types",
+        "Label events on pull requests are delivered only through `pull_request_target`",
+        "Workflows never run for pull requests that have labels",
+        "The workflow file must exist on the pull request's head branch only"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "By default a `pull_request` workflow runs only for `opened`, `synchronize`, and `reopened`. To react to labels, add `types: [labeled]` (plus any other types you need). `pull_request_target` uses the same default activity types, so switching triggers is not the fix, and it carries security risks.",
+      "docs": [
+        {
+          "title": "Events that trigger workflows: pull_request",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-015",
+      "domain": "d3",
+      "type": "single",
+      "stem": "You are writing the metadata file for a new custom action. Which keys are **required** in `action.yml`?",
+      "options": [
+        "`name`, `description`, and `runs`",
+        "`name`, `runs`, and `inputs`",
+        "`name`, `author`, and `runs`",
+        "`description`, `runs`, and `branding`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Every action metadata file (`action.yml` or `action.yaml`, with `action.yml` preferred) must define `name`, `description`, and `runs`. `inputs`, `outputs`, `author`, and `branding` are optional; `branding` only affects how the action appears in GitHub Marketplace.",
+      "docs": [
+        {
+          "title": "Metadata syntax reference",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-016",
+      "domain": "d3",
+      "type": "single",
+      "stem": "You must build an action that runs on Ubuntu, Windows, and macOS GitHub-hosted runners, starts as quickly as possible, and uses the Actions Toolkit to call the GitHub API. Which action type should you create?",
+      "options": [
+        "A JavaScript action",
+        "A Docker container action",
+        "A composite action that calls `docker run`",
+        "A reusable workflow"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "JavaScript actions run directly on the runner, execute faster than Docker container actions, work on all three operating systems when the code is pure JavaScript, and can use toolkit packages such as `@actions/core` and `@actions/github`. Docker container actions are tempting for a controlled environment, but they are slower to start and run only on Linux runners. A reusable workflow is not an action and cannot be used as a step.",
+      "docs": [
+        {
+          "title": "About custom actions: types of actions",
+          "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/custom-actions#types-of-actions"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-017",
+      "domain": "d3",
+      "type": "yesno",
+      "stem": "For each statement about composite actions, select **Yes** if it is true; otherwise select **No**.",
+      "statements": [
+        {
+          "text": "Every `run` step in a composite action must specify `shell`.",
+          "answer": true
+        },
+        {
+          "text": "A composite action automatically receives each input as an `INPUT_<NAME>` environment variable.",
+          "answer": false
+        },
+        {
+          "text": "A composite action can read repository secrets directly through the `secrets` context.",
+          "answer": false
+        },
+        {
+          "text": "Each composite action output must define a `value`, for example mapped from a step output.",
+          "answer": true
+        }
+      ],
+      "explanation": "In `runs.steps`, `shell` is required whenever `run` is set. Composite actions do not get `INPUT_<NAME>` variables automatically; use the `inputs` context instead. The `secrets` context is not available to composite actions for security reasons, so secrets must be passed in explicitly as inputs. Composite outputs need `value`, typically `${{ steps.<id>.outputs.<name> }}`.",
+      "docs": [
+        {
+          "title": "Metadata syntax: runs for composite actions",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax#runs-for-composite-actions"
+        },
+        {
+          "title": "Contexts reference: secrets context",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#secrets-context"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-018",
+      "domain": "d3",
+      "type": "single",
+      "stem": "You maintain a public action. Most users reference it as `octo-org/lint-action@v1`. You have just released a backward-compatible fix as `v1.4.2`. What should you do so that those users get the fix?",
+      "options": [
+        "Move the `v1` tag to point to the commit of the `v1.4.2` release",
+        "Create a new major version tag `v2`",
+        "Ask users to reference the default branch instead",
+        "Delete the `v1.4.1` release so that `v1` resolves to the newest code"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "With tag-based release management, you create a semantic version release (for example `v1.4.2`) and then move the major version tag (`v1`) to the same Git ref. Introduce `v2` only for breaking changes, such as changing inputs. Pointing users at the default branch is discouraged because it may contain unstable code.",
+      "docs": [
+        {
+          "title": "Managing custom actions: using tags for release management",
+          "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/manage-custom-actions#using-tags-for-release-management"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-019",
+      "domain": "d3",
+      "type": "single",
+      "stem": "You try to publish an action to GitHub Marketplace, but the release page does not offer the option. The public repository contains two actions in `actions/scan/action.yml` and `actions/report/action.yml`, and no metadata file at the root. What should you do?",
+      "options": [
+        "Move each action into its own public repository with a single `action.yml` at the repository root",
+        "Rename both files to `action.yaml`",
+        "Make the repository private and enable GitHub Advanced Security",
+        "Add a `branding` section to both metadata files"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Marketplace listing requires a public repository with a single action metadata file at the root; metadata files in subfolders are not listed automatically. Other requirements include a unique action name and accepting the Marketplace Developer Agreement. `branding` only customizes the badge, and the `.yaml` extension does not change listing rules.",
+      "docs": [
+        {
+          "title": "Publishing actions in GitHub Marketplace",
+          "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-020",
+      "domain": "d3",
+      "type": "dropdown",
+      "stem": "Complete the metadata for a JavaScript action whose source in `src/index.js` is bundled with its dependencies into a single file by a tool such as rollup or `@vercel/ncc`.",
+      "exhibit": {
+        "lang": "yaml",
+        "code": "name: 'Hello World'\ndescription: 'Greet someone and record the time'\ninputs:\n  who-to-greet:\n    description: 'Who to greet'\n    required: true\n    default: 'World'\noutputs:\n  time:\n    description: 'The time we greeted you'\nruns:\n  using: [[1]]\n  main: [[2]]"
+      },
+      "blanks": [
+        {
+          "options": [
+            "'node24'",
+            "'javascript'",
+            "'node'"
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "'dist/index.js'",
+            "'src/index.js'",
+            "'package.json'"
+          ],
+          "answer": 0
+        }
+      ],
+      "explanation": "`runs.using` names the Node.js runtime (`node24` or `node20`), and `runs.main` points to the file the runtime executes. Because GitHub downloads the action and runs it as a complete package, you should run the bundled `dist/index.js` (which contains the dependencies) rather than `src/index.js`, and avoid committing `node_modules`.",
+      "docs": [
+        {
+          "title": "Metadata syntax: runs for JavaScript actions",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax#runs-for-javascript-actions"
+        },
+        {
+          "title": "Creating a JavaScript action: commit, tag, and push",
+          "url": "https://docs.github.com/en/actions/tutorials/create-actions/create-a-javascript-action#commit-tag-and-push-your-action"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-021",
+      "domain": "d3",
+      "type": "single",
+      "stem": "Your JavaScript action starts a background process in its `main` script. The action's `post` script must stop that process by using its process ID. How should the `main` script pass the PID to the `post` script?",
+      "options": [
+        "Append `pid=<value>` to the file referenced by `GITHUB_STATE`, and read `STATE_pid` in the `post` script",
+        "Append `pid=<value>` to the file referenced by `GITHUB_OUTPUT`",
+        "Append the PID to the file referenced by `GITHUB_PATH`",
+        "Write the PID to the job summary with `GITHUB_STEP_SUMMARY`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`GITHUB_STATE` exists for sharing values between an action's `pre:`, `main:`, and `post:` scripts; the value is exposed as an environment variable with the `STATE_` prefix, and only to the action that wrote it. `GITHUB_OUTPUT` sets step outputs for later steps in the workflow, not for the action's own post script, and `GITHUB_PATH` only prepends directories to `PATH`.",
+      "docs": [
+        {
+          "title": "Workflow commands: sending values to the pre and post actions",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#sending-values-to-the-pre-and-post-actions"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-022",
+      "domain": "d4",
+      "type": "single",
+      "stem": "Your organization has 200 repositories. A database password must be available to the workflows of only three of them, and you want to manage the value in one place. What should you create?",
+      "options": [
+        "An organization secret with repository access set to **Selected repositories**",
+        "A repository secret in each of the three repositories",
+        "An organization variable with visibility set to **Private repositories**",
+        "An organization secret with repository access set to **Private repositories**"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Organization secrets are shared from one place, and a repository access policy can grant access to all repositories, only private repositories, or a selected list. Restricting to three specific repositories requires **Selected repositories**. Separate repository secrets work but must be updated three times, and variables are not encrypted, so they are not suitable for passwords.",
+      "docs": [
+        {
+          "title": "Secrets: organization-level secrets",
+          "url": "https://docs.github.com/en/actions/concepts/security/secrets#organization-level-secrets"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-023",
+      "domain": "d4",
+      "type": "single",
+      "stem": "A secret named `API_KEY` exists at the organization level, at the repository level, and in the repository's `production` environment. A job that sets `environment: production` reads `${{ secrets.API_KEY }}`. Which value does it receive?",
+      "options": [
+        "The `production` environment secret",
+        "The repository secret",
+        "The organization secret",
+        "The workflow fails because the name is ambiguous"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "When a secret with the same name exists at multiple levels, the lowest level takes precedence: environment over repository over organization. The environment secret is available because the job references that environment (and, if the environment requires reviewers, only after approval).",
+      "docs": [
+        {
+          "title": "Secrets reference: naming your secrets",
+          "url": "https://docs.github.com/en/actions/reference/security/secrets#naming-your-secrets"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-024",
+      "domain": "d4",
+      "type": "multiple",
+      "stem": "Your GitHub Enterprise Cloud organization enables an IP allow list. Workflows must still be able to access the organization's private repositories. Which two types of runners can you use? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Self-hosted runners whose IP addresses are added to the allow list",
+        "GitHub-hosted larger runners configured with static IP address ranges that are added to the allow list",
+        "Standard GitHub-hosted runners, after adding all ranges from the `actions` key of the `/meta` API",
+        "Standard GitHub-hosted runners using the `ubuntu-slim` label",
+        "Any runner, because the GITHUB_TOKEN is exempt from IP allow lists"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "If you use an IP allow list with GitHub Actions, you must use self-hosted runners or GitHub-hosted larger runners with static IP ranges, and add their addresses to the list. The `/meta` ranges are not dedicated to GitHub Actions, so GitHub recommends against allowlisting them. The GITHUB_TOKEN is explicitly subject to IP allow lists.",
+      "docs": [
+        {
+          "title": "Managing allowed IP addresses: using GitHub Actions with an IP allow list",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/managing-allowed-ip-addresses-for-your-organization#using-github-actions-with-an-ip-allow-list"
+        },
+        {
+          "title": "GitHub-hosted runners reference: IP addresses",
+          "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners#ip-addresses"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-025",
+      "domain": "d4",
+      "type": "yesno",
+      "stem": "For each statement about self-hosted runner groups in an organization, select **Yes** if it is true; otherwise select **No**.",
+      "statements": [
+        {
+          "text": "Every organization has a single default runner group.",
+          "answer": true
+        },
+        {
+          "text": "A runner registered without specifying a group is added to the default group.",
+          "answer": true
+        },
+        {
+          "text": "By default, public repositories can use runners in a newly created runner group.",
+          "answer": false
+        },
+        {
+          "text": "You can remove a runner group while it still contains runners.",
+          "answer": false
+        }
+      ],
+      "explanation": "All organizations have one default runner group, and runners registered without `--runnergroup` land there. By default, only private repositories can access runners in a runner group (you can override this, but self-hosted runners are not recommended for public repositories). Before you remove a group, you must move or remove all of its runners.",
+      "docs": [
+        {
+          "title": "Managing access to self-hosted runners using groups",
+          "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-026",
+      "domain": "d4",
+      "type": "single",
+      "stem": "A self-hosted runner shows the status **Offline**. You want to test whether the machine can reach all the GitHub network services that the runner needs. Which command should you run on the machine?",
+      "options": [
+        "`./config.sh --check --url <URL> --pat <token>`",
+        "`./run.sh --once`",
+        "`./svc.sh install`",
+        "`./config.sh --ephemeral`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The configuration script's `--check` mode tests each required service and prints PASS or FAIL, writing details to log files in the `_diag` directory. An **Offline** runner may be powered off, may not be running the runner application, or may be unable to communicate with GitHub (it needs outbound HTTPS on port 443). `--ephemeral` registers a single-job runner and does not diagnose connectivity.",
+      "docs": [
+        {
+          "title": "Monitoring and troubleshooting self-hosted runners: network connectivity",
+          "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot#checking-self-hosted-runner-network-connectivity"
+        },
+        {
+          "title": "Self-hosted runners reference: communication requirements",
+          "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners#requirements-for-communication-with-github"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-027",
+      "domain": "d4",
+      "type": "single",
+      "stem": "A build succeeded last week but now fails with a different compiler version on `ubuntu-latest`. You need to find out exactly which software was preinstalled on the runner that ran the job. Where should you look?",
+      "options": [
+        "In the job log, expand **Set up job** > **Runner Image** and open the **Included Software** link",
+        "In the repository's **Settings > Actions > Runners** page",
+        "In the `RUNNER_TOOL_CACHE` directory listing printed by default at the end of each job",
+        "In the organization's audit log"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Workflow logs link to the preinstalled tools of the exact image that ran the job: expand **Set up job**, then **Runner Image**, and follow **Included Software**. GitHub-owned images are updated weekly, which explains drift; GitHub recommends setup actions (for example `actions/setup-node`) to pin tool versions. The other locations do not list image contents.",
+      "docs": [
+        {
+          "title": "GitHub-hosted runners: preinstalled software",
+          "url": "https://docs.github.com/en/actions/concepts/runners/github-hosted-runners#preinstalled-software-for-github-owned-images"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-028",
+      "domain": "d4",
+      "type": "dropdown",
+      "stem": "Your organization uses the policy **Allow OWNER, and select non-OWNER, actions and reusable workflows**. Complete the allow list so that every action and reusable workflow from the `octo-tools` organization is allowed **except** the action `octo-tools/legacy-scan`.",
+      "exhibit": {
+        "lang": "text",
+        "code": "Allow or block specified actions and reusable workflows:\n[[1]], [[2]]"
+      },
+      "blanks": [
+        {
+          "options": [
+            "octo-tools/*",
+            "octo-tools",
+            "*"
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "!octo-tools/legacy-scan@*",
+            "-octo-tools/legacy-scan",
+            "deny:octo-tools/legacy-scan"
+          ],
+          "answer": 0
+        }
+      ],
+      "explanation": "Patterns use `OWNER/REPOSITORY@REF` syntax with `*` wildcards, are separated by commas, and the `!` prefix blocks a pattern. `octo-tools/*, !octo-tools/legacy-scan@*` allows the whole organization except one action. Using `*` as the first entry would allow every action from every owner, which is broader than required.",
+      "docs": [
+        {
+          "title": "Disabling or limiting GitHub Actions: allowing select actions and reusable workflows",
+          "url": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization#allowing-select-actions-and-reusable-workflows-to-run"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-029",
+      "domain": "d5",
+      "type": "single",
+      "stem": "A security review flags the step shown below as vulnerable to script injection. Which change best mitigates the risk while keeping the inline script?",
+      "exhibit": {
+        "lang": "yaml",
+        "code": "- name: Check PR title\n  run: |\n    title=\"${{ github.event.pull_request.title }}\"\n    if [[ $title =~ ^octocat ]]; then\n      echo \"PR title starts with 'octocat'\"\n    fi"
+      },
+      "options": [
+        "Pass the title through an intermediate environment variable (`env: TITLE: ${{ github.event.pull_request.title }}`) and use `\"$TITLE\"` in the script",
+        "Wrap the expression in single quotes: `title='${{ github.event.pull_request.title }}'`",
+        "Mask the title with `::add-mask::` before the comparison",
+        "Move the expression into the step's `name` field"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Expressions in `run` are substituted into the generated shell script before it executes, so a crafted title such as `a\"; ls $GITHUB_WORKSPACE\"` becomes code. Storing the value in an environment variable keeps it in memory as data instead of script text. Changing the quoting is tempting but still lets an attacker break out with a matching quote, and masking only hides output.",
+      "docs": [
+        {
+          "title": "Script injections",
+          "url": "https://docs.github.com/en/actions/concepts/security/script-injections"
+        },
+        {
+          "title": "Secure use reference: mitigating script injection",
+          "url": "https://docs.github.com/en/actions/reference/security/secure-use#good-practices-for-mitigating-script-injection-attacks"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-030",
+      "domain": "d5",
+      "type": "single",
+      "stem": "A deployment job uses `azure/login` with OpenID Connect instead of a stored client secret. The login step fails because no token can be requested from GitHub's OIDC provider. Which permission must you grant the job?",
+      "options": [
+        "`id-token: write`",
+        "`contents: write`",
+        "`deployments: write`",
+        "`actions: read`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Requesting a GitHub OIDC token (JWT) requires `id-token: write`. This permission does not let the workflow modify repository resources; it only allows the job to fetch and use the token, which the cloud provider exchanges for a short-lived access token. Remember that specifying any permission sets the unspecified ones to `none`, so also keep `contents: read` if the job checks out code.",
+      "docs": [
+        {
+          "title": "Configuring OpenID Connect in Azure: adding permissions settings",
+          "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-azure#adding-permissions-settings"
+        },
+        {
+          "title": "Workflow syntax: permissions",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-031",
+      "domain": "d5",
+      "type": "yesno",
+      "stem": "For each statement about the GITHUB_TOKEN, select **Yes** if it is true; otherwise select **No**.",
+      "statements": [
+        {
+          "text": "GitHub creates a unique GITHUB_TOKEN at the start of each workflow job.",
+          "answer": true
+        },
+        {
+          "text": "A commit pushed with the GITHUB_TOKEN triggers workflows that use `on: push`.",
+          "answer": false
+        },
+        {
+          "text": "If a workflow sets `permissions: contents: read`, every permission that is not listed is set to `none`.",
+          "answer": true
+        },
+        {
+          "text": "By default, workflows triggered by pull requests from forks receive a read-only GITHUB_TOKEN.",
+          "answer": true
+        }
+      ],
+      "explanation": "The GITHUB_TOKEN is a GitHub App installation token created per job; it expires when the job finishes (or at its maximum lifetime). Events it triggers do not create new runs, except `workflow_dispatch` and `repository_dispatch`, to prevent recursion. Specifying any permission sets the rest to `none`. Fork pull requests get a read-only token unless an admin enables sending write tokens.",
+      "docs": [
+        {
+          "title": "GITHUB_TOKEN",
+          "url": "https://docs.github.com/en/actions/concepts/security/github_token"
+        },
+        {
+          "title": "Workflow syntax: permissions",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-032",
+      "domain": "d5",
+      "type": "single",
+      "stem": "You add a third-party Marketplace action to a production workflow and want the reference that best protects you if the action's repository is compromised. Which reference should you use?",
+      "options": [
+        "`uses: example-org/deploy-action@<full-length commit SHA>`",
+        "`uses: example-org/deploy-action@v3`",
+        "`uses: example-org/deploy-action@v3.2.1`",
+        "`uses: example-org/deploy-action@<7-character short SHA>`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Pinning to a full-length commit SHA is the most reliable immutable reference for repositories that are not using a dependency lockfile: an attacker would need a SHA-1 collision to change the code. Tags (major or full semantic version) can be moved or deleted if someone gains access to the action's repository. Abbreviated SHAs are not an option either: the docs require the full SHA value. Verify that the SHA comes from the action's repository, not a fork.",
+      "docs": [
+        {
+          "title": "Secure use reference: using third-party actions",
+          "url": "https://docs.github.com/en/actions/reference/security/secure-use#using-third-party-actions"
+        },
+        {
+          "title": "Managing custom actions: using a commit's SHA",
+          "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/manage-custom-actions#using-a-commits-sha-for-release-management"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-033",
+      "domain": "d5",
+      "type": "single",
+      "stem": "A workflow builds a binary and must generate a build provenance attestation with `actions/attest`. Which `permissions` block should the job use?",
+      "options": [
+        "`id-token: write`, `contents: read`, and `attestations: write`",
+        "`contents: write` and `packages: write`",
+        "`attestations: read` and `id-token: read`",
+        "`write-all`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Attesting a binary requires `id-token: write` (to obtain the OIDC token that establishes provenance), `attestations: write` (to store the attestation), and `contents: read`. For container images you also add `packages: write`. `id-token` supports only `write` or `none`, so `id-token: read` is invalid, and `write-all` violates least privilege.",
+      "docs": [
+        {
+          "title": "Using artifact attestations: build provenance for binaries",
+          "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations#generating-build-provenance-for-binaries"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-034",
+      "domain": "d5",
+      "type": "multiple",
+      "stem": "Deployments to the `production` environment must come only from the `main` branch and must be approved by a member of the release-managers team. Which two environment settings should you configure? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Required reviewers that include the release-managers team",
+        "Deployment branches and tags limited to selected branches matching `main`",
+        "A wait timer of 60 minutes",
+        "An environment variable named `BRANCH` with the value `main`",
+        "Allow administrators to bypass configured protection rules"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Required reviewers pause a job that references the environment until one listed person or team approves, and deployment branch and tag rules restrict which refs can deploy (matched against `GITHUB_REF`). A wait timer only delays the job, a variable does not enforce anything, and allowing administrator bypass weakens the protection.",
+      "docs": [
+        {
+          "title": "Deployments and environments: deployment protection rules",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments#deployment-protection-rules"
+        }
+      ]
+    },
+    {
+      "id": "gh200-q-035",
+      "domain": "d5",
+      "type": "single",
+      "stem": "Every job in a Node.js workflow spends several minutes downloading the same npm packages, and `package-lock.json` rarely changes. Which change best reduces run time?",
+      "options": [
+        "Cache `~/.npm` with `actions/cache`, using a key that includes `hashFiles('**/package-lock.json')`",
+        "Upload `node_modules` as an artifact in each run and download it in the next run",
+        "Increase `timeout-minutes` for each job",
+        "Set `max-parallel: 1` on the matrix"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Caching is meant for files that change rarely between runs, such as downloaded dependencies; keying on the lockfile hash creates a new cache automatically when dependencies change. Artifacts are tempting, but they are designed to keep job outputs and share files within a run, not to speed up later runs. The other options do not reduce download time.",
+      "docs": [
+        {
+          "title": "Workflow artifacts: artifacts versus dependency caching",
+          "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts#artifacts-versus-dependency-caching"
+        },
+        {
+          "title": "Dependency caching reference: cache keys",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#using-contexts-to-create-cache-keys"
+        }
+      ]
+    }
+  ]
+}

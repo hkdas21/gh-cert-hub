@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate content, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Validate study content (schema + official-docs guardrails)
+        run: npm run validate
+      - name: Unit tests (exam scoring engine)
+        run: npm test
+      - name: Build static site
+        run: npm run build
+      - name: Upload site preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-dist
+          path: dist
+          retention-days: 7
+          include-hidden-files: true
+      - name: Summary
+        run: |
+          {
+            echo "### Study hub build"
+            echo ""
+            node scripts/validate-content.mjs | sed -n '/Summary/,$p'
+          } >> "$GITHUB_STEP_SUMMARY"

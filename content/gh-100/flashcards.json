@@ -1,0 +1,484 @@
+{
+  "cards": [
+    {
+      "id": "gh100-fc-001",
+      "domain": "d1",
+      "front": "Which enterprise type lets your IdP create, update and disable GitHub accounts and blocks public repositories?",
+      "back": "**Enterprise Managed Users (EMU).** The IdP provisions managed user accounts via SCIM, and those accounts can't create public content or collaborate outside the enterprise.",
+      "docs": {
+        "title": "About Enterprise Managed Users",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/enterprise-managed-users"
+      }
+    },
+    {
+      "id": "gh100-fc-002",
+      "domain": "d1",
+      "front": "OIDC SSO with Conditional Access Policy (CAP) support: which IdP and what is enforced?",
+      "back": "**Microsoft Entra ID only**, for EMU enterprises. GitHub enforces the CAP's **IP conditions**, not device-compliance conditions. MFA applies only at IdP sign-in.",
+      "docs": {
+        "title": "About support for your IdP's Conditional Access Policy",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/configuring-authentication-for-enterprise-managed-users/about-support-for-your-idps-conditional-access-policy"
+      }
+    },
+    {
+      "id": "gh100-fc-003",
+      "domain": "d1",
+      "front": "Can an enterprise with personal accounts configure SCIM at the enterprise level?",
+      "back": "No. Enterprise-level SCIM needs EMU. With personal accounts, configure **SAML at the organization level** and use org-level SCIM.",
+      "docs": {
+        "title": "About SAML for enterprise IAM",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/understanding-iam-for-enterprises/about-saml-for-enterprise-iam"
+      }
+    },
+    {
+      "id": "gh100-fc-004",
+      "domain": "d1",
+      "front": "An org uses SAML SSO without SCIM. A user is removed from the IdP. What happens on GitHub?",
+      "back": "Nothing automatic. The user stays an org member and authorized tokens keep working until an owner **removes them manually**. Only SCIM gives automatic deprovisioning.",
+      "docs": {
+        "title": "About SCIM for organizations",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-saml-single-sign-on-for-your-organization/about-scim-for-organizations"
+      }
+    },
+    {
+      "id": "gh100-fc-005",
+      "domain": "d1",
+      "front": "Enterprise owner requires 2FA. What happens to outside collaborators without 2FA?",
+      "back": "They're **removed** from the orgs and lose access, including their forks of private repos. They can be reinstated if they enable 2FA within three months. The policy isn't available for EMU.",
+      "docs": {
+        "title": "Requiring 2FA for organizations in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-security-settings-in-your-enterprise#requiring-two-factor-authentication-for-organizations-in-your-enterprise"
+      }
+    },
+    {
+      "id": "gh100-fc-006",
+      "domain": "d1",
+      "front": "Does team synchronization invite people who aren't org members?",
+      "back": "No. Team sync isn't a provisioning service, so it only adds **existing org members** to the linked team. It supports Entra ID and Okta. Disabling it doesn't remove anyone.",
+      "docs": {
+        "title": "Managing team synchronization for your organization",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-saml-single-sign-on-for-your-organization/managing-team-synchronization-for-your-organization"
+      }
+    },
+    {
+      "id": "gh100-fc-007",
+      "domain": "d1",
+      "front": "Custom repository roles: how many, and which base roles can they inherit?",
+      "back": "Up to **20** per organization (GitHub Enterprise Cloud). Each one inherits **Read, Triage, Write or Maintain** and adds permissions on top.",
+      "docs": {
+        "title": "About custom repository roles",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/about-custom-repository-roles"
+      }
+    },
+    {
+      "id": "gh100-fc-008",
+      "domain": "d1",
+      "front": "What does the organization **security manager** role grant?",
+      "back": "Permission to view security alerts and manage security-feature settings across the org, plus **read access to all repositories**. It doesn't make the holder an owner.",
+      "docs": {
+        "title": "Roles in an organization",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization"
+      }
+    },
+    {
+      "id": "gh100-fc-009",
+      "domain": "d1",
+      "front": "Name things enterprise teams currently can't do.",
+      "back": "They can't be **CODEOWNERS**, be nested or secret, or have team maintainers, and with personal accounts they can't use team sync. Limits: 2,500 teams per enterprise and 5,000 users per team.",
+      "docs": {
+        "title": "Teams in an enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-fundamentals/teams-in-an-enterprise"
+      }
+    },
+    {
+      "id": "gh100-fc-010",
+      "domain": "d1",
+      "front": "How does a **guest collaborator** differ from a regular enterprise member?",
+      "back": "The role exists only with EMU. Guests are IdP-provisioned but **can't see internal repositories** except in orgs where they're members. Regular members see internal repos across the enterprise.",
+      "docs": {
+        "title": "Abilities of roles in an enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-accounts-and-repositories/managing-roles-in-your-enterprise/abilities-of-roles"
+      }
+    },
+    {
+      "id": "gh100-fc-011",
+      "domain": "d2",
+      "front": "Who can open GitHub Support tickets for an enterprise by default?",
+      "back": "**Enterprise owners and billing managers.** Enterprise owners can grant support entitlements to members of their organizations.",
+      "docs": {
+        "title": "About GitHub Support",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/support/learning-about-github-support/about-github-support"
+      }
+    },
+    {
+      "id": "gh100-fc-012",
+      "domain": "d2",
+      "front": "Give examples of requests that fall outside GitHub Support's scope.",
+      "back": "Configuring your SAML IdP, third-party CI like Jenkins, writing CodeQL queries, cloud network or Kubernetes setup, preview features, and interpreting metered-billing trends.",
+      "docs": {
+        "title": "About GitHub Support",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/support/learning-about-github-support/about-github-support"
+      }
+    },
+    {
+      "id": "gh100-fc-013",
+      "domain": "d2",
+      "front": "GHES: support bundle vs extended support bundle?",
+      "back": "Standard: diagnostics plus logs from the last **2 days** (`ghe-support-bundle -o` or Management Console). Extended: **8 days**, **SSH only** (`ghe-support-bundle -o -x`).",
+      "docs": {
+        "title": "Providing data to GitHub Support",
+        "url": "https://docs.github.com/en/enterprise-server@latest/support/contacting-github-support/providing-data-to-github-support"
+      }
+    },
+    {
+      "id": "gh100-fc-014",
+      "domain": "d2",
+      "front": "How do you produce a GHES diagnostic file?",
+      "back": "Run `ghe-diagnostics` over SSH (port 122), or use Management Console → **Support → Download diagnostics info**. It's a plaintext summary of settings and environment.",
+      "docs": {
+        "title": "Providing data to GitHub Support",
+        "url": "https://docs.github.com/en/enterprise-server@latest/support/contacting-github-support/providing-data-to-github-support"
+      }
+    },
+    {
+      "id": "gh100-fc-015",
+      "domain": "d2",
+      "front": "GitHub Enterprise Cloud with data residency: identity model and regions?",
+      "back": "It **must use EMU**. The enterprise lives on a dedicated `SUBDOMAIN.ghe.com` in the EU, Australia, US or Japan, and public repositories aren't available.",
+      "docs": {
+        "title": "About GitHub Enterprise Cloud with data residency",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/about-github-enterprise-cloud-with-data-residency"
+      }
+    },
+    {
+      "id": "gh100-fc-016",
+      "domain": "d2",
+      "front": "A developer uses GHEC and two GHES instances. How many GitHub Enterprise licenses do they consume?",
+      "back": "**One**, as long as license usage is **synced** between environments. GitHub matches users across deployments by email address.",
+      "docs": {
+        "title": "Combined GitHub Enterprise cloud and server use",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/enterprise-billing/combined-enterprise-use"
+      }
+    },
+    {
+      "id": "gh100-fc-017",
+      "domain": "d2",
+      "front": "What are the two billing models for GitHub Enterprise licenses?",
+      "back": "**Usage-based (metered)**, the default for trials created on or after 1 August 2024, and **volume/subscription**, which continues until the agreement ends.",
+      "docs": {
+        "title": "Billing for GitHub Enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/enterprise-billing/billing-for-enterprises"
+      }
+    },
+    {
+      "id": "gh100-fc-018",
+      "domain": "d2",
+      "front": "Name people who don't consume a GHEC license.",
+      "back": "Billing managers, enterprise owners who aren't in any org, suspended managed users, the EMU setup user, unaffiliated users, and outside collaborators on public repos.",
+      "docs": {
+        "title": "People who consume a license in an organization",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/reference/github-license-users"
+      }
+    },
+    {
+      "id": "gh100-fc-019",
+      "domain": "d2",
+      "front": "Where can a CODEOWNERS file live, and which rule wins on conflicting patterns?",
+      "back": "`.github/`, the root, or `docs/`. GitHub uses the first one it finds in that order. Within the file, the **last matching pattern** wins, and owners need write access.",
+      "docs": {
+        "title": "About code owners",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners"
+      }
+    },
+    {
+      "id": "gh100-fc-020",
+      "domain": "d3",
+      "front": "An enterprise owner **enforces** a policy. Can an org owner change it?",
+      "back": "No. Enforced enterprise policies can't be overridden. To delegate, leave the policy unenforced so each org decides. By default no enterprise policies are enforced.",
+      "docs": {
+        "title": "Enterprise policies",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/security-and-compliance/enterprise-policies"
+      }
+    },
+    {
+      "id": "gh100-fc-021",
+      "domain": "d3",
+      "front": "Several rulesets target the same branch. Which wins, and what does *Evaluate* do?",
+      "back": "Rulesets have no priority. Rules are **aggregated** and the **most restrictive** one applies. *Evaluate* reports would-be violations (Rule Insights) without blocking.",
+      "docs": {
+        "title": "About rulesets",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets"
+      }
+    },
+    {
+      "id": "gh100-fc-022",
+      "domain": "d3",
+      "front": "How long does the enterprise audit log keep events?",
+      "back": "**180 days**, but Git events only **7 days**. Stream the log to a SIEM or storage to keep data longer.",
+      "docs": {
+        "title": "Audit log for an enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/security-and-compliance/audit-log-for-an-enterprise"
+      }
+    },
+    {
+      "id": "gh100-fc-023",
+      "domain": "d3",
+      "front": "Push protection bypass reasons and the alerts they create?",
+      "back": "*Used in tests* and *False positive* create a **closed** alert. *I'll fix it later* creates an **open** alert. Bypasses are audit-logged.",
+      "docs": {
+        "title": "Push protection",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/code-security/concepts/secret-security/push-protection"
+      }
+    },
+    {
+      "id": "gh100-fc-024",
+      "domain": "d3",
+      "front": "CodeQL **default setup** vs **advanced setup**?",
+      "back": "Default: no workflow file. GitHub runs it on push and PR to protected branches plus weekly, and you can enable it at scale with security configurations. Advanced: your own workflow, or the CodeQL CLI/SARIF from another CI.",
+      "docs": {
+        "title": "Code scanning setup types",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/code-security/concepts/code-scanning/setup-types"
+      }
+    },
+    {
+      "id": "gh100-fc-025",
+      "domain": "d3",
+      "front": "Dependabot security updates vs version updates?",
+      "back": "**Security updates** open a PR to the **minimum patched version** when an alert fires. **Version updates** keep dependencies current on a schedule set in `.github/dependabot.yml`.",
+      "docs": {
+        "title": "Dependabot security updates",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/code-security/concepts/supply-chain-security/dependabot-security-updates"
+      }
+    },
+    {
+      "id": "gh100-fc-026",
+      "domain": "d3",
+      "front": "First action when a real secret is committed?",
+      "back": "**Revoke it with the provider.** Deleting it in a new commit doesn't help. Then rotate the secret, check logs for misuse, and close the alert as revoked.",
+      "docs": {
+        "title": "Remediating a leaked secret",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret"
+      }
+    },
+    {
+      "id": "gh100-fc-027",
+      "domain": "d3",
+      "front": "Fine-grained PAT vs PAT (classic)?",
+      "back": "**Fine-grained:** one resource owner, selected repos, granular permissions, and org approval can be required. **Classic:** broad scopes over everything the user can reach, and it must be SSO-authorized.",
+      "docs": {
+        "title": "Managing your personal access tokens",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+      }
+    },
+    {
+      "id": "gh100-fc-028",
+      "domain": "d3",
+      "front": "REST rate limit for a GitHub App installed on a GHEC org vs a user token?",
+      "back": "The GitHub App installation gets **15,000 requests/hour** on Enterprise Cloud. A user (PAT) gets **5,000/hour**. `GITHUB_TOKEN` gets 1,000/hour per repo, or 15,000 for GHEC resources.",
+      "docs": {
+        "title": "Rate limits for the REST API",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/rest/using-the-rest-api/rate-limits-for-the-rest-api"
+      }
+    },
+    {
+      "id": "gh100-fc-029",
+      "domain": "d3",
+      "front": "What do OAuth app access restrictions do?",
+      "back": "They're on by default for new orgs. Members can't use OAuth apps against org data until an **owner approves** the app's request. GitHub Apps aren't governed by this policy.",
+      "docs": {
+        "title": "About OAuth app access restrictions",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions"
+      }
+    },
+    {
+      "id": "gh100-fc-030",
+      "domain": "d4",
+      "front": "How do you let every repo in the enterprise use an action stored in an internal repo?",
+      "back": "In that repo's **Settings → Actions → General → Access**, choose *Accessible from repositories in the ENTERPRISE enterprise*. Public repos still can't use it.",
+      "docs": {
+        "title": "Share actions and workflows with your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/reuse-automations/share-with-your-enterprise"
+      }
+    },
+    {
+      "id": "gh100-fc-031",
+      "domain": "d4",
+      "front": "Reusable workflow limits?",
+      "back": "Called at **job** level with `uses: owner/repo/.github/workflows/file.yml@ref`. Up to **10 levels** of nesting and **50 unique** reusable workflows per run. `secrets: inherit` works only within the same org or enterprise.",
+      "docs": {
+        "title": "Reuse workflows",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/reuse-automations/reuse-workflows"
+      }
+    },
+    {
+      "id": "gh100-fc-032",
+      "domain": "d4",
+      "front": "Why does the *enterprise only* allowed-actions policy break most workflows?",
+      "back": "It also blocks GitHub-authored actions such as `actions/checkout`. Choose *enterprise + selected non-enterprise* and allow GitHub-created actions, or list patterns.",
+      "docs": {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise#controlling-access-to-public-actions-and-reusable-workflows"
+      }
+    },
+    {
+      "id": "gh100-fc-033",
+      "domain": "d4",
+      "front": "Default `GITHUB_TOKEN` permissions for a new enterprise?",
+      "back": "**Read-only** (contents and packages) for enterprises and orgs created on or after 2 February 2023. Workflows request more with `permissions:`. Creating or approving PRs is off by default.",
+      "docs": {
+        "title": "Enforcing policies for GitHub Actions: workflow permissions",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise#workflow-permissions"
+      }
+    },
+    {
+      "id": "gh100-fc-034",
+      "domain": "d4",
+      "front": "Which GitHub-hosted runners support static IPs and Azure private networking?",
+      "back": "**Larger runners** on Linux or Windows (Team or Enterprise Cloud). Standard runners and macOS larger runners don't support them.",
+      "docs": {
+        "title": "Larger runners",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/concepts/runners/larger-runners"
+      }
+    },
+    {
+      "id": "gh100-fc-035",
+      "domain": "d4",
+      "front": "Azure private networking: which resource provider and subnet delegation?",
+      "back": "Register the **`GitHub.Network`** provider and delegate the subnet to **`GitHub.Network/networkSettings`**. Then add the network configuration in GitHub and attach it to a runner group.",
+      "docs": {
+        "title": "About Azure private networking for GitHub-hosted runners in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/configuring-settings/configuring-private-networking-for-hosted-compute-products/about-azure-private-networking-for-github-hosted-runners-in-your-enterprise"
+      }
+    },
+    {
+      "id": "gh100-fc-036",
+      "domain": "d4",
+      "front": "Runner groups: what can they restrict, and what about public repos?",
+      "back": "Groups limit which **orgs** (enterprise groups), **repos** and **workflows** can use their runners. By default, public repos can't use a group.",
+      "docs": {
+        "title": "Managing access to self-hosted runners using groups",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/manage-runners/self-hosted-runners/manage-access"
+      }
+    },
+    {
+      "id": "gh100-fc-037",
+      "domain": "d4",
+      "front": "A self-hosted runner is Offline. Which check and logs help?",
+      "back": "Run `./config.sh --check --url URL --pat TOKEN` to test connectivity to GitHub services. Read `_diag/Runner_*.log` for the app and `_diag/Worker_*.log` for each job.",
+      "docs": {
+        "title": "Monitoring and troubleshooting self-hosted runners",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+      }
+    },
+    {
+      "id": "gh100-fc-038",
+      "domain": "d4",
+      "front": "Same secret name at org, repo and environment level. Which wins?",
+      "back": "The **lowest level**: environment beats repository, which beats organization. Each secret can be up to 48 KB.",
+      "docs": {
+        "title": "Secrets reference: naming your secrets",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/reference/security/secrets#naming-your-secrets"
+      }
+    },
+    {
+      "id": "gh100-fc-039",
+      "domain": "d4",
+      "front": "Which workflow permission is required to use OIDC with a cloud or vault?",
+      "back": "`permissions: id-token: write`. It only lets the job request a short-lived OIDC token from `token.actions.githubusercontent.com`. It grants no write access to repository content.",
+      "docs": {
+        "title": "OpenID Connect",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/concepts/security/openid-connect"
+      }
+    },
+    {
+      "id": "gh100-fc-040",
+      "domain": "d5",
+      "front": "When is a user **dormant**, and where do you get the report?",
+      "back": "A user is dormant after **30 days** without qualifying activity. PAT, SSH and App access, private-repo Git operations and issue comments don't count. Get the report from Enterprise → **Compliance → Reports → Dormant Users**.",
+      "docs": {
+        "title": "Managing dormant users",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-accounts-and-repositories/managing-users-in-your-enterprise/managing-dormant-users"
+      }
+    },
+    {
+      "id": "gh100-fc-041",
+      "domain": "d5",
+      "front": "Where do you get a detailed CSV of metered usage per SKU?",
+      "back": "**Billing and licensing → Usage → Get usage report** in the web UI. The REST billing API only returns summarized data.",
+      "docs": {
+        "title": "Gathering insights on your spending",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/tutorials/gather-insights"
+      }
+    },
+    {
+      "id": "gh100-fc-042",
+      "domain": "d5",
+      "front": "Budget alerts and blocking: how do they work?",
+      "back": "Alerts fire at **75%, 90% and 100%**. Spending is blocked only if **Stop usage when budget limit is reached** is selected; otherwise you just get emails.",
+      "docs": {
+        "title": "Setting up budgets to control spending on metered products",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/how-tos/set-up-budgets"
+      }
+    },
+    {
+      "id": "gh100-fc-043",
+      "domain": "d5",
+      "front": "Cost centers: what can you add, and what is the key constraint?",
+      "back": "Orgs, repos, users and enterprise teams, with up to 1,000 cost centers per enterprise. **Each resource belongs to only one cost center.** Adding it to another moves it.",
+      "docs": {
+        "title": "Using cost centers to allocate costs to business units",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/how-tos/products/use-cost-centers"
+      }
+    },
+    {
+      "id": "gh100-fc-044",
+      "domain": "d5",
+      "front": "GHEC Actions included usage, and which runner use is free?",
+      "back": "**$300 USD/month** of included compute usage plus 50 GB of shared artifact/Packages storage, charged to the repo owner. Standard runners in public repos and **self-hosted runners** are free.",
+      "docs": {
+        "title": "GitHub Actions billing",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/product-billing/github-actions"
+      }
+    },
+    {
+      "id": "gh100-fc-045",
+      "domain": "d5",
+      "front": "How do you get API calls into your SIEM?",
+      "back": "Turn on **API Request Events** in the audit log streaming settings. Security-relevant REST requests are then streamed with the other audit events.",
+      "docs": {
+        "title": "Streaming the audit log: API requests",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise#enabling-audit-log-streaming-of-api-requests"
+      }
+    },
+    {
+      "id": "gh100-fc-046",
+      "domain": "d5",
+      "front": "Audit log REST API: scope and rate limit?",
+      "back": "Requires a token with **`read:audit_log`**. It's limited to **1,750 queries/hour** per user and IP. Add `include=git` or `include=all` to get Git events.",
+      "docs": {
+        "title": "Using the audit log API for your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/using-the-audit-log-api-for-your-enterprise"
+      }
+    },
+    {
+      "id": "gh100-fc-047",
+      "domain": "d5",
+      "front": "Why shouldn't you add up org-level Copilot usage metrics to get an enterprise total?",
+      "back": "The same user can belong to several orgs, so org totals overlap. Use the enterprise-level dashboards or API instead. Data for a day lands within two full UTC days.",
+      "docs": {
+        "title": "GitHub Copilot usage metrics",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/billing-and-usage/copilot-usage-metrics/copilot-metrics"
+      }
+    },
+    {
+      "id": "gh100-fc-048",
+      "domain": "d5",
+      "front": "What do Actions usage metrics and performance metrics show?",
+      "back": "**Usage metrics**: Actions minutes consumed, without OS multipliers. **Performance metrics**: run and queue times and failure rates. Org owners, or anyone with *View organization Actions metrics*, see both under org **Insights**, with CSV export.",
+      "docs": {
+        "title": "Viewing GitHub Actions metrics for your organization",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/collaborating-with-groups-in-organizations/viewing-github-actions-metrics-for-your-organization"
+      }
+    }
+  ]
+}

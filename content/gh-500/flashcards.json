@@ -1,0 +1,594 @@
+{
+  "cards": [
+    {
+      "id": "gh500-fc-001",
+      "domain": "d1",
+      "front": "Which product do you buy to run secret scanning and push protection on private repositories?",
+      "back": "**GitHub Secret Protection** (GitHub Team or Enterprise). Public repositories get secret scanning free.",
+      "docs": {
+        "title": "About GitHub Advanced Security",
+        "url": "https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security"
+      }
+    },
+    {
+      "id": "gh500-fc-002",
+      "domain": "d1",
+      "front": "Which product bundles code scanning, the CodeQL CLI, Copilot Autofix, dependency review and custom auto-triage rules?",
+      "back": "**GitHub Code Security** – the paid product for finding and fixing vulnerabilities on private/internal repos.",
+      "docs": {
+        "title": "About GitHub Advanced Security",
+        "url": "https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security"
+      }
+    },
+    {
+      "id": "gh500-fc-003",
+      "domain": "d1",
+      "front": "Do Dependabot alerts and Dependabot security updates require a paid GitHub Advanced Security product?",
+      "back": "No. They're available on every plan; only *custom* auto-triage rules (and dependency review on private repos) need Code Security.",
+      "docs": {
+        "title": "GitHub security features",
+        "url": "https://docs.github.com/en/code-security/getting-started/github-security-features"
+      }
+    },
+    {
+      "id": "gh500-fc-004",
+      "domain": "d1",
+      "front": "What is a secret scanning *partner* alert?",
+      "back": "A leaked partner token found in public code (or a public npm package) is reported straight to the service provider; it never appears in your repository's alerts.",
+      "docs": {
+        "title": "About secret scanning alerts",
+        "url": "https://docs.github.com/en/code-security/concepts/secret-security/about-alerts"
+      }
+    },
+    {
+      "id": "gh500-fc-005",
+      "domain": "d1",
+      "front": "What data does security overview show, and who sees all of it?",
+      "back": "Default-branch data only, for repositories you can view. Organization owners and security managers see every repository.",
+      "docs": {
+        "title": "Security overview",
+        "url": "https://docs.github.com/en/code-security/concepts/security-at-scale/security-overview"
+      }
+    },
+    {
+      "id": "gh500-fc-006",
+      "domain": "d1",
+      "front": "Prevention-first vs. gate-based security – one GitHub example of each?",
+      "back": "Prevention: **push protection** blocks a secret at push time. Gate: a **ruleset** that blocks merging until code scanning results meet a severity threshold.",
+      "docs": {
+        "title": "Push protection",
+        "url": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection"
+      }
+    },
+    {
+      "id": "gh500-fc-007",
+      "domain": "d1",
+      "front": "Who can view code scanning alerts in a repository by default?",
+      "back": "Users with **write** access to the repository.",
+      "docs": {
+        "title": "Code scanning alerts",
+        "url": "https://docs.github.com/en/code-security/concepts/code-scanning/code-scanning-alerts"
+      }
+    },
+    {
+      "id": "gh500-fc-008",
+      "domain": "d1",
+      "front": "What do security campaigns add on top of ordinary alerts?",
+      "back": "A named group of related alerts across repos with a point of contact, developer notifications, Copilot Autofix for code alerts and progress tracking – to burn down security debt.",
+      "docs": {
+        "title": "About security campaigns",
+        "url": "https://docs.github.com/en/code-security/concepts/security-at-scale/about-security-campaigns"
+      }
+    },
+    {
+      "id": "gh500-fc-009",
+      "domain": "d1",
+      "front": "What permissions does the security manager role grant?",
+      "back": "Read on all org repositories, write on all security alerts, and the ability to configure security features at organization and repository level.",
+      "docs": {
+        "title": "Managing security managers in your organization",
+        "url": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization"
+      }
+    },
+    {
+      "id": "gh500-fc-010",
+      "domain": "d1",
+      "front": "Which free report shows how many leaked secrets an organization has, even without Secret Protection?",
+      "back": "The **secret risk assessment** (Security and quality tab → Assessments → Scan your organization), for orgs on GitHub Team or Enterprise.",
+      "docs": {
+        "title": "Secret scanning",
+        "url": "https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning"
+      }
+    },
+    {
+      "id": "gh500-fc-011",
+      "domain": "d2",
+      "front": "Push protection bypass: which reason leaves an **open** alert?",
+      "back": "**I'll fix it later.** \"It's used in tests\" and \"It's a false positive\" create alerts that are already closed with that resolution.",
+      "docs": {
+        "title": "Push protection",
+        "url": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection"
+      }
+    },
+    {
+      "id": "gh500-fc-012",
+      "domain": "d2",
+      "front": "Without delegated bypass, who can bypass push protection on a repository?",
+      "back": "Anyone with **write** access, by choosing a bypass reason. The bypass is logged and creates an alert.",
+      "docs": {
+        "title": "Push protection",
+        "url": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection"
+      }
+    },
+    {
+      "id": "gh500-fc-013",
+      "domain": "d2",
+      "front": "How long is a push protection bypass request valid?",
+      "back": "**7 days** – after that it expires.",
+      "docs": {
+        "title": "Delegated bypass for push protection",
+        "url": "https://docs.github.com/en/code-security/concepts/secret-security/delegated-bypass"
+      }
+    },
+    {
+      "id": "gh500-fc-014",
+      "domain": "d2",
+      "front": "Bypass list member vs. exempt actor?",
+      "back": "Bypass-list actors still hit the block but may bypass and review others' requests; **exempt** actors skip push protection entirely (intended for trusted automation).",
+      "docs": {
+        "title": "Delegated bypass for push protection",
+        "url": "https://docs.github.com/en/code-security/concepts/secret-security/delegated-bypass"
+      }
+    },
+    {
+      "id": "gh500-fc-015",
+      "domain": "d2",
+      "front": "What states can a validity check report?",
+      "back": "Active, inactive, or unknown. Extended metadata checks require validity checks to be enabled.",
+      "docs": {
+        "title": "Validity checks",
+        "url": "https://docs.github.com/en/code-security/concepts/secret-security/validity-checks"
+      }
+    },
+    {
+      "id": "gh500-fc-016",
+      "domain": "d2",
+      "front": "What does `.github/secret_scanning.yml` with `paths-ignore` do?",
+      "back": "Auto-closes alerts in those paths as **\"ignored by configuration\"** and excludes them from push protection (first 1,000 entries; file must be ≤ 1 MB).",
+      "docs": {
+        "title": "Excluding folders and files from secret scanning",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/code-security/how-tos/secure-your-secrets/customize-leak-detection/exclude-folders-and-files"
+      }
+    },
+    {
+      "id": "gh500-fc-017",
+      "domain": "d2",
+      "front": "Order of steps before a new custom pattern can block pushes?",
+      "back": "Define → **Save and dry run** → **Publish pattern** → then **Enable** push protection for it.",
+      "docs": {
+        "title": "Defining custom patterns for secret scanning",
+        "url": "https://docs.github.com/en/code-security/how-tos/secure-your-secrets/customize-leak-detection/define-custom-patterns"
+      }
+    },
+    {
+      "id": "gh500-fc-018",
+      "domain": "d2",
+      "front": "Custom pattern limits and regex engine?",
+      "back": "Hyperscan syntax; up to **500** patterns per organization/enterprise and **100** per repository.",
+      "docs": {
+        "title": "Custom patterns reference",
+        "url": "https://docs.github.com/en/code-security/reference/secret-security/custom-patterns"
+      }
+    },
+    {
+      "id": "gh500-fc-019",
+      "domain": "d2",
+      "front": "Does removing a leaked token from the code close its secret scanning alert?",
+      "back": "No. Revoke/rotate it at the provider first, then close the alert manually (for example as *Revoked*).",
+      "docs": {
+        "title": "Resolving alerts from secret scanning",
+        "url": "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-secret-scanning-alerts/resolving-alerts"
+      }
+    },
+    {
+      "id": "gh500-fc-020",
+      "domain": "d2",
+      "front": "Who is always notified when an incremental scan finds a secret?",
+      "back": "The **commit author**, regardless of notification settings (plus repo admins, security managers and others per their watch settings).",
+      "docs": {
+        "title": "Monitoring alerts from secret scanning",
+        "url": "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-secret-scanning-alerts/monitoring-alerts"
+      }
+    },
+    {
+      "id": "gh500-fc-021",
+      "domain": "d3",
+      "front": "What must be enabled before Dependabot security updates can run?",
+      "back": "The **dependency graph** and **Dependabot alerts**.",
+      "docs": {
+        "title": "Dependabot security updates",
+        "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates"
+      }
+    },
+    {
+      "id": "gh500-fc-022",
+      "domain": "d3",
+      "front": "What two events make Dependabot raise a new alert?",
+      "back": "A new GitHub-reviewed advisory is added, or the repository's dependency graph changes (for example a lock file push). Only the default branch is scanned.",
+      "docs": {
+        "title": "Dependabot alerts",
+        "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-alerts"
+      }
+    },
+    {
+      "id": "gh500-fc-023",
+      "domain": "d3",
+      "front": "Name four signals for prioritizing Dependabot alerts.",
+      "back": "Severity, exploitability (**EPSS**), dependency **scope** (runtime vs. development) and **relationship** (direct vs. transitive).",
+      "docs": {
+        "title": "Prioritizing Dependabot alerts using metrics",
+        "url": "https://docs.github.com/en/code-security/tutorials/manage-security-alerts/prioritizing-dependabot-alerts-using-metrics"
+      }
+    },
+    {
+      "id": "gh500-fc-024",
+      "domain": "d3",
+      "front": "In `dependabot.yml` groups, what does `applies-to` default to?",
+      "back": "`version-updates`. Set `applies-to: security-updates` to group security update PRs.",
+      "docs": {
+        "title": "Dependabot options reference",
+        "url": "https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference"
+      }
+    },
+    {
+      "id": "gh500-fc-025",
+      "domain": "d3",
+      "front": "A dependency matches both an `allow` and an `ignore` entry. Result?",
+      "back": "It is **ignored**.",
+      "docs": {
+        "title": "Dependabot options reference",
+        "url": "https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference"
+      }
+    },
+    {
+      "id": "gh500-fc-026",
+      "domain": "d3",
+      "front": "Default open PR limits for Dependabot?",
+      "back": "Version updates: 5 (change with `open-pull-requests-limit`). Security updates: a fixed limit of 10.",
+      "docs": {
+        "title": "Dependabot options reference",
+        "url": "https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference"
+      }
+    },
+    {
+      "id": "gh500-fc-027",
+      "domain": "d3",
+      "front": "Can the dependency review action use `allow-licenses` and `deny-licenses` together?",
+      "back": "No – choose one. Other options: `fail-on-severity`, `fail-on-scopes`, `allow-ghsas`, `config-file`.",
+      "docs": {
+        "title": "Configuring the dependency review action",
+        "url": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-dependency-review-action"
+      }
+    },
+    {
+      "id": "gh500-fc-028",
+      "domain": "d3",
+      "front": "When are Dependabot auto-triage rules applied, and can auto-dismissed alerts come back?",
+      "back": "Before notifications are sent. Auto-dismissed alerts can be reopened manually and reopen automatically if alert metadata changes.",
+      "docs": {
+        "title": "Dependabot auto-triage rules",
+        "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-auto-triage-rules"
+      }
+    },
+    {
+      "id": "gh500-fc-029",
+      "domain": "d3",
+      "front": "Which format does GitHub's SBOM export use, and what does it leave out?",
+      "back": "**SPDX**. It lists dependencies (versions, identifiers, licenses, paths) but **not dependents**.",
+      "docs": {
+        "title": "Exporting a software bill of materials for your repository",
+        "url": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/establish-provenance-and-integrity/export-dependencies-as-sbom"
+      }
+    },
+    {
+      "id": "gh500-fc-030",
+      "domain": "d3",
+      "front": "Prerequisites for Dependabot alerts on GitHub Enterprise Server?",
+      "back": "Enable **GitHub Connect** and the dependency graph; reviewed advisories then sync hourly. Dependabot updates also need self-hosted Actions runners.",
+      "docs": {
+        "title": "Enabling Dependabot for your enterprise (GHES)",
+        "url": "https://docs.github.com/en/enterprise-server@latest/admin/configuring-settings/configuring-github-connect/enabling-dependabot-for-your-enterprise"
+      }
+    },
+    {
+      "id": "gh500-fc-031",
+      "domain": "d4",
+      "front": "When does CodeQL default setup scan?",
+      "back": "On enablement, pushes and PRs to the default/protected branches, weekly if there was activity in the last 180 days, and every 30 days for inactive repos when enabled by an org owner.",
+      "docs": {
+        "title": "About setup types for code scanning",
+        "url": "https://docs.github.com/en/code-security/concepts/code-scanning/setup-types"
+      }
+    },
+    {
+      "id": "gh500-fc-032",
+      "domain": "d4",
+      "front": "Which languages support `build-mode: none`?",
+      "back": "C/C++, C#, Java and Rust. Kotlin can't be analyzed without a build.",
+      "docs": {
+        "title": "CodeQL code scanning for compiled languages",
+        "url": "https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/manage-your-configuration/codeql-for-compiled-languages"
+      }
+    },
+    {
+      "id": "gh500-fc-033",
+      "domain": "d4",
+      "front": "SARIF version and job permission needed to upload third-party results?",
+      "back": "SARIF **2.1.0** (subset) and `permissions: security-events: write` (plus `actions: read`, `contents: read` on private repos).",
+      "docs": {
+        "title": "Uploading a SARIF file to GitHub",
+        "url": "https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file"
+      }
+    },
+    {
+      "id": "gh500-fc-034",
+      "domain": "d4",
+      "front": "You upload a second SARIF for the same commit, tool and category. What happens?",
+      "back": "It **replaces** the earlier results. Two uploads with the same category in one workflow run fail.",
+      "docs": {
+        "title": "Uploading a SARIF file to GitHub",
+        "url": "https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file"
+      }
+    },
+    {
+      "id": "gh500-fc-035",
+      "domain": "d4",
+      "front": "What does the CodeQL `category` input control?",
+      "back": "It distinguishes analyses of the same commit (languages, monorepo slices) and is stored as `runAutomationDetails.id` in SARIF.",
+      "docs": {
+        "title": "Workflow configuration options for code scanning",
+        "url": "https://docs.github.com/en/code-security/reference/code-scanning/workflow-configuration-options"
+      }
+    },
+    {
+      "id": "gh500-fc-036",
+      "domain": "d4",
+      "front": "`default` vs `security-extended` vs `security-and-quality`?",
+      "back": "default = high precision; security-extended = + lower-precision security queries (\"Extended\" in default setup); security-and-quality = + maintainability/reliability (advanced setup).",
+      "docs": {
+        "title": "CodeQL query suites",
+        "url": "https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-query-suites"
+      }
+    },
+    {
+      "id": "gh500-fc-037",
+      "domain": "d4",
+      "front": "The three CodeQL CLI commands for external CI?",
+      "back": "`codeql database create`, `codeql database analyze` (SARIF output) and `codeql github upload-results`.",
+      "docs": {
+        "title": "CodeQL CLI",
+        "url": "https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-cli"
+      }
+    },
+    {
+      "id": "gh500-fc-038",
+      "domain": "d4",
+      "front": "Does Copilot Autofix need a Copilot license or AI credits?",
+      "back": "No. It's on by default where CodeQL runs. **Agentic** autofix must be enabled and consumes AI credits and Actions minutes.",
+      "docs": {
+        "title": "About autofix for code scanning",
+        "url": "https://docs.github.com/en/code-security/concepts/code-scanning/autofix-for-code-scanning"
+      }
+    },
+    {
+      "id": "gh500-fc-039",
+      "domain": "d4",
+      "front": "You dismiss a code scanning alert. Where is it dismissed?",
+      "back": "In **all branches**; the reason is recorded and the same code won't raise the alert again.",
+      "docs": {
+        "title": "Resolving code scanning alerts",
+        "url": "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts"
+      }
+    },
+    {
+      "id": "gh500-fc-040",
+      "domain": "d4",
+      "front": "Your repo uses a merge queue. Which trigger must the CodeQL workflow add?",
+      "back": "`merge_group`, so PRs are scanned when added to the queue.",
+      "docs": {
+        "title": "Workflow configuration options for code scanning",
+        "url": "https://docs.github.com/en/code-security/reference/code-scanning/workflow-configuration-options"
+      }
+    },
+    {
+      "id": "gh500-fc-041",
+      "domain": "d5",
+      "front": "Format of a GitHub Advisory Database ID?",
+      "back": "`GHSA-xxxx-xxxx-xxxx`, using lowercase letters and digits from `23456789cfghjmpqrvwx`.",
+      "docs": {
+        "title": "GitHub Advisory database",
+        "url": "https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/github-advisory-database"
+      }
+    },
+    {
+      "id": "gh500-fc-042",
+      "domain": "d5",
+      "front": "What does EPSS measure?",
+      "back": "FIRST's probability (0–1) that a vulnerability will be exploited in the next 30 days, shown with a percentile.",
+      "docs": {
+        "title": "GitHub Advisory database",
+        "url": "https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/github-advisory-database"
+      }
+    },
+    {
+      "id": "gh500-fc-043",
+      "domain": "d5",
+      "front": "Do unreviewed advisories create Dependabot alerts?",
+      "back": "No – only **GitHub-reviewed** advisories do.",
+      "docs": {
+        "title": "GitHub Advisory database",
+        "url": "https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/github-advisory-database"
+      }
+    },
+    {
+      "id": "gh500-fc-044",
+      "domain": "d5",
+      "front": "How is a CodeQL query's security severity calculated?",
+      "back": "The 75th-percentile CVSS score of CVEs tagged with the query's CWEs, mapped to Critical/High/Medium/Low.",
+      "docs": {
+        "title": "Code scanning alerts",
+        "url": "https://docs.github.com/en/code-security/concepts/code-scanning/code-scanning-alerts"
+      }
+    },
+    {
+      "id": "gh500-fc-045",
+      "domain": "d5",
+      "front": "Does requesting a CVE for a repository security advisory publish it?",
+      "back": "No. GitHub reserves a CVE (usually reviewed within 72 hours) and publishes it when you publish the advisory.",
+      "docs": {
+        "title": "Repository security advisories",
+        "url": "https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/repository-security-advisories"
+      }
+    },
+    {
+      "id": "gh500-fc-046",
+      "domain": "d5",
+      "front": "Three conditions that make a code scanning merge protection rule block a PR?",
+      "back": "A required tool finds an alert at the configured severity, its analysis is still running, or the tool isn't configured.",
+      "docs": {
+        "title": "Code scanning merge protection",
+        "url": "https://docs.github.com/en/code-security/concepts/code-scanning/merge-protection"
+      }
+    },
+    {
+      "id": "gh500-fc-047",
+      "domain": "d5",
+      "front": "What changes for write users when delegated alert dismissal is on?",
+      "back": "They must **request** dismissal; org owners and security managers (or a custom role) approve or deny.",
+      "docs": {
+        "title": "Delegated alert dismissal",
+        "url": "https://docs.github.com/en/code-security/concepts/security-at-scale/delegated-alert-dismissal"
+      }
+    },
+    {
+      "id": "gh500-fc-048",
+      "domain": "d5",
+      "front": "Which code scanning alerts can a campaign include, and how many can go to Copilot at once?",
+      "back": "Alerts on the **default branch**; with agentic autofix you can assign up to **25** code alerts to Copilot in one draft PR.",
+      "docs": {
+        "title": "About security campaigns",
+        "url": "https://docs.github.com/en/code-security/concepts/security-at-scale/about-security-campaigns"
+      }
+    },
+    {
+      "id": "gh500-fc-049",
+      "domain": "d5",
+      "front": "Name three shift-left controls GitHub offers before code merges.",
+      "back": "Push protection, the dependency review action on PRs, and code scanning (CodeQL/AI Scan) checks with Copilot Autofix suggestions.",
+      "docs": {
+        "title": "Dependency review",
+        "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review"
+      }
+    },
+    {
+      "id": "gh500-fc-050",
+      "domain": "d6",
+      "front": "Does an org's default security configuration apply to existing or transferred repositories?",
+      "back": "No – only to **newly created** repositories. Apply it manually to transferred repos.",
+      "docs": {
+        "title": "Applying a custom security configuration",
+        "url": "https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-organization-security/establish-complete-coverage/apply-custom-configuration"
+      }
+    },
+    {
+      "id": "gh500-fc-051",
+      "domain": "d6",
+      "front": "What does an **enforced** security configuration block?",
+      "back": "Repository owners can't change features the configuration enables or disables; settings left *not set* aren't enforced.",
+      "docs": {
+        "title": "Applying a custom security configuration",
+        "url": "https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-organization-security/establish-complete-coverage/apply-custom-configuration"
+      }
+    },
+    {
+      "id": "gh500-fc-052",
+      "domain": "d6",
+      "front": "Security configurations vs. global settings?",
+      "back": "Configurations = repository-level enablement bundles you apply; global settings = organization-level options inherited by all repos.",
+      "docs": {
+        "title": "Enabling security features at scale",
+        "url": "https://docs.github.com/en/code-security/concepts/security-at-scale/organization-security"
+      }
+    },
+    {
+      "id": "gh500-fc-053",
+      "domain": "d6",
+      "front": "An enterprise disallows Code Security for an org. What happens to repos already using it?",
+      "back": "They keep it; the policy only stops repo admins enabling it on more repos. Org owners and security managers aren't restricted.",
+      "docs": {
+        "title": "Enforcing policies for code security and analysis for your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-code-security-and-analysis-for-your-enterprise"
+      }
+    },
+    {
+      "id": "gh500-fc-054",
+      "domain": "d6",
+      "front": "Code Security is allowed but GitHub Actions is disabled for an org. Does code scanning run?",
+      "back": "No – if GitHub Actions isn't available to the organization, code scanning can't run even though the policy allows it.",
+      "docs": {
+        "title": "Enforcing policies for code security and analysis for your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-code-security-and-analysis-for-your-enterprise"
+      }
+    },
+    {
+      "id": "gh500-fc-055",
+      "domain": "d6",
+      "front": "Values for `default_for_new_repos` in the security configurations API?",
+      "back": "`all`, `none`, `private_and_internal`, `public`.",
+      "docs": {
+        "title": "REST API endpoints for security configurations",
+        "url": "https://docs.github.com/en/rest/code-security/configurations"
+      }
+    },
+    {
+      "id": "gh500-fc-056",
+      "domain": "d6",
+      "front": "What does \"Enabled with advanced setup allowed\" do in a configuration?",
+      "back": "Turns on CodeQL default setup only in repos that aren't already running CodeQL analysis, so advanced setups are left alone.",
+      "docs": {
+        "title": "Creating a custom security configuration",
+        "url": "https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-organization-security/establish-complete-coverage/create-custom-configuration"
+      }
+    },
+    {
+      "id": "gh500-fc-057",
+      "domain": "d6",
+      "front": "Eligibility for CodeQL default setup at scale?",
+      "back": "No advanced setup already, GitHub Actions enabled, and the repo is public or has Code Security.",
+      "docs": {
+        "title": "Configuring default setup for code scanning at scale",
+        "url": "https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-organization-security/configure-specific-tools/code-scanning-at-scale"
+      }
+    },
+    {
+      "id": "gh500-fc-058",
+      "domain": "d6",
+      "front": "How can you push one custom CodeQL config into every default setup in an org?",
+      "back": "Require the `github-codeql-config-file` repository property with a default value; it's merged with the generated configuration.",
+      "docs": {
+        "title": "Configuring default setup for code scanning at scale",
+        "url": "https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-organization-security/configure-specific-tools/code-scanning-at-scale"
+      }
+    },
+    {
+      "id": "gh500-fc-059",
+      "domain": "d6",
+      "front": "Which secret scanning alert types exist on GitHub Enterprise Server?",
+      "back": "Secret scanning (user) alerts and push protection alerts – partner alerts are a GitHub.com feature.",
+      "docs": {
+        "title": "About secret scanning alerts (GHES 3.20)",
+        "url": "https://docs.github.com/en/enterprise-server@3.20/code-security/concepts/secret-security/about-alerts"
+      }
+    }
+  ]
+}

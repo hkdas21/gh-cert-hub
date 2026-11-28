@@ -1,0 +1,261 @@
+{
+  "code": "GH-500",
+  "slug": "gh-500",
+  "title": "GitHub Advanced Security",
+  "level": "Intermediate",
+  "accent": "#cf222e",
+  "tagline": "Secret Protection, Code Security (CodeQL), supply chain security, security operations and rollout at scale.",
+  "audience": "Developers, security engineers and administrators who secure code, secrets and dependencies with GitHub Advanced Security.",
+  "skillsAsOf": "July 2026",
+  "passingScore": 700,
+  "maxScore": 1000,
+  "simulation": {
+    "questions": 50,
+    "minutes": 100,
+    "caseStudies": 1
+  },
+  "studyGuide": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500",
+  "domains": [
+    {
+      "id": "d1",
+      "title": "Describe GitHub Security suites, features, and ecosystem",
+      "weight": "15–20%",
+      "weightMid": 17.5,
+      "objectives": [
+        {
+          "group": "Understand GitHub Security suites and architecture",
+          "items": [
+            "Describe GitHub Security suite structure and navigation",
+            "Contrast Code Security, Secret Protection, and supply chain security",
+            "Differentiate feature availability for public repositories vs. enterprise environments",
+            "Explain features and benefits of security overview"
+          ]
+        },
+        {
+          "group": "Apply secure SDLC and security strategies",
+          "items": [
+            "Explain the interplay between Secret Protection and Code Security",
+            "Describe an end-to-end secure SDLC using GitHub Security suites",
+            "Compare prevention-first vs. gate-based security strategies",
+            "Explain security campaigns and their role in reducing risk"
+          ]
+        },
+        {
+          "group": "Detect, manage, and respond to security alerts",
+          "items": [
+            "Identify vulnerability and secret detection mechanisms",
+            "Choose and act on security alerts",
+            "Explain implications and best practices for dismissing alerts",
+            "Describe developer, security, and admin responsibilities for alerts"
+          ]
+        },
+        {
+          "group": "Manage access, governance, and supply chain security",
+          "items": [
+            "Explain alert access management, roles, delegated bypass, and enforcement",
+            "Describe supply chain security concepts across the SDLC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "title": "Configure and use Secret Protection",
+      "weight": "15–20%",
+      "weightMid": 17.5,
+      "objectives": [
+        {
+          "group": "Enable and configure Secret Protection",
+          "items": [
+            "Enable Secret Protection at repository and organization levels",
+            "Configure Secret Protection settings and feature availability",
+            "Contrast behavior for public vs. private/enterprise repositories"
+          ]
+        },
+        {
+          "group": "Prevent secret exposure",
+          "items": [
+            "Explain push protection and how it prevents secrets at the source",
+            "Describe validity checks and prioritized alerting for high-confidence secrets"
+          ]
+        },
+        {
+          "group": "Manage and respond to Secret Protection alerts",
+          "items": [
+            "Describe the secret scanning alert lifecycle",
+            "Respond to secret alerts and remediate",
+            "Explain implications of dismissing alerts"
+          ]
+        },
+        {
+          "group": "Control access, policies, and customization",
+          "items": [
+            "Explain role-based and delegated bypass for push protection",
+            "Configure alert recipients and exclusions",
+            "Create and manage custom secret patterns"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "title": "Configure and use supply chain security",
+      "weight": "15–20%",
+      "weightMid": 17.5,
+      "objectives": [
+        {
+          "group": "Understand and manage dependency and supply chain risks",
+          "items": [
+            "Dependency security tools, vulnerability databases, and SBOMs",
+            "Generate and interpret the dependency graph",
+            "SBOM export options and formats"
+          ]
+        },
+        {
+          "group": "Detect, prioritize, and respond to supply chain alerts",
+          "items": [
+            "Dependabot alerts and security updates (prioritization, EPSS)",
+            "Remediate alerts through campaigns and pull requests",
+            "Auto-dismiss behavior (auto-triage rules)"
+          ]
+        },
+        {
+          "group": "Secure dependencies during development",
+          "items": [
+            "Dependency review (pre-merge checks, license and compliance validation)",
+            "Advanced dependency update rules (grouping, ignore, update strategies)"
+          ]
+        },
+        {
+          "group": "Configure policies, permissions, and integrations",
+          "items": [
+            "Permissions and role-based alert assignment",
+            "Workflow management for dependency security",
+            "External notifications, webhooks, and integrations"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "title": "Configure and use Code Security",
+      "weight": "10–15%",
+      "weightMid": 12.5,
+      "objectives": [
+        {
+          "group": "Understand code scanning approaches and tooling",
+          "items": [
+            "Native and third-party code scanning options",
+            "Choose between CodeQL and third-party analysis tools",
+            "SARIF file ingestion and interoperability"
+          ]
+        },
+        {
+          "group": "Set up and configure Code Security",
+          "items": [
+            "Enable code scanning using GitHub Actions or external CI systems",
+            "Configure code scanning workflows (default vs advanced setup)",
+            "Use matrix builds and define scan frequency"
+          ]
+        },
+        {
+          "group": "Analyze, triage, and remediate code scanning results",
+          "items": [
+            "Review results including data flow analysis",
+            "Alert lifecycle, Copilot Autofix, and remediation workflows",
+            "Dismiss alerts and manage severity classifications"
+          ]
+        },
+        {
+          "group": "Optimize and automate Code Security operations",
+          "items": [
+            "Advanced configuration and customization",
+            "Troubleshoot scan failures and performance issues"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "title": "Security operations: best practices, prioritization, and remediation",
+      "weight": "15–20%",
+      "weightMid": 17.5,
+      "objectives": [
+        {
+          "group": "Understand vulnerability context and remediation frameworks",
+          "items": [
+            "CVE, CWE, and GitHub Security Advisory concepts",
+            "End-to-end remediation workflows across alerts and advisories"
+          ]
+        },
+        {
+          "group": "Prioritize and manage security work at scale",
+          "items": [
+            "Define and enforce severity and remediation rulesets",
+            "Campaign-based remediation and bulk alert management",
+            "Automated alert dismissal and documentation practices"
+          ]
+        },
+        {
+          "group": "Customize and optimize security detection",
+          "items": [
+            "Customize CodeQL query suites and language analysis",
+            "Tailor detection to organizational risk profiles"
+          ]
+        },
+        {
+          "group": "Collaborate across roles and enforce governance",
+          "items": [
+            "Security roles, delegated exceptions, and alert ownership",
+            "Collaborate on alerts and security campaigns",
+            "Cross-suite rulesets, policies, and enforcement"
+          ]
+        },
+        {
+          "group": "Shift left and strengthen preventive security",
+          "items": [
+            "Early prevention through push protection, dependency scanning, and pre-merge analysis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "title": "GitHub Security suites administration",
+      "weight": "10–15%",
+      "weightMid": 12.5,
+      "objectives": [
+        {
+          "group": "Roll out and manage security features at scale",
+          "items": [
+            "Enable security features at enterprise, organization, and repository levels",
+            "Understand availability differences across GHEC and GHES"
+          ]
+        },
+        {
+          "group": "Configure security features and defaults",
+          "items": [
+            "Enable Code Security, Secret Protection, and supply chain security",
+            "Define security configurations and inheritance behavior"
+          ]
+        },
+        {
+          "group": "Define governance, access, and Code Security workflows",
+          "items": [
+            "Define enterprise and organization security policies and rulesets",
+            "Configure enforcement boundaries, bypass permissions, and exceptions",
+            "Define administrator, security manager, and developer roles",
+            "Configure permissions for managing and dismissing alerts"
+          ]
+        },
+        {
+          "group": "Manage CodeQL and security automation",
+          "items": [
+            "Enable default or approved custom CodeQL workflows",
+            "Use APIs and automation for large-scale security configuration"
+          ]
+        }
+      ]
+    }
+  ]
+}

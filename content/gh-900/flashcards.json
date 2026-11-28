@@ -1,0 +1,634 @@
+{
+  "cards": [
+    {
+      "id": "gh900-fc-001",
+      "domain": "d1",
+      "front": "What does a version control system let a team answer about any change?",
+      "back": "Which change was made, who made it, when, and why — and it lets you recover any earlier version of the project.",
+      "docs": {
+        "title": "About Git",
+        "url": "https://docs.github.com/en/get-started/using-git/about-git"
+      }
+    },
+    {
+      "id": "gh900-fc-002",
+      "domain": "d1",
+      "front": "Why is Git called a *distributed* version control system?",
+      "back": "Every developer's clone contains the full project and its complete history, so no constant connection to a central server is needed.",
+      "docs": {
+        "title": "About Git",
+        "url": "https://docs.github.com/en/get-started/using-git/about-git"
+      }
+    },
+    {
+      "id": "gh900-fc-003",
+      "domain": "d1",
+      "front": "Git vs GitHub in one line each?",
+      "back": "**Git** is the open source version control tool that tracks history locally. **GitHub** is the cloud platform that hosts Git repositories and adds issues, pull requests, code review, Actions and more.",
+      "docs": {
+        "title": "About Git",
+        "url": "https://docs.github.com/en/get-started/using-git/about-git"
+      }
+    },
+    {
+      "id": "gh900-fc-004",
+      "domain": "d1",
+      "front": "What is the difference between `git add`, `git commit` and `git push`?",
+      "back": "`git add` stages changes, `git commit` saves the staged snapshot to local history, and `git push` uploads your local commits to the remote on GitHub.",
+      "docs": {
+        "title": "About Git",
+        "url": "https://docs.github.com/en/get-started/using-git/about-git"
+      }
+    },
+    {
+      "id": "gh900-fc-005",
+      "domain": "d1",
+      "front": "What is the default branch, and what is it named by default?",
+      "back": "The first branch in a repository: shown to visitors, checked out on clone, and the base for new pull requests. GitHub names it `main` by default (it can be changed).",
+      "docs": {
+        "title": "Branches: about the default branch",
+        "url": "https://docs.github.com/en/pull-requests/reference/branches#about-the-default-branch"
+      }
+    },
+    {
+      "id": "gh900-fc-006",
+      "domain": "d1",
+      "front": "Can you sign in to an organization account?",
+      "back": "No. Everyone signs in with their own user account; actions on organization resources are attributed to that user.",
+      "docs": {
+        "title": "Types of GitHub accounts: organization accounts",
+        "url": "https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts#organization-accounts"
+      }
+    },
+    {
+      "id": "gh900-fc-007",
+      "domain": "d1",
+      "front": "Which account type centrally manages policy and billing for multiple organizations?",
+      "back": "An **enterprise account**, included with GitHub Enterprise Cloud and GitHub Enterprise Server.",
+      "docs": {
+        "title": "Types of GitHub accounts",
+        "url": "https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts"
+      }
+    },
+    {
+      "id": "gh900-fc-008",
+      "domain": "d1",
+      "front": "List the steps of GitHub flow.",
+      "back": "Create a branch → make and commit changes → open a pull request → address review comments → merge → delete the branch.",
+      "docs": {
+        "title": "GitHub flow",
+        "url": "https://docs.github.com/en/get-started/using-github/github-flow"
+      }
+    },
+    {
+      "id": "gh900-fc-009",
+      "domain": "d1",
+      "front": "How do you make a task list in GitHub Markdown?",
+      "back": "Start list items with `- [ ]` for open tasks and `- [x]` for completed ones.",
+      "docs": {
+        "title": "Basic writing and formatting syntax: task lists",
+        "url": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#task-lists"
+      }
+    },
+    {
+      "id": "gh900-fc-010",
+      "domain": "d1",
+      "front": "Which GitHub client is best for triaging notifications and approving sign-ins on the go?",
+      "back": "**GitHub Mobile** (iOS and Android). Use **GitHub Desktop** (Windows/macOS) when you want a GUI for Git commits, branches and pushes.",
+      "docs": {
+        "title": "GitHub Mobile",
+        "url": "https://docs.github.com/en/get-started/using-github/github-mobile"
+      }
+    },
+    {
+      "id": "gh900-fc-011",
+      "domain": "d2",
+      "front": "Where does GitHub look for a README, and in what order?",
+      "back": "`.github/`, then the repository root, then `docs/` — the first one found is displayed.",
+      "docs": {
+        "title": "About the repository README file",
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+      }
+    },
+    {
+      "id": "gh900-fc-012",
+      "domain": "d2",
+      "front": "What applies if a repository has no LICENSE file?",
+      "back": "Default copyright law: the author keeps all rights, so others may not reproduce, distribute or create derivative works.",
+      "docs": {
+        "title": "Licensing a repository",
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository"
+      }
+    },
+    {
+      "id": "gh900-fc-013",
+      "domain": "d2",
+      "front": "In CODEOWNERS, which rule wins when several patterns match a file?",
+      "back": "The **last** matching pattern in the file takes precedence. Put multiple owners for one pattern on the same line.",
+      "docs": {
+        "title": "About code owners: CODEOWNERS syntax",
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners#codeowners-syntax"
+      }
+    },
+    {
+      "id": "gh900-fc-014",
+      "domain": "d2",
+      "front": "What permission must a code owner have?",
+      "back": "**Write** access to the repository. A team listed as code owner must be visible and have explicit write access.",
+      "docs": {
+        "title": "About code owners",
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners"
+      }
+    },
+    {
+      "id": "gh900-fc-015",
+      "domain": "d2",
+      "front": "How do you give every repository in an organization the same CONTRIBUTING.md?",
+      "back": "Put it in a **public** repository named `.github` owned by the organization; repositories without their own file use the default. (LICENSE cannot be a default.)",
+      "docs": {
+        "title": "Creating a default community health file",
+        "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file"
+      }
+    },
+    {
+      "id": "gh900-fc-016",
+      "domain": "d2",
+      "front": "Repository from a template vs fork — history?",
+      "back": "A template-based repository starts with a single commit and no link to the source; a fork contains the full commit history and stays connected to the upstream.",
+      "docs": {
+        "title": "Creating a repository from a template",
+        "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template"
+      }
+    },
+    {
+      "id": "gh900-fc-017",
+      "domain": "d2",
+      "front": "What are the per-file size limits for adding files?",
+      "back": "25 MiB per file through the browser, 100 MiB via the command line; larger files need Git Large File Storage.",
+      "docs": {
+        "title": "Adding a file to a repository",
+        "url": "https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository"
+      }
+    },
+    {
+      "id": "gh900-fc-018",
+      "domain": "d2",
+      "front": "What does Pulse show and for what default period?",
+      "back": "Open and merged pull requests, open and closed issues, and commit activity for the top 15 committers — the last 7 days by default.",
+      "docs": {
+        "title": "Using Pulse to view a summary of repository activity",
+        "url": "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/using-pulse-to-view-a-summary-of-repository-activity"
+      }
+    },
+    {
+      "id": "gh900-fc-019",
+      "domain": "d2",
+      "front": "What happens when you archive a repository?",
+      "back": "It becomes read-only for everyone (code, issues, PRs, wiki, releases…). People can still fork or star it, and you can unarchive it later.",
+      "docs": {
+        "title": "Archiving repositories",
+        "url": "https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories"
+      }
+    },
+    {
+      "id": "gh900-fc-020",
+      "domain": "d3",
+      "front": "Issue or discussion: where does an open-ended Q&A or announcement belong?",
+      "back": "A **discussion**. Issues track actionable work such as bugs and tasks; discussions host conversations, Q&A, announcements and polls (an admin must enable them).",
+      "docs": {
+        "title": "About discussions",
+        "url": "https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/about-discussions"
+      }
+    },
+    {
+      "id": "gh900-fc-021",
+      "domain": "d3",
+      "front": "Can a draft pull request be merged?",
+      "back": "No. Draft pull requests cannot be merged and do not automatically request code owner reviews until marked **Ready for review**.",
+      "docs": {
+        "title": "Pull requests: draft pull requests",
+        "url": "https://docs.github.com/en/pull-requests/reference/pull-requests#draft-pull-requests"
+      }
+    },
+    {
+      "id": "gh900-fc-022",
+      "domain": "d3",
+      "front": "Name the closing keywords for linking a PR to an issue.",
+      "back": "close, closes, closed, fix, fixes, fixed, resolve, resolves, resolved — e.g. `Closes #10`.",
+      "docs": {
+        "title": "Linking a pull request to an issue using a keyword",
+        "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword"
+      }
+    },
+    {
+      "id": "gh900-fc-023",
+      "domain": "d3",
+      "front": "When are closing keywords in a pull request ignored?",
+      "back": "When the pull request targets any branch other than the repository's **default branch**.",
+      "docs": {
+        "title": "Linking a pull request to an issue",
+        "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue"
+      }
+    },
+    {
+      "id": "gh900-fc-024",
+      "domain": "d3",
+      "front": "Where do issue templates and issue forms live?",
+      "back": "In `.github/ISSUE_TEMPLATE/` on the default branch: `.md` files for templates, `.yml` files for forms with fields.",
+      "docs": {
+        "title": "About issue and pull request templates",
+        "url": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates"
+      }
+    },
+    {
+      "id": "gh900-fc-025",
+      "domain": "d3",
+      "front": "Which filter finds open pull requests that someone asked **you** to review?",
+      "back": "`state:open is:pr user-review-requested:@me`",
+      "docs": {
+        "title": "Filtering and searching issues and pull requests",
+        "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests"
+      }
+    },
+    {
+      "id": "gh900-fc-026",
+      "domain": "d3",
+      "front": "How many assignees can an issue or pull request have?",
+      "back": "Up to **10**.",
+      "docs": {
+        "title": "Assigning issues and pull requests to other GitHub users",
+        "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users"
+      }
+    },
+    {
+      "id": "gh900-fc-027",
+      "domain": "d3",
+      "front": "Watching vs participating notifications?",
+      "back": "**Watching** subscribes you to all activity in a repository; **participating** means you commented or were @mentioned, which subscribes you to that conversation automatically.",
+      "docs": {
+        "title": "Configuring notifications: participating and watching",
+        "url": "https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications#about-participating-and-watching-notifications"
+      }
+    },
+    {
+      "id": "gh900-fc-028",
+      "domain": "d3",
+      "front": "Is a secret gist private?",
+      "back": "No. Secret gists are unlisted and not searchable, but anyone with the URL can view them. Use a private repository for confidential code.",
+      "docs": {
+        "title": "Creating gists",
+        "url": "https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/creating-gists"
+      }
+    },
+    {
+      "id": "gh900-fc-029",
+      "domain": "d4",
+      "front": "Where must GitHub Actions workflow files be stored?",
+      "back": "In the `.github/workflows/` directory of the repository, as YAML files.",
+      "docs": {
+        "title": "Understanding GitHub Actions: workflows",
+        "url": "https://docs.github.com/en/actions/get-started/understand-github-actions#workflows"
+      }
+    },
+    {
+      "id": "gh900-fc-030",
+      "domain": "d4",
+      "front": "Do jobs in a workflow run in sequence or in parallel by default?",
+      "back": "In **parallel**, unless you declare a dependency between jobs.",
+      "docs": {
+        "title": "Understanding GitHub Actions",
+        "url": "https://docs.github.com/en/actions/get-started/understand-github-actions"
+      }
+    },
+    {
+      "id": "gh900-fc-031",
+      "domain": "d4",
+      "front": "What kinds of runners can execute GitHub Actions jobs?",
+      "back": "GitHub-hosted Ubuntu Linux, Windows and macOS runners (a fresh VM per run), larger runners, or your own **self-hosted** runners.",
+      "docs": {
+        "title": "Understanding GitHub Actions: runners",
+        "url": "https://docs.github.com/en/actions/get-started/understand-github-actions#runners"
+      }
+    },
+    {
+      "id": "gh900-fc-032",
+      "domain": "d4",
+      "front": "What does the Copilot cloud agent deliver when you assign it an issue?",
+      "back": "It works in a GitHub-hosted sandbox, pushes to a branch and opens a **pull request**, then requests your review. You iterate with `@copilot` comments.",
+      "docs": {
+        "title": "Get started with Copilot agents on GitHub",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/overview"
+      }
+    },
+    {
+      "id": "gh900-fc-033",
+      "domain": "d4",
+      "front": "What does multi-model support mean in Copilot?",
+      "back": "You can choose among models from several providers (or use Auto model selection); availability depends on your plan and client, and org owners can restrict models.",
+      "docs": {
+        "title": "Supported AI models in GitHub Copilot",
+        "url": "https://docs.github.com/en/copilot/reference/ai-models/supported-models"
+      }
+    },
+    {
+      "id": "gh900-fc-034",
+      "domain": "d4",
+      "front": "Which Copilot plan adds organization-wide policy control, and which requires GitHub Enterprise Cloud?",
+      "back": "**Copilot Business** adds centralized management and policy control; **Copilot Enterprise** (everything in Business plus more) is for enterprises on GitHub Enterprise Cloud.",
+      "docs": {
+        "title": "Plans for GitHub Copilot",
+        "url": "https://docs.github.com/copilot/get-started/plans"
+      }
+    },
+    {
+      "id": "gh900-fc-035",
+      "domain": "d4",
+      "front": "Who can use Copilot Free?",
+      "back": "Individual developers who do **not** already get Copilot through an organization or enterprise.",
+      "docs": {
+        "title": "Plans for GitHub Copilot",
+        "url": "https://docs.github.com/copilot/get-started/plans"
+      }
+    },
+    {
+      "id": "gh900-fc-036",
+      "domain": "d4",
+      "front": "Which file defines a codespace's dev container, and where does it go?",
+      "back": "`devcontainer.json`, usually in `.devcontainer/` (or `.devcontainer.json` at the repository root).",
+      "docs": {
+        "title": "Introduction to dev containers: devcontainer.json",
+        "url": "https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers#devcontainerjson"
+      }
+    },
+    {
+      "id": "gh900-fc-037",
+      "domain": "d4",
+      "front": "How do you open github.dev, and what can't it do?",
+      "back": "Press `.` on a repository or pull request (or change the URL to github.dev). It has no compute: no terminal, no building, running or debugging.",
+      "docs": {
+        "title": "Using VS Code for the Web from GitHub",
+        "url": "https://docs.github.com/en/codespaces/the-githubdev-web-based-editor"
+      }
+    },
+    {
+      "id": "gh900-fc-038",
+      "domain": "d4",
+      "front": "What operating system does a codespace container run?",
+      "back": "Linux — regardless of your local operating system.",
+      "docs": {
+        "title": "What are GitHub Codespaces?",
+        "url": "https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces"
+      }
+    },
+    {
+      "id": "gh900-fc-039",
+      "domain": "d5",
+      "front": "What are the three layouts for a project view?",
+      "back": "**Table** (spreadsheet), **Board** (kanban columns) and **Roadmap** (timeline).",
+      "docs": {
+        "title": "Changing the layout of a view",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/changing-the-layout-of-a-view"
+      }
+    },
+    {
+      "id": "gh900-fc-040",
+      "domain": "d5",
+      "front": "Which fields can be used as board columns?",
+      "back": "The Status field or any other **single-select** or **iteration** field.",
+      "docs": {
+        "title": "Changing the layout of a view",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/changing-the-layout-of-a-view"
+      }
+    },
+    {
+      "id": "gh900-fc-041",
+      "domain": "d5",
+      "front": "What can a project contain?",
+      "back": "Issues, pull requests and draft issues — from multiple repositories, at user or organization level.",
+      "docs": {
+        "title": "About Projects",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects"
+      }
+    },
+    {
+      "id": "gh900-fc-042",
+      "domain": "d5",
+      "front": "Which two built-in project workflows are enabled by default?",
+      "back": "Closed issues/PRs set Status to **Done**, and merged pull requests set Status to **Done**.",
+      "docs": {
+        "title": "Using the built-in automations",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations"
+      }
+    },
+    {
+      "id": "gh900-fc-043",
+      "domain": "d5",
+      "front": "What does a milestone page show?",
+      "back": "Description, due date, completion percentage, and the open and closed issues and pull requests associated with it.",
+      "docs": {
+        "title": "About milestones",
+        "url": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones"
+      }
+    },
+    {
+      "id": "gh900-fc-044",
+      "domain": "d5",
+      "front": "Who can apply labels, and who can create them?",
+      "back": "Anyone with **triage** access can apply or dismiss labels; **write** access is needed to create, edit or delete them.",
+      "docs": {
+        "title": "Managing labels",
+        "url": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels"
+      }
+    },
+    {
+      "id": "gh900-fc-045",
+      "domain": "d5",
+      "front": "Who owns saved replies, and how many can you have?",
+      "back": "Your **personal account** — usable across repositories in issues, PRs and discussions; up to 100.",
+      "docs": {
+        "title": "About saved replies",
+        "url": "https://docs.github.com/en/get-started/writing-on-github/working-with-saved-replies/about-saved-replies"
+      }
+    },
+    {
+      "id": "gh900-fc-046",
+      "domain": "d5",
+      "front": "What is the default historical chart in project insights?",
+      "back": "The **Burn up** chart, showing completed versus remaining work over time. Archived or deleted items are not tracked.",
+      "docs": {
+        "title": "About insights for Projects",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/about-insights-for-projects"
+      }
+    },
+    {
+      "id": "gh900-fc-047",
+      "domain": "d6",
+      "front": "Which 2FA methods can be configured first, and which only after?",
+      "back": "TOTP app or SMS first; security keys and GitHub Mobile can be added afterwards. Save your recovery codes.",
+      "docs": {
+        "title": "About two-factor authentication",
+        "url": "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/about-two-factor-authentication"
+      }
+    },
+    {
+      "id": "gh900-fc-048",
+      "domain": "d6",
+      "front": "Why are passkeys phishing-resistant?",
+      "back": "They are bound to the GitHub.com domain and use public-key cryptography, so a lookalike site cannot use them. They satisfy both password and 2FA in one step.",
+      "docs": {
+        "title": "About passkeys",
+        "url": "https://docs.github.com/en/authentication/authenticating-with-a-passkey/about-passkeys"
+      }
+    },
+    {
+      "id": "gh900-fc-049",
+      "domain": "d6",
+      "front": "List the organization repository roles from least to most access.",
+      "back": "Read → Triage → Moderate → Write → Maintain → Admin.",
+      "docs": {
+        "title": "Repository roles for an organization",
+        "url": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization"
+      }
+    },
+    {
+      "id": "gh900-fc-050",
+      "domain": "d6",
+      "front": "Which repository role can change visibility or delete the repository?",
+      "back": "Only **Admin** (Maintain cannot).",
+      "docs": {
+        "title": "Repository roles for an organization",
+        "url": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization"
+      }
+    },
+    {
+      "id": "gh900-fc-051",
+      "domain": "d6",
+      "front": "What is an outside collaborator?",
+      "back": "Someone with access to one or more organization repositories who is **not** a member — base permissions don't apply and they can't join teams.",
+      "docs": {
+        "title": "Roles in an organization: outside collaborators",
+        "url": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization#outside-collaborators"
+      }
+    },
+    {
+      "id": "gh900-fc-052",
+      "domain": "d6",
+      "front": "What can managed user accounts NOT do?",
+      "back": "Create public content or collaborate outside their enterprise; their identity and profile come from the IdP.",
+      "docs": {
+        "title": "About Enterprise Managed Users",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/enterprise-managed-users"
+      }
+    },
+    {
+      "id": "gh900-fc-053",
+      "domain": "d6",
+      "front": "Who can see an internal repository?",
+      "back": "All members of the enterprise (GitHub Enterprise Cloud with an enterprise account) — not outside collaborators or the public.",
+      "docs": {
+        "title": "About repositories: internal repositories",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/repositories/creating-and-managing-repositories/about-repositories#about-internal-repositories"
+      }
+    },
+    {
+      "id": "gh900-fc-054",
+      "domain": "d6",
+      "front": "Branch protection rules vs rulesets: how many can apply to one branch?",
+      "back": "Only one branch protection rule, but **multiple rulesets** — their rules are aggregated and the most restrictive wins.",
+      "docs": {
+        "title": "About rulesets",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets"
+      }
+    },
+    {
+      "id": "gh900-fc-055",
+      "domain": "d6",
+      "front": "What does a child team inherit from its parent team?",
+      "back": "The parent's repository access permissions; @mentioning the parent also notifies child team members.",
+      "docs": {
+        "title": "About organization teams: nested teams",
+        "url": "https://docs.github.com/en/organizations/organizing-members-into-teams/about-teams#nested-teams"
+      }
+    },
+    {
+      "id": "gh900-fc-056",
+      "domain": "d7",
+      "front": "What fees does GitHub Sponsors charge?",
+      "back": "None for sponsorships from personal accounts; up to 6% for sponsorships from organizations (3% card processing + 3% service).",
+      "docs": {
+        "title": "About GitHub Sponsors",
+        "url": "https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors"
+      }
+    },
+    {
+      "id": "gh900-fc-057",
+      "domain": "d7",
+      "front": "Which labels help newcomers find open source issues?",
+      "back": "`good first issue` and `help wanted`.",
+      "docs": {
+        "title": "Finding ways to contribute to open source on GitHub",
+        "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/finding-ways-to-contribute-to-open-source-on-github"
+      }
+    },
+    {
+      "id": "gh900-fc-058",
+      "domain": "d7",
+      "front": "What happens when you follow a user?",
+      "back": "Their public activity appears on your personal dashboard, and repositories they star may be recommended to you.",
+      "docs": {
+        "title": "Following people",
+        "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/following-people"
+      }
+    },
+    {
+      "id": "gh900-fc-059",
+      "domain": "d7",
+      "front": "What activity do you see after following an organization?",
+      "back": "Its public activity on your dashboard, such as new discussions, sponsorships and repositories (a public preview feature).",
+      "docs": {
+        "title": "Following organizations",
+        "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/following-organizations"
+      }
+    },
+    {
+      "id": "gh900-fc-060",
+      "domain": "d7",
+      "front": "What two kinds of tools are listed in GitHub Marketplace?",
+      "back": "**GitHub Actions** and **apps** (GitHub Apps and OAuth apps).",
+      "docs": {
+        "title": "About GitHub Marketplace for apps",
+        "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/about-github-marketplace-for-apps"
+      }
+    },
+    {
+      "id": "gh900-fc-061",
+      "domain": "d7",
+      "front": "What is InnerSource?",
+      "back": "Applying open source development practices — open collaboration, transparency, reuse — to proprietary software inside an organization.",
+      "docs": {
+        "title": "An introduction to innersource",
+        "url": "https://github.com/resources/articles/innersource"
+      }
+    },
+    {
+      "id": "gh900-fc-062",
+      "domain": "d7",
+      "front": "Can you change a fork's visibility independently of its upstream?",
+      "back": "No. Forks of public repos are public and forks of private repos are private.",
+      "docs": {
+        "title": "Forks",
+        "url": "https://docs.github.com/en/pull-requests/reference/forks"
+      }
+    },
+    {
+      "id": "gh900-fc-063",
+      "domain": "d7",
+      "front": "What are the rules for repository topics?",
+      "back": "Lowercase letters, numbers and hyphens; 50 characters or fewer; no more than 20 topics. Topic names are always public.",
+      "docs": {
+        "title": "Classifying your repository with topics",
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics"
+      }
+    }
+  ]
+}

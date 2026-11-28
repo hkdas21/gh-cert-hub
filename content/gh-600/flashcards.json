@@ -1,0 +1,584 @@
+{
+  "cards": [
+    {
+      "id": "gh600-fc-001",
+      "domain": "d1",
+      "front": "Which branch can Copilot cloud agent push to?",
+      "back": "Exactly one branch: a new `copilot/…` branch it creates, or the existing PR branch when you mention `@copilot` on that PR. It cannot run `git push` itself.",
+      "docs": {
+        "title": "Risks and mitigations: pushing code",
+        "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations#copilot-cloud-agent-can-push-code-changes-to-your-repository"
+      }
+    },
+    {
+      "id": "gh600-fc-002",
+      "domain": "d1",
+      "front": "Can Copilot cloud agent approve or merge its own pull request?",
+      "back": "No. It opens **draft** PRs and cannot mark them ready for review, approve or merge them. A human has to.",
+      "docs": {
+        "title": "Risks and mitigations for Copilot cloud agent",
+        "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations"
+      }
+    },
+    {
+      "id": "gh600-fc-003",
+      "domain": "d1",
+      "front": "Why don't Actions workflows run straight away on a Copilot PR?",
+      "back": "By default they wait until a user with write access clicks **Approve and run workflows**. This is an approval gate, not a CI failure.",
+      "docs": {
+        "title": "Review output from Copilot: workflow runs",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output#manage-github-actions-workflow-runs"
+      }
+    },
+    {
+      "id": "gh600-fc-004",
+      "domain": "d1",
+      "front": "Does your approval count on a PR that Copilot created for you?",
+      "back": "No. Your approval doesn't count toward the required approvals; another reviewer must approve.",
+      "docs": {
+        "title": "Review output from Copilot",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output#review-copilots-changes"
+      }
+    },
+    {
+      "id": "gh600-fc-005",
+      "domain": "d1",
+      "front": "Three ways to put Copilot CLI into plan mode?",
+      "back": "`/plan [PROMPT]`, the `--plan` option (same as `--mode plan`), or **Shift+Tab**, which cycles standard → plan → autopilot.",
+      "docs": {
+        "title": "Copilot CLI command reference: options",
+        "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#command-line-options"
+      }
+    },
+    {
+      "id": "gh600-fc-006",
+      "domain": "d1",
+      "front": "What does `copilot --plan --mode autopilot` do?",
+      "back": "Plan-then-autopilot: the session starts in plan mode and moves into autopilot once the plan is ready, **without** waiting for a human to approve it.",
+      "docs": {
+        "title": "Copilot CLI command reference: plan-then-autopilot",
+        "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#plan-then-autopilot"
+      }
+    },
+    {
+      "id": "gh600-fc-007",
+      "domain": "d1",
+      "front": "Autopilot vs `--allow-all` vs `--no-ask-user`?",
+      "back": "Autopilot controls *continuation* (the agent keeps working). `--allow-all` controls *approvals*. `--no-ask-user` only removes the agent's ability to ask you questions.",
+      "docs": {
+        "title": "Using autopilot mode: comparison",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/use-autopilot-mode#comparing-autopilot-mode---allow-all-and---no-ask-user"
+      }
+    },
+    {
+      "id": "gh600-fc-008",
+      "domain": "d1",
+      "front": "What does **Stop session** do to a cloud agent session?",
+      "back": "It ends the GitHub Actions run but keeps any commits already pushed.",
+      "docs": {
+        "title": "Managing agent sessions: stop a session",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents#stop-a-session"
+      }
+    },
+    {
+      "id": "gh600-fc-009",
+      "domain": "d1",
+      "front": "How do you steer a cloud agent session that is still running?",
+      "back": "Send a message to the session. Copilot applies it once the current tool call finishes, and each steering message uses AI credits.",
+      "docs": {
+        "title": "Managing agent sessions: steer",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents#steer-an-agent-session"
+      }
+    },
+    {
+      "id": "gh600-fc-010",
+      "domain": "d1",
+      "front": "What extra rule applies to PRs Copilot opens under its own identity?",
+      "back": "If the repository already requires at least one approval, one more approval is required. This is on by default in rulesets.",
+      "docs": {
+        "title": "Available rules: unattributed Copilot PRs",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#additional-approval-for-unattributed-copilot-pull-requests"
+      }
+    },
+    {
+      "id": "gh600-fc-011",
+      "domain": "d2",
+      "front": "Which frontmatter key is required in a custom agent profile?",
+      "back": "`description`. `name` is optional, and other keys include `tools`, `mcp-servers`, `target`, `model`, `disable-model-invocation`, `user-invocable` and `metadata`.",
+      "docs": {
+        "title": "Custom agents configuration: frontmatter",
+        "url": "https://docs.github.com/en/copilot/reference/custom-agents-configuration#yaml-frontmatter-properties"
+      }
+    },
+    {
+      "id": "gh600-fc-012",
+      "domain": "d2",
+      "front": "`tools` omitted vs `tools: []` in an agent profile?",
+      "back": "Omitted, or `[\"*\"]`, enables **all** tools. `[]` disables all tools. Unrecognized tool names are ignored.",
+      "docs": {
+        "title": "Custom agents configuration: tools",
+        "url": "https://docs.github.com/en/copilot/reference/custom-agents-configuration#tools"
+      }
+    },
+    {
+      "id": "gh600-fc-013",
+      "domain": "d2",
+      "front": "Which tool alias lets a custom agent invoke another custom agent?",
+      "back": "`agent` (also accepted: `custom-agent` and `Task`). Note that `search` is repository search, not web search.",
+      "docs": {
+        "title": "Custom agents configuration: tool aliases",
+        "url": "https://docs.github.com/en/copilot/reference/custom-agents-configuration#tool-aliases"
+      }
+    },
+    {
+      "id": "gh600-fc-014",
+      "domain": "d2",
+      "front": "`mcp-servers` vs `mcpServers`?",
+      "back": "`mcp-servers` is YAML inside a custom agent's frontmatter. `mcpServers` is the JSON object in repository MCP settings and MCP config files.",
+      "docs": {
+        "title": "Custom agents configuration: MCP details",
+        "url": "https://docs.github.com/en/copilot/reference/custom-agents-configuration#mcp-server-configuration-details"
+      }
+    },
+    {
+      "id": "gh600-fc-015",
+      "domain": "d2",
+      "front": "Which secrets can a cloud agent MCP configuration reference?",
+      "back": "Only **Agents** secrets and variables whose names start with `COPILOT_MCP_`, written as `$VAR`, `${VAR}` or `${VAR:-default}`.",
+      "docs": {
+        "title": "Configure MCP servers: adding a configuration",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers#adding-an-mcp-configuration-to-your-repository"
+      }
+    },
+    {
+      "id": "gh600-fc-016",
+      "domain": "d2",
+      "front": "Default access of the built-in GitHub MCP server in cloud agent?",
+      "back": "Read-only, using a token scoped to the current repository. To widen it, override `github-mcp-server` and store a PAT as `COPILOT_MCP_GITHUB_PERSONAL_ACCESS_TOKEN`.",
+      "docs": {
+        "title": "Configure MCP servers: built-in GitHub MCP",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers#customizing-the-built-in-github-mcp-server"
+      }
+    },
+    {
+      "id": "gh600-fc-017",
+      "domain": "d2",
+      "front": "`copilot-setup-steps.yml`: job name, honored keys, and what happens on failure?",
+      "back": "The job must be named `copilot-setup-steps`, and the file must be on the default branch. Honored keys: `steps`, `permissions`, `runs-on`, `services`, `snapshot`, `timeout-minutes` (≤ 59). If a step fails, the rest are skipped and Copilot starts anyway.",
+      "docs": {
+        "title": "Configure the development environment",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment"
+      }
+    },
+    {
+      "id": "gh600-fc-018",
+      "domain": "d2",
+      "front": "Token precedence when Copilot CLI runs in CI?",
+      "back": "`COPILOT_GITHUB_TOKEN`, then `GH_TOKEN`, then `GITHUB_TOKEN`. Use a fine-grained PAT with the *Copilot Requests* permission; classic `ghp_` PATs aren't supported.",
+      "docs": {
+        "title": "Copilot CLI command reference: login options",
+        "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#copilot-login-options"
+      }
+    },
+    {
+      "id": "gh600-fc-019",
+      "domain": "d2",
+      "front": "MCP registry policy: who wins between enterprise and organization?",
+      "back": "Enterprise policy overrides organization policy, and *Registry only* (stricter) beats *Allow all*. Enforcement matches servers by name or ID.",
+      "docs": {
+        "title": "MCP private registry enforcement",
+        "url": "https://docs.github.com/en/copilot/reference/enterprise-administrators/mcp-private-registry-enforcement#policy-resolution-for-users-with-multiple-seats"
+      }
+    },
+    {
+      "id": "gh600-fc-020",
+      "domain": "d2",
+      "front": "Does the cloud agent firewall cover MCP servers?",
+      "back": "No. It applies to processes the agent starts through its Bash tool, not to MCP servers or to processes started in setup steps.",
+      "docs": {
+        "title": "Customizing the firewall: limitations",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall#limitations"
+      }
+    },
+    {
+      "id": "gh600-fc-021",
+      "domain": "d3",
+      "front": "What are the two types of Copilot Memory?",
+      "back": "*Repository-level facts*, shared with collaborators and kept per repository, and *user-level preferences*, which follow you across repositories.",
+      "docs": {
+        "title": "About Copilot Memory: types",
+        "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory#types-of-memories"
+      }
+    },
+    {
+      "id": "gh600-fc-022",
+      "domain": "d3",
+      "front": "Default Copilot Memory expiry, and the range owners can set?",
+      "back": "90 days by default. Organization and enterprise owners can set repository-fact expiry from 7 to 180 days, and the lower setting applies.",
+      "docs": {
+        "title": "About Copilot Memory: reinforced and retired",
+        "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory#how-memories-are-reinforced-and-retired"
+      }
+    },
+    {
+      "id": "gh600-fc-023",
+      "domain": "d3",
+      "front": "What resets a memory's expiry clock?",
+      "back": "Only Copilot upvoting the memory. Simply retrieving it doesn't reset anything.",
+      "docs": {
+        "title": "About Copilot Memory: reinforced and retired",
+        "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory#how-memories-are-reinforced-and-retired"
+      }
+    },
+    {
+      "id": "gh600-fc-024",
+      "domain": "d3",
+      "front": "How does Copilot Memory avoid using stale facts?",
+      "back": "Before using a memory, it checks the memory's citations against the **current branch** to confirm it is still accurate.",
+      "docs": {
+        "title": "About Copilot Memory",
+        "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory"
+      }
+    },
+    {
+      "id": "gh600-fc-025",
+      "domain": "d3",
+      "front": "Where does Copilot CLI store the event log that enables resume?",
+      "back": "`~/.copilot/session-state/<session-id>/events.jsonl`, alongside the plans and checkpoints. `COPILOT_HOME` moves the whole directory.",
+      "docs": {
+        "title": "Copilot CLI configuration directory",
+        "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference"
+      }
+    },
+    {
+      "id": "gh600-fc-026",
+      "domain": "d3",
+      "front": "`--continue` vs `--resume`?",
+      "back": "`--continue` resumes the most recent session in the current directory. `--resume[=ID|name]` targets a specific session by ID, ID prefix or name.",
+      "docs": {
+        "title": "Copilot CLI command reference: options",
+        "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#command-line-options"
+      }
+    },
+    {
+      "id": "gh600-fc-027",
+      "domain": "d3",
+      "front": "How do you scope instructions to part of the repository?",
+      "back": "Use `.github/instructions/NAME.instructions.md` with an `applyTo` glob. Add `excludeAgent: \"code-review\"` or `\"cloud-agent\"` to keep the file from one agent.",
+      "docs": {
+        "title": "Repository instructions: path-specific",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions#creating-path-specific-custom-instructions"
+      }
+    },
+    {
+      "id": "gh600-fc-028",
+      "domain": "d3",
+      "front": "When is an agent skill loaded into context?",
+      "back": "Only when Copilot judges it relevant, based on your prompt and the skill's `description`. Its `SKILL.md` is then injected.",
+      "docs": {
+        "title": "Agent skills: how Copilot uses them",
+        "url": "https://docs.github.com/en/copilot/concepts/customizations/agent-skills#how-copilot-uses-agent-skills"
+      }
+    },
+    {
+      "id": "gh600-fc-029",
+      "domain": "d3",
+      "front": "Which hook can force the agent to keep working when it stops too early?",
+      "back": "`agentStop`, by returning `\"decision\": \"block\"` with a reason. The CLI overrides it after 8 blocks in a row.",
+      "docs": {
+        "title": "Copilot hooks reference",
+        "url": "https://docs.github.com/en/copilot/reference/hooks-reference"
+      }
+    },
+    {
+      "id": "gh600-fc-030",
+      "domain": "d4",
+      "front": "Which validations does cloud agent run on its own changes?",
+      "back": "CodeQL, a GitHub Advisory Database check of new dependencies, secret scanning, and Copilot code review. No GitHub Advanced Security license is needed.",
+      "docs": {
+        "title": "Risks and mitigations for Copilot cloud agent",
+        "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations"
+      }
+    },
+    {
+      "id": "gh600-fc-031",
+      "domain": "d4",
+      "front": "Where do you confirm that MCP servers loaded for a cloud agent session?",
+      "back": "**View session** → open the log viewer menu → the **Start MCP Servers** step, which lists the tools each server exposes.",
+      "docs": {
+        "title": "Configure MCP servers: validating",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers#validating-your-mcp-configuration"
+      }
+    },
+    {
+      "id": "gh600-fc-032",
+      "domain": "d4",
+      "front": "Where does a firewall block show up?",
+      "back": "As a warning in the PR body for a new PR, or in a comment for an existing PR.",
+      "docs": {
+        "title": "Customizing or disabling the firewall",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall"
+      }
+    },
+    {
+      "id": "gh600-fc-033",
+      "domain": "d4",
+      "front": "A cloud agent session looks stuck. How do you retry?",
+      "back": "A stuck Actions-based session times out after an hour. Retry by unassigning and reassigning the issue, or by posting the same PR comment again.",
+      "docs": {
+        "title": "Troubleshooting: Copilot appears stuck",
+        "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/troubleshoot-cloud-agent#based-on-the-agent-session-logs-copilot-appears-to-be-stuck"
+      }
+    },
+    {
+      "id": "gh600-fc-034",
+      "domain": "d4",
+      "front": "Copilot ignores a PR comment. What are two likely causes?",
+      "back": "The commenter doesn't have write access, or the PR is already merged or closed.",
+      "docs": {
+        "title": "Troubleshooting: Copilot won't respond",
+        "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/troubleshoot-cloud-agent#copilot-wont-respond-to-my-pull-request-comments"
+      }
+    },
+    {
+      "id": "gh600-fc-035",
+      "domain": "d4",
+      "front": "The session log shows `npm ci` failing with `E401`. What is the root-cause class and the fix?",
+      "back": "An **environment** issue. Add registry authentication in `copilot-setup-steps.yml` using Agents secrets, and allow the registry through the firewall if needed. Don't widen the agent's tools.",
+      "docs": {
+        "title": "Configure the development environment",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment"
+      }
+    },
+    {
+      "id": "gh600-fc-036",
+      "domain": "d4",
+      "front": "Which ruleset rule blocks a merge when new vulnerabilities are found?",
+      "back": "**Require code scanning results**. It blocks on alerts at the configured severity, and on missing or in-progress analyses.",
+      "docs": {
+        "title": "Available rules for rulesets",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets"
+      }
+    },
+    {
+      "id": "gh600-fc-037",
+      "domain": "d4",
+      "front": "Which CLI options produce detailed diagnostic logs?",
+      "back": "`--log-level` (for example `debug`) and `--log-dir`, which defaults to `~/.copilot/logs/`. Log files are named `process-{timestamp}-{pid}.log`.",
+      "docs": {
+        "title": "Copilot CLI command reference: options",
+        "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#command-line-options"
+      }
+    },
+    {
+      "id": "gh600-fc-038",
+      "domain": "d4",
+      "front": "What happens when someone bypasses push protection?",
+      "back": "They must give a reason, and the bypass creates a secret scanning alert and an audit log event.",
+      "docs": {
+        "title": "Push protection",
+        "url": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection"
+      }
+    },
+    {
+      "id": "gh600-fc-039",
+      "domain": "d5",
+      "front": "What does `/fleet` do in Copilot CLI?",
+      "back": "The main agent decides whether to split the task, then runs subtasks as parallel subagents, each with its own context window. It costs more AI credits.",
+      "docs": {
+        "title": "Delegating and parallelizing work with agents",
+        "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/delegating-and-parallelizing-work-with-agents"
+      }
+    },
+    {
+      "id": "gh600-fc-040",
+      "domain": "d5",
+      "front": "`/fleet` vs `/delegate`?",
+      "back": "`/fleet` parallelizes work across **local subagents**. `/delegate`, or a prompt starting with `&`, hands the work to **cloud agent**, which opens a branch and a draft PR.",
+      "docs": {
+        "title": "Delegating tasks to Copilot from the CLI",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/delegate-tasks-to-cca"
+      }
+    },
+    {
+      "id": "gh600-fc-041",
+      "domain": "d5",
+      "front": "How do you isolate parallel CLI sessions that edit files?",
+      "back": "Start each one with `--worktree[=NAME]`, which creates or reuses a separate Git worktree under `<repo>.worktrees/`.",
+      "docs": {
+        "title": "Copilot CLI command reference: options",
+        "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#command-line-options"
+      }
+    },
+    {
+      "id": "gh600-fc-042",
+      "domain": "d5",
+      "front": "Can a subagent gain more permissions than its parent?",
+      "back": "No. Subagents inherit the parent's permissions and cannot escalate them.",
+      "docs": {
+        "title": "Copilot CLI command reference",
+        "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+      }
+    },
+    {
+      "id": "gh600-fc-043",
+      "domain": "d5",
+      "front": "What does `concurrency.queue: max` do?",
+      "back": "It allows up to 100 pending runs in the group instead of 1. Combining it with `cancel-in-progress: true` is a workflow validation error.",
+      "docs": {
+        "title": "Control concurrency: queueing",
+        "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency#example-queueing-multiple-pending-runs"
+      }
+    },
+    {
+      "id": "gh600-fc-044",
+      "domain": "d5",
+      "front": "Concurrency group that cancels stale PR validation runs?",
+      "back": "`group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}` with `cancel-in-progress: true`. The `run_id` fallback covers events that aren't PRs.",
+      "docs": {
+        "title": "Control concurrency: fallback value",
+        "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency#example-using-a-fallback-value"
+      }
+    },
+    {
+      "id": "gh600-fc-045",
+      "domain": "d5",
+      "front": "What is the default for `strategy.fail-fast`?",
+      "back": "`true`: one failed matrix job cancels the rest. Set it to `false` so other agents keep running.",
+      "docs": {
+        "title": "Workflow syntax: fail-fast",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstrategyfail-fast"
+      }
+    },
+    {
+      "id": "gh600-fc-046",
+      "domain": "d5",
+      "front": "How do you keep a consolidation job running after an upstream agent job fails?",
+      "back": "Add `if: ${{ !cancelled() }}` (or `always()`) to the job, and read each upstream job's `needs.<job>.result`.",
+      "docs": {
+        "title": "Workflow syntax: needs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds"
+      }
+    },
+    {
+      "id": "gh600-fc-047",
+      "domain": "d5",
+      "front": "How are custom agent versions chosen?",
+      "back": "By the profile file's commit SHA. A new task uses the latest version on its repository and branch, and follow-ups on an existing PR keep the same version.",
+      "docs": {
+        "title": "Custom agents configuration: versioning",
+        "url": "https://docs.github.com/en/copilot/reference/custom-agents-configuration#versioning"
+      }
+    },
+    {
+      "id": "gh600-fc-048",
+      "domain": "d5",
+      "front": "A repository and its organization both define `reviewer.agent.md`. Which one runs?",
+      "back": "The repository's. Agents are deduplicated by filename and the lowest level wins: repository over organization over enterprise.",
+      "docs": {
+        "title": "Custom agents configuration: processing",
+        "url": "https://docs.github.com/en/copilot/reference/custom-agents-configuration#processing-of-custom-agents"
+      }
+    },
+    {
+      "id": "gh600-fc-049",
+      "domain": "d6",
+      "front": "What can a `preToolUse` hook return?",
+      "back": "`permissionDecision` set to `allow`, `deny` or `ask`; a `permissionDecisionReason`, which is required for deny; and optional `modifiedArgs`. Any single deny blocks the call.",
+      "docs": {
+        "title": "Hooks reference: preToolUse decision control",
+        "url": "https://docs.github.com/en/copilot/reference/hooks-reference#pretooluse-decision-control"
+      }
+    },
+    {
+      "id": "gh600-fc-050",
+      "domain": "d6",
+      "front": "How does cloud agent handle a hook that returns `ask`?",
+      "back": "It treats `ask` as **deny**, because nobody is available to answer. Only `bash` (or the fallback `command`) entries run, on Linux.",
+      "docs": {
+        "title": "Hooks reference: cloud agent environment",
+        "url": "https://docs.github.com/en/copilot/reference/hooks-reference#cloud-agent-execution-environment"
+      }
+    },
+    {
+      "id": "gh600-fc-051",
+      "domain": "d6",
+      "front": "Where do repository hooks live, and in what format?",
+      "back": "`.github/hooks/*.json`, containing `\"version\": 1` and a `hooks` object keyed by event name. Cloud agent reads them from the default branch.",
+      "docs": {
+        "title": "Customize agent workflows with hooks",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/use-hooks"
+      }
+    },
+    {
+      "id": "gh600-fc-052",
+      "domain": "d6",
+      "front": "What happens when a hook fails or times out?",
+      "back": "Most hooks fail open. `preToolUse` command hooks fail **closed** on a crash or non-zero exit. Timeouts always fail open.",
+      "docs": {
+        "title": "Hooks reference: exit codes",
+        "url": "https://docs.github.com/en/copilot/reference/hooks-reference#exit-codes-for-command-hooks"
+      }
+    },
+    {
+      "id": "gh600-fc-053",
+      "domain": "d6",
+      "front": "How does a hook `matcher` match?",
+      "back": "It is a regex anchored to the whole value (`^(?:PATTERN)$`) and, for tool hooks, is tested against `toolName`. So `bash` matches exactly `bash`.",
+      "docs": {
+        "title": "Hooks reference: matcher filtering",
+        "url": "https://docs.github.com/en/copilot/reference/hooks-reference#matcher-filtering"
+      }
+    },
+    {
+      "id": "gh600-fc-054",
+      "domain": "d6",
+      "front": "Which hook events work only in the CLI?",
+      "back": "`permissionRequest` and `notification`. In cloud agent, use `preToolUse` for permission decisions.",
+      "docs": {
+        "title": "Copilot hooks reference",
+        "url": "https://docs.github.com/en/copilot/reference/hooks-reference"
+      }
+    },
+    {
+      "id": "gh600-fc-055",
+      "domain": "d6",
+      "front": "How do you find agent-driven events in the enterprise audit log?",
+      "back": "Filter on `actor:Copilot` (covers the last 180 days). The events carry `actor_is_agent: true`, `agent_session_id` and `user`, the person who started the agent.",
+      "docs": {
+        "title": "Audit log events for agents",
+        "url": "https://docs.github.com/en/copilot/reference/enterprise-administrators/agentic-audit-log-events"
+      }
+    },
+    {
+      "id": "gh600-fc-056",
+      "domain": "d6",
+      "front": "Which audit event records a manually deleted workflow artifact?",
+      "back": "`artifact.destroy`. Check its `actor` and `@timestamp` fields.",
+      "docs": {
+        "title": "Audit log events for your organization: artifact",
+        "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization#artifact"
+      }
+    },
+    {
+      "id": "gh600-fc-057",
+      "domain": "d6",
+      "front": "What can an environment's required-reviewer rule enforce?",
+      "back": "Up to 6 users or teams, any one of whom can approve. You can **prevent self-review** and add a wait timer of up to 43,200 minutes.",
+      "docs": {
+        "title": "Deployments and environments: required reviewers",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments#required-reviewers"
+      }
+    },
+    {
+      "id": "gh600-fc-058",
+      "domain": "d6",
+      "front": "Who can trigger Copilot cloud agent to work?",
+      "back": "Only users with write access to the repository. Comments from other users are never shown to the agent.",
+      "docs": {
+        "title": "Risks and mitigations: pushing code",
+        "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations#copilot-cloud-agent-can-push-code-changes-to-your-repository"
+      }
+    }
+  ]
+}

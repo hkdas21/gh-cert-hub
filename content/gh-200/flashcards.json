@@ -1,0 +1,464 @@
+{
+  "cards": [
+    {
+      "id": "gh200-fc-001",
+      "domain": "d1",
+      "front": "A job sets only `permissions: { issues: write }`. What access does its `GITHUB_TOKEN` have to `contents`?",
+      "back": "None. Once you list any scope, every scope you don't list is set to `none`. Add `contents: read` if the job needs to check out code.",
+      "docs": {
+        "title": "Workflow syntax: permissions",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions"
+      }
+    },
+    {
+      "id": "gh200-fc-002",
+      "domain": "d1",
+      "front": "When does the **Run workflow** button appear for `workflow_dispatch`, and which input types are allowed?",
+      "back": "Only when the workflow file is on the default branch. Input types are `string`, `boolean`, `number`, `choice` and `environment`, with at most 25 inputs.",
+      "docs": {
+        "title": "Events that trigger workflows: workflow_dispatch",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch"
+      }
+    },
+    {
+      "id": "gh200-fc-003",
+      "domain": "d1",
+      "front": "Which time zone does `on.schedule` use, and what is the shortest interval?",
+      "back": "UTC, unless you set the optional `timezone` field. The shortest interval is every 5 minutes, and runs use the latest commit on the default branch.",
+      "docs": {
+        "title": "Workflow syntax: on.schedule",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onschedule"
+      }
+    },
+    {
+      "id": "gh200-fc-004",
+      "domain": "d1",
+      "front": "In a matrix, which is applied first, `exclude` or `include`? What is the job limit?",
+      "back": "`exclude` first, then `include`. An include entry extends the combinations it matches, or becomes a new combination if it would overwrite an original value. A matrix can create at most 256 jobs per run.",
+      "docs": {
+        "title": "Workflow syntax: matrix include",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstrategymatrixinclude"
+      }
+    },
+    {
+      "id": "gh200-fc-005",
+      "domain": "d1",
+      "front": "How does a step reach a `redis` service container?",
+      "back": "If the job runs in a `container:`, use the hostname `redis` (the service label). If it runs directly on the runner, use `localhost` and the port mapped in `ports:`.",
+      "docs": {
+        "title": "Workflow syntax: jobs.<job_id>.services",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idservices"
+      }
+    },
+    {
+      "id": "gh200-fc-006",
+      "domain": "d1",
+      "front": "How do you pass a value from a step in job `build` to job `deploy`?",
+      "back": "Write `name=value` to `$GITHUB_OUTPUT` in a step with an `id`, map it under `jobs.build.outputs`, add `needs: build` to `deploy`, and read `needs.build.outputs.name`.",
+      "docs": {
+        "title": "Workflow syntax: jobs.<job_id>.outputs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idoutputs"
+      }
+    },
+    {
+      "id": "gh200-fc-007",
+      "domain": "d1",
+      "front": "Which steps can see a variable written to `$GITHUB_ENV`?",
+      "back": "Only the **later** steps of the same job. The step that writes it doesn't see the new value, and other jobs never do.",
+      "docs": {
+        "title": "Workflow commands: Setting an environment variable",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#setting-an-environment-variable"
+      }
+    },
+    {
+      "id": "gh200-fc-008",
+      "domain": "d1",
+      "front": "What do `&` and `*` do in a workflow file?",
+      "back": "`&name` defines a YAML anchor and `*name` repeats that node, for example a shared `env` map or a whole job. Both must be in the same workflow file.",
+      "docs": {
+        "title": "Reusing workflow configurations: YAML anchors and aliases",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations#yaml-anchors-and-aliases"
+      }
+    },
+    {
+      "id": "gh200-fc-009",
+      "domain": "d1",
+      "front": "How do `always()` and `!cancelled()` differ?",
+      "back": "`always()` runs even when the run is cancelled. `!cancelled()` runs after success or failure but not after a cancellation, so it's the recommended choice. With no status function, `success()` is applied.",
+      "docs": {
+        "title": "Expressions: Status check functions",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#status-check-functions"
+      }
+    },
+    {
+      "id": "gh200-fc-010",
+      "domain": "d1",
+      "front": "What does `cancel-in-progress: true` add to a `concurrency` group?",
+      "back": "By default, a new run only replaces the **pending** run in the group. `cancel-in-progress: true` also cancels the **running** one. A workflow-level group expression can use only `github`, `inputs` and `vars`.",
+      "docs": {
+        "title": "Workflow syntax: concurrency",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#concurrency"
+      }
+    },
+    {
+      "id": "gh200-fc-011",
+      "domain": "d2",
+      "front": "Which ref and commit does a `pull_request` run use?",
+      "back": "`GITHUB_REF` is `refs/pull/N/merge` and `GITHUB_SHA` is the merge commit, so CI tests the merged result. The PR head commit is `github.event.pull_request.head.sha`.",
+      "docs": {
+        "title": "Events that trigger workflows: pull_request",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request"
+      }
+    },
+    {
+      "id": "gh200-fc-012",
+      "domain": "d2",
+      "front": "What does **Re-run failed jobs** re-run, and with which commit?",
+      "back": "The failed jobs **and the jobs that depend on them**, using the original `GITHUB_SHA` and `GITHUB_REF` and the original actor's privileges. It's possible within 30 days, up to 50 re-runs.",
+      "docs": {
+        "title": "Re-running workflows and jobs",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs"
+      }
+    },
+    {
+      "id": "gh200-fc-013",
+      "domain": "d2",
+      "front": "How do you turn on verbose step logs without editing the workflow?",
+      "back": "Set a secret or variable named `ACTIONS_STEP_DEBUG` to `true` (`ACTIONS_RUNNER_DEBUG` adds runner diagnostic logs), or tick **Enable debug logging** when you re-run.",
+      "docs": {
+        "title": "Enabling debug logging",
+        "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/enable-debug-logging"
+      }
+    },
+    {
+      "id": "gh200-fc-014",
+      "domain": "d2",
+      "front": "Where do you find the exact tool versions on the runner image a job used?",
+      "back": "In the job log, expand **Set up job → Runner Image** and follow the **Included Software** link. Image definitions live in `actions/runner-images`.",
+      "docs": {
+        "title": "GitHub-hosted runners: preinstalled software",
+        "url": "https://docs.github.com/en/actions/concepts/runners/github-hosted-runners#preinstalled-software-for-github-owned-images"
+      }
+    },
+    {
+      "id": "gh200-fc-015",
+      "domain": "d2",
+      "front": "Which CLI command downloads one named artifact from a run?",
+      "back": "`gh run download RUN_ID -n ARTIFACT_NAME`. Without `-n`, it downloads every artifact, each into its own folder.",
+      "docs": {
+        "title": "Downloading workflow artifacts",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts"
+      }
+    },
+    {
+      "id": "gh200-fc-016",
+      "domain": "d2",
+      "front": "What is the difference between `steps.<id>.outcome` and `steps.<id>.conclusion`?",
+      "back": "`outcome` is the result **before** `continue-on-error` is applied; `conclusion` is the result after it. A failed step with `continue-on-error` has outcome `failure` and conclusion `success`.",
+      "docs": {
+        "title": "Contexts reference: steps context",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#steps-context"
+      }
+    },
+    {
+      "id": "gh200-fc-017",
+      "domain": "d2",
+      "front": "Where do organization workflow templates live?",
+      "back": "In the org's `.github` repository, under `workflow-templates/`: `name.yml` plus `name.properties.json` (with `name` and `description` required), and an optional icon. Templates can use `$default-branch`.",
+      "docs": {
+        "title": "Creating workflow templates for your organization",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates"
+      }
+    },
+    {
+      "id": "gh200-fc-018",
+      "domain": "d2",
+      "front": "How do a workflow template, a reusable workflow and a composite action differ?",
+      "back": "A template is a one-time copy. A reusable workflow is called at **job** level (`jobs.<id>.uses`) and can contain jobs and use secrets. A composite action bundles **steps** and is logged as a single step.",
+      "docs": {
+        "title": "Reusing workflow configurations (concepts)",
+        "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations"
+      }
+    },
+    {
+      "id": "gh200-fc-019",
+      "domain": "d2",
+      "front": "How does disabling a workflow differ from deleting it?",
+      "back": "Disabling (UI, `gh workflow disable` or REST) stops new triggers but keeps the file, and its runs can't be re-run until you enable it again. Deleting means removing the YAML file with a commit.",
+      "docs": {
+        "title": "Disabling and enabling a workflow",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows"
+      }
+    },
+    {
+      "id": "gh200-fc-020",
+      "domain": "d3",
+      "front": "Which action type runs only on Linux runners?",
+      "back": "Docker container actions. Self-hosted runners also need Docker installed. JavaScript actions run on Linux, Windows and macOS.",
+      "docs": {
+        "title": "About custom actions: Docker container actions",
+        "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/custom-actions#docker-container-actions"
+      }
+    },
+    {
+      "id": "gh200-fc-021",
+      "domain": "d3",
+      "front": "Which top-level keys are required in `action.yml`?",
+      "back": "`name`, `description` and `runs`. `inputs`, `outputs`, `author` and `branding` are optional.",
+      "docs": {
+        "title": "Metadata syntax reference",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    },
+    {
+      "id": "gh200-fc-022",
+      "domain": "d3",
+      "front": "What must every `run` step in a composite action include, and how does it read inputs?",
+      "back": "A `shell:` key. Inputs come from `${{ inputs.name }}`, not `INPUT_*` environment variables, and composite outputs need a `value:`.",
+      "docs": {
+        "title": "Metadata syntax: runs.steps[*].shell",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax#runsstepsshell"
+      }
+    },
+    {
+      "id": "gh200-fc-023",
+      "domain": "d3",
+      "front": "How should a JavaScript action ship its npm dependencies?",
+      "back": "Bundle the code and dependencies into one file (for example `dist/index.js` with rollup or `@vercel/ncc`), commit it, and point `runs.main` at it. Don't commit `node_modules`.",
+      "docs": {
+        "title": "Creating a JavaScript action",
+        "url": "https://docs.github.com/en/actions/tutorials/create-actions/create-a-javascript-action"
+      }
+    },
+    {
+      "id": "gh200-fc-024",
+      "domain": "d3",
+      "front": "What does `core.setFailed()` do, in workflow-command terms?",
+      "back": "It writes an `::error::` annotation and makes the action exit with a non-zero code, which fails the step.",
+      "docs": {
+        "title": "Workflow commands: toolkit functions",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#using-workflow-commands-to-access-toolkit-functions"
+      }
+    },
+    {
+      "id": "gh200-fc-025",
+      "domain": "d3",
+      "front": "How can an action's `pre`, `main` and `post` scripts share a value?",
+      "back": "Write `name=value` to the `$GITHUB_STATE` file (`core.saveState`). It shows up as the `STATE_name` environment variable in later scripts of the same action.",
+      "docs": {
+        "title": "Workflow commands: pre and post actions",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#sending-values-to-the-pre-and-post-actions"
+      }
+    },
+    {
+      "id": "gh200-fc-026",
+      "domain": "d3",
+      "front": "What must be true before an action can be published to GitHub Marketplace?",
+      "back": "It must be in a public repository with a single root `action.yml` and a unique name (not an existing action, user, org or category). The owner must accept the Marketplace Developer Agreement, and the publisher must use 2FA.",
+      "docs": {
+        "title": "Publishing actions in GitHub Marketplace",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+      }
+    },
+    {
+      "id": "gh200-fc-027",
+      "domain": "d3",
+      "front": "What release strategy does GitHub recommend for actions?",
+      "back": "Publish semantic version releases (`v1.2.3`), move a major tag (`v1`) to the latest compatible release, and create a new major tag for breaking changes. The most stable reference for consumers is a full commit SHA.",
+      "docs": {
+        "title": "Managing custom actions: release management",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/manage-custom-actions#using-release-management-for-actions"
+      }
+    },
+    {
+      "id": "gh200-fc-028",
+      "domain": "d3",
+      "front": "What do immutable releases lock?",
+      "back": "The release's Git tag (it can't be moved or deleted) and its assets (they can't be changed). Each release also gets a release attestation. The title and notes stay editable.",
+      "docs": {
+        "title": "Immutable releases",
+        "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases"
+      }
+    },
+    {
+      "id": "gh200-fc-029",
+      "domain": "d4",
+      "front": "An org allows only actions defined in the organization. What breaks, and how do you fix it?",
+      "back": "`actions/checkout` and every other GitHub-authored action are blocked. Switch to the \"allow … and select\" option and tick **Allow actions created by GitHub**.",
+      "docs": {
+        "title": "Allowing select actions and reusable workflows",
+        "url": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization#allowing-select-actions-and-reusable-workflows-to-run"
+      }
+    },
+    {
+      "id": "gh200-fc-030",
+      "domain": "d4",
+      "front": "Write an allow list that permits every action except `space-org/action`.",
+      "back": "`*, !space-org/action@*`. A leading `!` blocks a pattern, `*` is a wildcard, commas separate patterns, and the list holds at most 1,000 entries.",
+      "docs": {
+        "title": "Allowing select actions and reusable workflows",
+        "url": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization#allowing-select-actions-and-reusable-workflows-to-run"
+      }
+    },
+    {
+      "id": "gh200-fc-031",
+      "domain": "d4",
+      "front": "What does the policy **Require actions to be pinned to a full-length commit SHA** cover?",
+      "back": "Every action, including your own and GitHub's (`actions/*`). Reusable workflows can still be referenced by tag.",
+      "docs": {
+        "title": "Disabling or limiting GitHub Actions for your organization",
+        "url": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization"
+      }
+    },
+    {
+      "id": "gh200-fc-032",
+      "domain": "d4",
+      "front": "What network access does a self-hosted runner need?",
+      "back": "Outbound HTTPS on port 443 to the GitHub domains (long polling) and at least 70 kbps. No inbound ports are needed. If the org uses an IP allow list, add the runner's IP to it.",
+      "docs": {
+        "title": "Self-hosted runners reference: Communication",
+        "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners#communication"
+      }
+    },
+    {
+      "id": "gh200-fc-033",
+      "domain": "d4",
+      "front": "When is a self-hosted runner removed automatically?",
+      "back": "When it hasn't connected to GitHub Actions for more than 14 days, or more than 1 day for an ephemeral runner.",
+      "docs": {
+        "title": "Removing self-hosted runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/remove-runners"
+      }
+    },
+    {
+      "id": "gh200-fc-034",
+      "domain": "d4",
+      "front": "Why does GitHub recommend ephemeral runners for autoscaling?",
+      "back": "An ephemeral runner (`--ephemeral`, or a JIT runner created through REST) takes exactly one job and is then de-registered. Each job gets a clean machine, and a compromised runner can't receive more jobs. ARC is the reference Kubernetes autoscaler.",
+      "docs": {
+        "title": "Self-hosted runners reference: ephemeral runners",
+        "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners#ephemeral-runners-for-autoscaling"
+      }
+    },
+    {
+      "id": "gh200-fc-035",
+      "domain": "d4",
+      "front": "Which runner does `runs-on: [self-hosted, linux, gpu]` select?",
+      "back": "A runner that has **all** three labels. Each label narrows the choice. You can also combine `group:` and `labels:`.",
+      "docs": {
+        "title": "Workflow syntax: choosing self-hosted runners",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#choosing-self-hosted-runners"
+      }
+    },
+    {
+      "id": "gh200-fc-036",
+      "domain": "d4",
+      "front": "The organization, repository and environment each define a secret with the same name. Which value does the job get?",
+      "back": "The environment's, because the lowest level wins (environment > repository > organization). Limits are 1,000 org, 100 repository and 100 environment secrets, each up to 48 KB.",
+      "docs": {
+        "title": "Secrets reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secrets#naming-your-secrets"
+      }
+    },
+    {
+      "id": "gh200-fc-037",
+      "domain": "d4",
+      "front": "How do you create a repository secret through the REST API?",
+      "back": "`GET …/actions/secrets/public-key`, encrypt the value with LibSodium, then `PUT /repos/{owner}/{repo}/actions/secrets/{name}` with `encrypted_value` and `key_id`.",
+      "docs": {
+        "title": "REST API: Create or update a repository secret",
+        "url": "https://docs.github.com/en/rest/actions/secrets#create-or-update-a-repository-secret"
+      }
+    },
+    {
+      "id": "gh200-fc-038",
+      "domain": "d5",
+      "front": "How do required reviewers work on an environment?",
+      "back": "Up to 6 users or teams can be listed, and one approval lets the job proceed. *Prevent self-review* blocks the person who triggered the job. Environment secrets are released only after approval.",
+      "docs": {
+        "title": "Deployments and environments: Required reviewers",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments#required-reviewers"
+      }
+    },
+    {
+      "id": "gh200-fc-039",
+      "domain": "d5",
+      "front": "How do you use `github.event.pull_request.title` safely in a `run` script?",
+      "back": "Assign it to an intermediate `env:` variable and reference `\"$TITLE\"` in the shell, or pass it as an action input. Never put `${{ }}` with untrusted data directly in `run:`.",
+      "docs": {
+        "title": "Secure use: intermediate environment variable",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use#use-an-intermediate-environment-variable"
+      }
+    },
+    {
+      "id": "gh200-fc-040",
+      "domain": "d5",
+      "front": "When does the `GITHUB_TOKEN` expire?",
+      "back": "When the job finishes, or at its maximum lifetime: 6 hours on GitHub-hosted runners, and it can only be refreshed for up to 24 hours on self-hosted runners. A new token is created for every job.",
+      "docs": {
+        "title": "GITHUB_TOKEN",
+        "url": "https://docs.github.com/en/actions/concepts/security/github_token"
+      }
+    },
+    {
+      "id": "gh200-fc-041",
+      "domain": "d5",
+      "front": "Which permission does OIDC need, and what does the cloud provider check?",
+      "back": "`id-token: write`. The provider validates claims such as `sub` (for example `repo:org/repo:environment:prod`) and `aud` against its trust policy, then issues a short-lived token valid for that job.",
+      "docs": {
+        "title": "OpenID Connect",
+        "url": "https://docs.github.com/en/actions/concepts/security/openid-connect"
+      }
+    },
+    {
+      "id": "gh200-fc-042",
+      "domain": "d5",
+      "front": "Why pin third-party actions to a full commit SHA?",
+      "back": "Tags can be moved or deleted if the action's repository is compromised. Replacing the code behind a full SHA would require a SHA-1 collision. Check that the SHA comes from the action's own repository, not a fork.",
+      "docs": {
+        "title": "Secure use: using third-party actions",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use#using-third-party-actions"
+      }
+    },
+    {
+      "id": "gh200-fc-043",
+      "domain": "d5",
+      "front": "Which permissions does `actions/attest` need to attest a binary?",
+      "back": "`id-token: write`, `attestations: write` and `contents: read`, plus `packages: write` for container images. Verify with `gh attestation verify FILE -R owner/repo`.",
+      "docs": {
+        "title": "Using artifact attestations",
+        "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations"
+      }
+    },
+    {
+      "id": "gh200-fc-044",
+      "domain": "d5",
+      "front": "Which SLSA level do artifact attestations provide?",
+      "back": "SLSA v1.0 Build Level 2 on their own. Building inside a shared reusable workflow, which isolates the build from the caller, can reach Build Level 3.",
+      "docs": {
+        "title": "Artifact attestations: SLSA levels",
+        "url": "https://docs.github.com/en/actions/concepts/security/artifact-attestations#slsa-levels-for-artifact-attestations"
+      }
+    },
+    {
+      "id": "gh200-fc-045",
+      "domain": "d5",
+      "front": "Why is checking out the PR head in a `pull_request_target` workflow dangerous?",
+      "back": "`pull_request_target` runs the base branch's workflow with secrets and a read/write token, even for forks. Running untrusted PR code there can leak secrets or poison caches.",
+      "docs": {
+        "title": "Events that trigger workflows: pull_request_target",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request_target"
+      }
+    },
+    {
+      "id": "gh200-fc-046",
+      "domain": "d5",
+      "front": "What are the default cache eviction rules, and what does `cache-mode: read` do?",
+      "back": "Caches unused for 7 days are evicted, and the default limit is 10 GB per repository (oldest evicted first). `cache-mode: read` lets a job restore caches but not save them; low-trust triggers get this by default.",
+      "docs": {
+        "title": "Dependency caching reference",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#usage-limits-and-eviction-policy"
+      }
+    }
+  ]
+}

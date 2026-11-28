@@ -1,0 +1,120 @@
+{
+  "official": [
+    {
+      "title": "GitHub Advanced Security certification (GH-500)",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-advanced-security/",
+      "kind": "certification",
+      "description": "Exam overview, 100-minute proctored exam, languages, price and scheduling through Pearson VUE."
+    },
+    {
+      "title": "Study guide for Exam GH-500",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500",
+      "kind": "study-guide",
+      "description": "Official skills measured as of July 2026 (six domains) plus the change log and study resources."
+    },
+    {
+      "title": "Course GH-500T00-A: GitHub Advanced Security",
+      "url": "https://learn.microsoft.com/en-us/training/courses/gh-500t00",
+      "kind": "course",
+      "description": "One-day instructor-led course built on the two GitHub Advanced Security learning paths."
+    },
+    {
+      "title": "Practice Assessments for Microsoft Certifications (includes GH-500)",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications",
+      "kind": "practice",
+      "description": "Free practice assessment hub; GH-500: GitHub Advanced Security is listed. The certification page also links its practice assessment."
+    },
+    {
+      "title": "Exam sandbox",
+      "url": "https://aka.ms/examdemo",
+      "kind": "sandbox",
+      "description": "Try the exam user interface and question types before exam day."
+    }
+  ],
+  "learningPaths": [
+    {
+      "title": "GitHub Advanced Security Part 1 of 2",
+      "url": "https://learn.microsoft.com/en-us/training/paths/github-advanced-security/",
+      "description": "Intro to GHAS, Dependabot security updates and dependency review, secret scanning, and configuring code scanning (4 modules)."
+    },
+    {
+      "title": "GitHub Advanced Security Part 2 of 2",
+      "url": "https://learn.microsoft.com/en-us/training/paths/github-advanced-security-2/",
+      "description": "CodeQL databases and queries, code scanning with CodeQL, GHAS administration and rollout, security policies and rulesets (4 modules)."
+    }
+  ],
+  "handsOn": [
+    {
+      "title": "GitHub Skills: Introduction to secret scanning",
+      "url": "https://github.com/skills/introduction-to-secret-scanning",
+      "description": "Enable secret scanning, review and close alerts as revoked, then turn on push protection and see a blocked commit."
+    },
+    {
+      "title": "GitHub Skills: Secure your repository's supply chain",
+      "url": "https://github.com/skills/secure-repository-supply-chain",
+      "description": "Explore the dependency graph, Dependabot alerts, security updates and version updates."
+    },
+    {
+      "title": "GitHub Skills: Introduction to CodeQL",
+      "url": "https://github.com/skills/introduction-to-codeql",
+      "description": "Enable code scanning, review a data-flow alert (source to sink), dismiss an alert and fix a SQL injection."
+    },
+    {
+      "title": "GitHub Skills: Configure CodeQL language matrix",
+      "url": "https://github.com/skills/configure-codeql-language-matrix",
+      "description": "Turn a CodeQL workflow into a language matrix and run autobuild only for compiled languages."
+    }
+  ],
+  "docs": [
+    {
+      "title": "About GitHub Advanced Security",
+      "url": "https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security",
+      "description": "What GitHub Secret Protection and GitHub Code Security each include, and what is free for public repositories."
+    },
+    {
+      "title": "GitHub security features",
+      "url": "https://docs.github.com/en/code-security/getting-started/github-security-features",
+      "description": "Feature-by-feature list: free for all plans vs. Secret Protection vs. Code Security."
+    },
+    {
+      "title": "Push protection",
+      "url": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection",
+      "description": "Push protection for repositories vs. for users, bypass reasons and the alerts they create."
+    },
+    {
+      "title": "Delegated bypass for push protection",
+      "url": "https://docs.github.com/en/code-security/concepts/secret-security/delegated-bypass",
+      "description": "Bypass lists, exemptions for trusted automation and the 7-day bypass request review cycle."
+    },
+    {
+      "title": "Dependabot auto-triage rules",
+      "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-auto-triage-rules",
+      "description": "GitHub presets and custom rules that dismiss, snooze or trigger security updates for Dependabot alerts."
+    },
+    {
+      "title": "Dependency review",
+      "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review",
+      "description": "Pre-merge dependency diff, the dependency review action and organization-wide enforcement with rulesets."
+    },
+    {
+      "title": "About setup types for code scanning",
+      "url": "https://docs.github.com/en/code-security/concepts/code-scanning/setup-types",
+      "description": "Default setup vs. advanced setup (GitHub Actions or an external CI system)."
+    },
+    {
+      "title": "CodeQL query suites",
+      "url": "https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-query-suites",
+      "description": "default, security-extended and security-and-quality suites, and custom .qls suites."
+    },
+    {
+      "title": "About security campaigns",
+      "url": "https://docs.github.com/en/code-security/concepts/security-at-scale/about-security-campaigns",
+      "description": "Group code scanning and secret scanning alerts and burn down security debt with developers."
+    },
+    {
+      "title": "Enabling security features at scale",
+      "url": "https://docs.github.com/en/code-security/concepts/security-at-scale/organization-security",
+      "description": "Security configurations (repository-level enablement) vs. global settings (organization-level)."
+    }
+  ]
+}

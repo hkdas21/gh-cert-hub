@@ -1,0 +1,155 @@
+{
+  "official": [
+    {
+      "title": "GitHub Foundations certification (Exam GH-900)",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/",
+      "kind": "certification",
+      "description": "Official certification page: audience, 100-minute proctored exam, price, languages, scheduling through Pearson VUE, and the no-renewal policy for this fundamentals credential."
+    },
+    {
+      "title": "Study guide for Exam GH-900: GitHub Foundations",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-900",
+      "kind": "study-guide",
+      "description": "Skills measured as of January 2026 (seven domains with weights), passing score of 700, change log and recommended study resources."
+    },
+    {
+      "title": "Course GH-900T00-A: GitHub Foundations",
+      "url": "https://learn.microsoft.com/en-us/training/courses/gh-900t00",
+      "kind": "course",
+      "description": "Two-day instructor-led course (or self-paced) built from the GitHub Foundations Part 1 and Part 2 learning paths."
+    },
+    {
+      "title": "GitHub Foundations practice assessment",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/practice/assessment?assessment-type=practice&assessmentId=954809103&practice-assessment-type=certification",
+      "kind": "practice",
+      "description": "Free Microsoft Learn practice assessment that mirrors the style, wording and difficulty of exam questions (sign-in required; also linked from the certification page)."
+    },
+    {
+      "title": "Exam sandbox (demo of the exam experience)",
+      "url": "https://aka.ms/examdemo",
+      "kind": "sandbox",
+      "description": "Try the exam user interface and the different question types before exam day."
+    }
+  ],
+  "learningPaths": [
+    {
+      "title": "GitHub Foundations Part 1 of 2",
+      "url": "https://learn.microsoft.com/en-us/training/paths/github-foundations/",
+      "description": "8 modules: Introduction to Git, Introduction to GitHub, GitHub's products, code scanning, GitHub Copilot, Codespaces, GitHub Projects and Markdown."
+    },
+    {
+      "title": "GitHub Foundations Part 2 of 2",
+      "url": "https://learn.microsoft.com/en-us/training/paths/github-foundations-2/",
+      "description": "8 modules: contributing to open source, InnerSource, secure repositories, GitHub administration, authentication and authorization, pull requests, repository history and Copilot with Python."
+    },
+    {
+      "title": "Module: Manage an InnerSource program by using GitHub",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-innersource-program-github/",
+      "description": "Discoverable repositories, READMEs, issue and pull request templates, transparency and measuring InnerSource success (part of Foundations Part 2)."
+    }
+  ],
+  "handsOn": [
+    {
+      "title": "GitHub Skills: Introduction to GitHub",
+      "url": "https://github.com/skills/introduction-to-github",
+      "description": "Create a branch, commit a file, open and merge a pull request in under an hour."
+    },
+    {
+      "title": "GitHub Skills: Communicate using Markdown",
+      "url": "https://github.com/skills/communicate-using-markdown",
+      "description": "Headings, images, code examples and task lists in a real pull request."
+    },
+    {
+      "title": "GitHub Skills: Review pull requests",
+      "url": "https://github.com/skills/review-pull-requests",
+      "description": "Assign, review, suggest changes, apply suggestions and merge."
+    },
+    {
+      "title": "GitHub Skills: Resolve merge conflicts",
+      "url": "https://github.com/skills/resolve-merge-conflicts",
+      "description": "Learn why conflicts happen and fix one in the web editor."
+    },
+    {
+      "title": "GitHub Skills: Introduction to repository management",
+      "url": "https://github.com/skills/introduction-to-repository-management",
+      "description": "Rulesets, contributor guidance, code ownership and security updates for a shared repository."
+    },
+    {
+      "title": "GitHub Skills: Hello GitHub Actions",
+      "url": "https://github.com/skills/hello-github-actions",
+      "description": "Create a workflow file, add a job and a run step, and watch it run."
+    },
+    {
+      "title": "GitHub Skills: Code with Codespaces",
+      "url": "https://github.com/skills/code-with-codespaces",
+      "description": "Create, customize and use a codespace with a dev container configuration."
+    },
+    {
+      "title": "GitHub Skills: GitHub Pages",
+      "url": "https://github.com/skills/github-pages",
+      "description": "Enable GitHub Pages and publish a simple Jekyll site with a blog post."
+    },
+    {
+      "title": "GitHub Skills: Getting started with GitHub Copilot",
+      "url": "https://github.com/skills/getting-started-with-github-copilot",
+      "description": "Use a preconfigured codespace and different ways of working with Copilot to explain, write, plan and review code."
+    },
+    {
+      "title": "GitHub Skills: Expand your team with Copilot",
+      "url": "https://github.com/skills/expand-your-team-with-copilot",
+      "description": "Assign issues to Copilot's agent on GitHub and review the pull requests it opens."
+    }
+  ],
+  "docs": [
+    {
+      "title": "About Git",
+      "url": "https://docs.github.com/en/get-started/using-git/about-git",
+      "description": "Version control, distributed VCS, repositories, commits, branches and the core Git commands."
+    },
+    {
+      "title": "GitHub flow",
+      "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+      "description": "The lightweight branch → commit → pull request → review → merge → delete workflow."
+    },
+    {
+      "title": "Types of GitHub accounts",
+      "url": "https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts",
+      "description": "Personal, managed user, organization and enterprise accounts."
+    },
+    {
+      "title": "About code owners",
+      "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners",
+      "description": "CODEOWNERS location, syntax and automatic review requests."
+    },
+    {
+      "title": "Linking a pull request to an issue",
+      "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue",
+      "description": "Closing keywords and manual links from the Development sidebar."
+    },
+    {
+      "title": "About Projects",
+      "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects",
+      "description": "Table, board and roadmap layouts, custom fields, automation and insights."
+    },
+    {
+      "title": "Plans for GitHub Copilot",
+      "url": "https://docs.github.com/copilot/get-started/plans",
+      "description": "Copilot Free, Student, Pro, Pro+, Max, Business and Enterprise compared."
+    },
+    {
+      "title": "Repository roles for an organization",
+      "url": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization",
+      "description": "Read, Triage, Moderate, Write, Maintain and Admin permissions."
+    },
+    {
+      "title": "About protected branches",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+      "description": "Branch protection settings such as required reviews and status checks."
+    },
+    {
+      "title": "About GitHub Sponsors",
+      "url": "https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors",
+      "description": "Funding open source maintainers, fees and eligibility."
+    }
+  ]
+}

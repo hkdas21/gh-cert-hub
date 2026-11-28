@@ -1,0 +1,183 @@
+{
+  "code": "GH-200",
+  "slug": "gh-200",
+  "title": "GitHub Actions",
+  "level": "Intermediate",
+  "accent": "#8250df",
+  "tagline": "Author, consume, troubleshoot, secure and govern GitHub Actions workflows and custom actions.",
+  "audience": "DevOps engineers, developers and IT professionals who automate CI/CD with GitHub Actions.",
+  "skillsAsOf": "January 2026",
+  "passingScore": 700,
+  "maxScore": 1000,
+  "simulation": {
+    "questions": 50,
+    "minutes": 100,
+    "caseStudies": 1
+  },
+  "studyGuide": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
+  "domains": [
+    {
+      "id": "d1",
+      "title": "Author and manage workflows",
+      "weight": "20–25%",
+      "weightMid": 22.5,
+      "objectives": [
+        {
+          "group": "Configure workflow triggers and events",
+          "items": [
+            "Configure workflows to run for scheduled, manual, webhook, and repository events",
+            "Choose appropriate scope, permissions, and events for workflow automation",
+            "Define and validate workflow_dispatch inputs and pass inputs and secrets to reusable workflows via workflow_call"
+          ]
+        },
+        {
+          "group": "Design and implement workflow structure",
+          "items": [
+            "Use jobs, steps, and conditional logic",
+            "Implement dependencies between jobs",
+            "Use workflow commands and environment variables",
+            "Use service containers for dependent services",
+            "Use strategy and matrix (include/exclude, fail-fast, max-parallel)",
+            "Implement YAML anchors and aliases to reuse mappings within a workflow file",
+            "Use predefined contexts (github, runner, env, vars, secrets, inputs, matrix, needs, strategy, job, steps)",
+            "Evaluate expressions with ${{ }} and prevent secret leakage in logs",
+            "Leverage editor tooling (GitHub Actions VS Code extension, schema validation)"
+          ]
+        },
+        {
+          "group": "Manage workflow execution and outputs",
+          "items": [
+            "Configure caching and artifact management; apply retention policies",
+            "Pass data between jobs and steps (artifacts, outputs, GITHUB_ENV, GITHUB_OUTPUT, reusable workflow outputs)",
+            "Generate job summaries using GITHUB_STEP_SUMMARY",
+            "Add workflow status badges and environment protections"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "title": "Consume and troubleshoot workflows",
+      "weight": "15–20%",
+      "weightMid": 17.5,
+      "objectives": [
+        {
+          "group": "Interpret workflow behavior and results",
+          "items": [
+            "Identify workflow triggers and effects from configuration and logs",
+            "Diagnose failed workflow runs using logs and run history",
+            "Expand and interpret YAML anchors, aliases, and merged mappings",
+            "Interpret matrix expansions and selectively re-run individual matrix jobs"
+          ]
+        },
+        {
+          "group": "Access workflow artifacts and logs",
+          "items": [
+            "Locate workflows, logs, and artifacts in the UI and via API",
+            "Download and manage workflow artifacts"
+          ]
+        },
+        {
+          "group": "Use and manage workflow templates",
+          "items": [
+            "Consume organization-level and reusable workflows",
+            "Consume non-public organization workflow templates",
+            "Use starter workflows (workflow templates) and customize them",
+            "Differentiate workflow templates vs reusable workflows vs composite actions",
+            "Contrast disabling and deleting workflows"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "title": "Author and maintain actions",
+      "weight": "15–20%",
+      "weightMid": 17.5,
+      "objectives": [
+        {
+          "group": "Create and troubleshoot custom actions",
+          "items": [
+            "Identify and implement action types (JavaScript, Docker container, composite); understand immutable actions",
+            "Troubleshoot action execution and errors"
+          ]
+        },
+        {
+          "group": "Define action structure and metadata",
+          "items": [
+            "Specify required files, directory structure, and metadata (action.yml)",
+            "Implement workflow commands within actions"
+          ]
+        },
+        {
+          "group": "Distribute and maintain actions",
+          "items": [
+            "Select distribution models (public, private, internal, Marketplace)",
+            "Publish actions to the GitHub Marketplace",
+            "Apply versioning and release strategies"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "title": "Manage GitHub Actions for the enterprise",
+      "weight": "20–25%",
+      "weightMid": 22.5,
+      "objectives": [
+        {
+          "group": "Distribute and govern actions and workflows",
+          "items": [
+            "Define and manage reusable components and templates",
+            "Control access to actions and workflows within the enterprise",
+            "Configure organizational use policies"
+          ]
+        },
+        {
+          "group": "Manage runners at scale",
+          "items": [
+            "Configure and monitor GitHub-hosted and self-hosted runners",
+            "Apply IP allow lists and networking settings",
+            "Manage runner groups and troubleshoot runner issues",
+            "Identify preinstalled software on GitHub-hosted runners and install additional software at runtime"
+          ]
+        },
+        {
+          "group": "Manage encrypted secrets and variables",
+          "items": [
+            "Define and scope secrets and variables at organization, repository, and environment levels",
+            "Access and use secrets and variables in workflows and actions; manage them via REST API"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "title": "Secure and optimize automation",
+      "weight": "10–15%",
+      "weightMid": 12.5,
+      "objectives": [
+        {
+          "group": "Implement security best practices",
+          "items": [
+            "Use environment protections and approval gates",
+            "Identify and use trustworthy actions from the Marketplace",
+            "Mitigate script injection",
+            "Understand the GITHUB_TOKEN lifecycle and configure granular permissions",
+            "Use OpenID Connect (id-token) for cloud provider federation",
+            "Pin third-party actions to full commit SHAs",
+            "Enforce action usage policies (allow/deny lists)",
+            "Generate and verify artifact attestations / provenance"
+          ]
+        },
+        {
+          "group": "Optimize workflow performance and cost",
+          "items": [
+            "Configure caching and artifact retention for efficiency",
+            "Recommend strategies for scaling and optimizing workflows"
+          ]
+        }
+      ]
+    }
+  ]
+}

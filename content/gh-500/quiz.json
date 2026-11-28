@@ -1,0 +1,1122 @@
+{
+  "questions": [
+    {
+      "id": "gh500-q-001",
+      "domain": "d1",
+      "type": "single",
+      "stem": "Woodgrove Bank's private repositories are hosted on GitHub Enterprise Cloud. The security team must block pushes that contain cloud provider keys and must also detect the bank's own internal token format. Which product should the bank purchase?",
+      "options": [
+        "GitHub Secret Protection",
+        "GitHub Code Security",
+        "GitHub Copilot Business",
+        "Nothing — Dependabot covers this in every plan"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**GitHub Secret Protection** bundles the secret-focused features: secret scanning, push protection (blocks secrets at push time), custom patterns (detects organization-specific token formats), AI-detected secrets and delegated bypass. **GitHub Code Security** is the tempting distractor, but it covers code scanning, Copilot Autofix, dependency review and premium Dependabot features — not push protection or custom patterns. Dependabot deals with vulnerable dependencies, not leaked credentials.",
+      "docs": [
+        {
+          "title": "About GitHub Advanced Security",
+          "url": "https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-002",
+      "domain": "d1",
+      "type": "single",
+      "stem": "You manage a private repository in an organization on GitHub Team. The organization has **not** purchased GitHub Code Security or GitHub Secret Protection. Which feature can you still use in this repository?",
+      "options": [
+        "Dependabot alerts",
+        "Code scanning with CodeQL",
+        "Push protection for the repository",
+        "Dependency review on pull requests"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The dependency graph and Dependabot alerts are included in **all** GitHub plans, including for private repositories. Code scanning and secret scanning are free only for public repositories; on private or internal repositories you must buy the matching product. Dependency review is tempting because it builds on the free dependency graph, but for private repositories it is part of GitHub Code Security.",
+      "docs": [
+        {
+          "title": "About GitHub Advanced Security",
+          "url": "https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security"
+        },
+        {
+          "title": "GitHub security features",
+          "url": "https://docs.github.com/en/code-security/getting-started/github-security-features"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-003",
+      "domain": "d1",
+      "type": "yesno",
+      "stem": "Your organization uses GitHub Code Security and GitHub Secret Protection. For each statement about security overview, select **Yes** if the statement is true. Otherwise, select **No**.",
+      "statements": [
+        {
+          "text": "Organization owners and security managers can view security data across all repositories in the organization.",
+          "answer": true
+        },
+        {
+          "text": "An organization member sees data only for repositories where they have access to security alerts.",
+          "answer": true
+        },
+        {
+          "text": "Security overview aggregates alerts from every branch of each repository.",
+          "answer": false
+        }
+      ],
+      "explanation": "Security overview is permission-aware: owners and security managers see every repository, while other members see only repositories whose security alerts they can access. The data reflects the **default branch** of each repository, not every branch — alerts that exist only on feature branches are not summarized there.",
+      "docs": [
+        {
+          "title": "Security overview",
+          "url": "https://docs.github.com/en/code-security/concepts/security-at-scale/security-overview"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-004",
+      "domain": "d1",
+      "type": "single",
+      "stem": "A developer pushes a token issued by a secret scanning partner to a **public** repository. Which statement describes how the resulting *partner alert* is handled?",
+      "options": [
+        "It is sent directly to the service provider that issued the token so the provider can act, for example by revoking it.",
+        "It is shown in the repository's Security and quality tab for the repository administrators to triage.",
+        "It blocks the push until the service provider approves it.",
+        "It is placed in the generic alerts list because it has a higher false-positive rate."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Partner alerts are reported **directly to the secret provider** through the secret scanning partner program; they are not shown in the repository's Security and quality tab, and repository administrators do not need to act on them. What administrators see in the tab are *user alerts* and *push protection alerts* — a different alert type. Partner alerts do not block pushes, and the generic list is for generic patterns and AI-detected secrets.",
+      "docs": [
+        {
+          "title": "About secret scanning alerts",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/about-alerts"
+        },
+        {
+          "title": "Secret scanning",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-005",
+      "domain": "d1",
+      "type": "multiple",
+      "stem": "Which two features are included in GitHub Code Security? Each correct answer presents a complete solution. Choose two.",
+      "options": [
+        "Copilot Autofix",
+        "Dependency review",
+        "Push protection",
+        "Custom patterns",
+        "Delegated bypass for push protection"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "GitHub Code Security includes code scanning, the CodeQL CLI, **Copilot Autofix**, AI Scan, security campaigns, custom Dependabot auto-triage rules, **dependency review** and security overview. Push protection, custom patterns and delegated bypass are GitHub **Secret Protection** features. Security campaigns and security overview appear in both products, which is why they are not offered here as a deciding option.",
+      "docs": [
+        {
+          "title": "About GitHub Advanced Security",
+          "url": "https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-006",
+      "domain": "d1",
+      "type": "single",
+      "stem": "A developer with the Write role wants to start a security campaign that groups SQL injection alerts from 20 repositories. What is required?",
+      "options": [
+        "An organization owner or security manager must create the campaign from the organization's Security and quality tab.",
+        "The developer can create the campaign from any repository where they have write access.",
+        "A repository administrator must create one campaign in each of the 20 repositories.",
+        "An enterprise owner must create the campaign from the enterprise policies page."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Security campaigns are an **organization-level** feature created and managed from the organization's Security and quality tab by organization owners and security managers (or organization members with the admin role). Developers with write access *contribute* to campaigns — they are notified and can be assigned alerts — but they do not create them. Campaigns are not created per repository or from enterprise policies.",
+      "docs": [
+        {
+          "title": "Creating and managing security campaigns",
+          "url": "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/remediate-alerts-at-scale/creating-managing-security-campaigns"
+        },
+        {
+          "title": "About security campaigns",
+          "url": "https://docs.github.com/en/code-security/concepts/security-at-scale/about-security-campaigns"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-007",
+      "domain": "d1",
+      "type": "single",
+      "stem": "A developer removes a leaked API key from the latest commit of a private repository and pushes the change. The secret scanning alert for the key is still open. What should happen next?",
+      "options": [
+        "Rotate and revoke the key, then manually close the alert with an accurate reason such as Revoked.",
+        "Nothing; secret scanning automatically closes the alert after the next scan.",
+        "Close the alert as False positive because the key is no longer in the code.",
+        "Add the file to secret_scanning.yml so that the alert is deleted."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Once a secret is committed it should be treated as **compromised** — it is still in the Git history. Secret scanning does **not** automatically close an alert when the token is removed; you must rotate/revoke the credential and then close the alert manually, adding a comment for the audit trail. *False positive* is tempting but wrong: the secret was real, and mislabeling it corrupts your metrics. Adding the path to `paths-ignore` closes alerts in that path as *ignored by configuration*; it does not revoke the leaked credential.",
+      "docs": [
+        {
+          "title": "Resolving alerts from secret scanning",
+          "url": "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-secret-scanning-alerts/resolving-alerts"
+        },
+        {
+          "title": "Secret scanning",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-008",
+      "domain": "d2",
+      "type": "single",
+      "stem": "A developer notices that her pushes to public repositories on GitHub.com are blocked when they contain supported secrets, although she never changed any setting. Which statement explains this behavior?",
+      "options": [
+        "It is push protection for users, which is enabled by default and creates no alerts on bypass unless the repository also has push protection enabled.",
+        "It is push protection for repositories, which is enabled by default for every repository.",
+        "Her personal account has a GitHub Secret Protection license assigned.",
+        "It is delegated bypass, which blocks pushes until a reviewer approves them."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "There are two kinds of push protection. **Push protection for users** is on by default for every GitHub.com account and stops you pushing supported secrets to public repositories; bypassing it alone does not generate an alert. **Push protection for repositories** is the tempting distractor: it requires GitHub Secret Protection, is **disabled by default**, and must be enabled by a repository admin, organization owner, security manager or enterprise owner.",
+      "docs": [
+        {
+          "title": "Push protection",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-009",
+      "domain": "d2",
+      "type": "single",
+      "stem": "You enable scanning for generic patterns on a repository. Secret scanning then detects an RSA private key. Where is the resulting alert listed?",
+      "options": [
+        "In the generic alerts list, which you toggle to from the default alerts list",
+        "In the default alerts list alongside provider and custom pattern alerts",
+        "Only in the summary views of security overview",
+        "Nowhere — generic patterns are used only by push protection"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Alerts for generic secrets (structured secrets not tied to a provider, such as private keys and connection strings) and AI-detected secrets appear in the **generic alerts list** because they can have a higher false-positive rate. These alerts are capped at 5,000 per repository and are not shown in security overview summary views — only in the Secret scanning view. The default list holds provider patterns and custom patterns.",
+      "docs": [
+        {
+          "title": "About secret scanning alerts",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/about-alerts"
+        },
+        {
+          "title": "Enabling secret scanning for generic patterns",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-your-secrets/detect-secret-leaks/enabling-secret-scanning-for-generic-patterns"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-010",
+      "domain": "d2",
+      "type": "yesno",
+      "stem": "For each statement about custom patterns for secret scanning, select **Yes** if the statement is true. Otherwise, select **No**.",
+      "statements": [
+        {
+          "text": "Custom patterns can be defined at the repository, organization, or enterprise level.",
+          "answer": true
+        },
+        {
+          "text": "Running *Save and dry run* creates alerts for every match so that you can triage them.",
+          "answer": false
+        },
+        {
+          "text": "You can enable push protection for a custom pattern only after the pattern is published.",
+          "answer": true
+        },
+        {
+          "text": "Custom patterns use Hyperscan regular expression syntax, which is a subset of PCRE.",
+          "answer": true
+        }
+      ],
+      "explanation": "Custom patterns are regular expressions (Hyperscan constructs only, a subset of PCRE) defined at repository, organization or enterprise level. A **dry run** finds matches *without creating alerts* and shows a sample of up to 1,000 results so you can tune false positives. The push protection **Enable** button only becomes available after a successful dry run and publishing the pattern.",
+      "docs": [
+        {
+          "title": "Custom patterns",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/custom-patterns"
+        },
+        {
+          "title": "Defining custom patterns for secret scanning",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-your-secrets/customize-leak-detection/define-custom-patterns"
+        },
+        {
+          "title": "Custom patterns reference",
+          "url": "https://docs.github.com/en/code-security/reference/secret-security/custom-patterns"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-011",
+      "domain": "d2",
+      "type": "single",
+      "stem": "Validity checks are enabled for your organization. How does GitHub determine whether a detected secret is still active?",
+      "options": [
+        "It periodically sends the secret to the issuing provider and tests it against APIs provided by that service.",
+        "It compares the secret with the repository's GitHub Actions secrets.",
+        "It checks whether the secret still exists on the default branch.",
+        "It asks the commit author to confirm the status in the alert."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "With validity checks enabled, GitHub periodically checks a detected credential with its **issuer** (typically using GET requests to the least intrusive endpoints) and shows the status in the alert as active, inactive or unknown. For most secrets you can also run an on-demand check. Whether the secret is still in the code says nothing about whether it still works — a removed secret can remain valid.",
+      "docs": [
+        {
+          "title": "Validity checks",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/validity-checks"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-012",
+      "domain": "d2",
+      "type": "single",
+      "stem": "Push protection is enabled for a repository. A developer pushes a commit containing a supported token that **already has an open secret scanning alert** in that repository. What happens?",
+      "options": [
+        "The push is not blocked for that secret, because an alert already exists for it.",
+        "The push is blocked, and the developer must bypass push protection again.",
+        "The existing alert is automatically closed as Revoked.",
+        "A second, duplicate alert is created for the same secret."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Push protection does not block a secret that has already been detected in the repository and already has an alert — the problem is already being tracked. That is why open alerts should be remediated promptly: rotate and revoke the credential, and consider removing it from history. Alerts aren't closed automatically just because the token is removed or reused.",
+      "docs": [
+        {
+          "title": "Push protection from the command line",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/command-line-push-protection"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-013",
+      "domain": "d2",
+      "type": "multiple",
+      "stem": "Push protection for repositories is enabled. A contributor bypasses a block by selecting **I'll fix it later**. Which two actions does GitHub take? Each correct answer presents a complete solution. Choose two.",
+      "options": [
+        "Creates an open alert in the Security and quality tab",
+        "Adds the bypass event to the audit log",
+        "Revokes the secret with the provider",
+        "Reverts the commit after 7 days",
+        "Creates a closed alert resolved as false positive"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "When a contributor bypasses repository push protection, GitHub creates an alert, records the bypass in the **audit log**, and emails owners, security managers and repository administrators who watch the repository. The alert state depends on the reason: *I'll fix it later* → **open** alert; *It's used in tests* and *It's a false positive* → closed alerts with those resolutions. GitHub does not revoke secrets or revert commits for you.",
+      "docs": [
+        {
+          "title": "Push protection",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-014",
+      "domain": "d2",
+      "type": "dropdown",
+      "stem": "You are automating secret remediation. After rotating a leaked key and revoking the old one, your script must close secret scanning alert 42 with an accurate resolution. Complete the REST request by selecting the correct values.",
+      "exhibit": {
+        "lang": "http",
+        "code": "PATCH /repos/woodgrove/payments/secret-scanning/alerts/42\n{\n  \"state\": \"[[1]]\",\n  \"resolution\": \"[[2]]\",\n  \"resolution_comment\": \"Key rotated; old key revoked in the provider portal\"\n}"
+      },
+      "blanks": [
+        {
+          "options": [
+            "resolved",
+            "closed",
+            "dismissed"
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "revoked",
+            "wont_fix",
+            "false_positive",
+            "used_in_tests"
+          ],
+          "answer": 0
+        }
+      ],
+      "explanation": "The secret scanning alert endpoint uses `state` values `open` and `resolved`; when the state is `resolved`, a `resolution` is required — `false_positive`, `wont_fix`, `revoked` or `used_in_tests`. Because the credential was real and has been revoked, `revoked` is the accurate, auditable choice. `closed`/`dismissed` are code scanning or Dependabot vocabulary, not secret scanning states.",
+      "docs": [
+        {
+          "title": "REST API endpoints for secret scanning",
+          "url": "https://docs.github.com/en/rest/secret-scanning/secret-scanning"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-015",
+      "domain": "d3",
+      "type": "single",
+      "stem": "Which statement about the dependency graph is correct?",
+      "options": [
+        "Once enabled, it is updated automatically on every push and also includes dependencies sent through the dependency submission API.",
+        "It lists dependents for private repositories as well as public ones.",
+        "It is generated only from lock files; manifest files are ignored.",
+        "It contains only the dependencies that Dependabot has already updated."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The dependency graph summarizes the **manifest and lock files** in a repository plus any dependencies submitted through the **dependency submission API**. After you enable it, supported files are parsed immediately and the graph updates on every push. Dependents (other repositories that depend on yours) are reported only for public repositories. Dependabot consumes the graph; it does not define it.",
+      "docs": [
+        {
+          "title": "Dependency graph",
+          "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-graph"
+        },
+        {
+          "title": "Enabling the dependency graph",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/enable-dependency-graph"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-016",
+      "domain": "d3",
+      "type": "single",
+      "stem": "Which advisories in the GitHub Advisory Database can generate Dependabot alerts?",
+      "options": [
+        "GitHub-reviewed advisories, plus malware advisories when malware alerts are enabled",
+        "Every advisory, including unreviewed advisories imported from the National Vulnerability Database",
+        "Only advisories that have a CVE ID",
+        "Only advisories published from repositories in your organization"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The Advisory Database has three kinds of advisories: GitHub-reviewed, unreviewed, and malware. Dependabot alerts are created for **GitHub-reviewed** advisories (and for malware advisories if malware alerts are enabled). **Unreviewed** advisories come straight from the NVD feed and are not checked for validity or completeness, so they do not trigger alerts. A CVE ID is not required — many advisories are identified by their GHSA ID.",
+      "docs": [
+        {
+          "title": "GitHub Advisory Database",
+          "url": "https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/github-advisory-database"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-017",
+      "domain": "d3",
+      "type": "yesno",
+      "stem": "For each statement about Dependabot auto-triage rules, select **Yes** if the statement is true. Otherwise, select **No**.",
+      "statements": [
+        {
+          "text": "Auto-triage rules are applied before alert notifications are sent.",
+          "answer": true
+        },
+        {
+          "text": "An auto-dismissed alert can be reopened automatically if its metadata changes, for example if a dependency moves from development to runtime scope.",
+          "answer": true
+        },
+        {
+          "text": "The *Dismiss low impact issues for development-scoped dependencies* preset is enabled by default for private repositories.",
+          "answer": false
+        },
+        {
+          "text": "Custom auto-triage rules on private repositories require GitHub Code Security.",
+          "answer": true
+        }
+      ],
+      "explanation": "Rules run **before** notifications, so auto-dismissing low-risk alerts reduces noise. Auto-dismissed alerts keep the `resolution:auto-dismiss` reason, stay available for reporting, and can be **auto-reopened** when metadata changes. The development-scope preset is on by default for **public** repositories and is opt-in for private ones. GitHub presets are available everywhere, but custom rules on private repositories need GitHub Code Security.",
+      "docs": [
+        {
+          "title": "Dependabot auto-triage rules",
+          "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-auto-triage-rules"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-018",
+      "domain": "d3",
+      "type": "single",
+      "stem": "A Dependabot alert reports a vulnerable version of a package. Dependabot security updates are enabled. To which version does the security update pull request upgrade the package?",
+      "options": [
+        "The minimum version that resolves the vulnerability",
+        "The latest available version, including new major versions",
+        "Whatever version the `versioning-strategy` option selects",
+        "The version recommended in the advisory's CVSS vector"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Dependabot security updates raise a pull request that upgrades the vulnerable dependency to the **minimum patched version**, keeping the change as small as possible. Jumping to the latest major version is what version updates might do, and it increases breaking-change risk. CVSS vectors describe severity, not versions.",
+      "docs": [
+        {
+          "title": "Dependabot security updates",
+          "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-019",
+      "domain": "d3",
+      "type": "dropdown",
+      "stem": "You need Dependabot to keep the actions referenced in your repository's workflows up to date, checking once a week. Complete the `dependabot.yml` file by selecting the correct values.",
+      "exhibit": {
+        "lang": "yaml",
+        "code": "version: 2\nupdates:\n  - package-ecosystem: [[1]]\n    directory: [[2]]\n    schedule:\n      interval: [[3]]"
+      },
+      "blanks": [
+        {
+          "options": [
+            "\"github-actions\"",
+            "\"actions\"",
+            "\"workflows\""
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "\"/\"",
+            "\"/.github/actions\"",
+            "\"/src\""
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "\"weekly\"",
+            "\"every-week\"",
+            "\"7d\""
+          ],
+          "answer": 0
+        }
+      ],
+      "explanation": "Use `package-ecosystem: \"github-actions\"` with `directory: \"/\"`; Dependabot then searches `/.github/workflows` (and an `action.yml` in the root). `schedule.interval` accepts values such as `daily`, `weekly`, `monthly` or `cron` — not free-form durations.",
+      "docs": [
+        {
+          "title": "Keeping your actions up to date with Dependabot",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/auto-update-actions"
+        },
+        {
+          "title": "Dependabot options reference",
+          "url": "https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-020",
+      "domain": "d3",
+      "type": "multiple",
+      "stem": "You use the dependency review action. Pull requests must fail only when they introduce a **critical** vulnerability in a **runtime** dependency. Which two inputs should you set? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "fail-on-severity: critical",
+        "fail-on-scopes: runtime",
+        "warn-only: true",
+        "allow-ghsas: GHSA-abcd-1234-5679",
+        "comment-summary-in-pr: always"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "`fail-on-severity` sets the minimum severity that fails the check (low, moderate, high, critical) and `fail-on-scopes` limits failures to dependency scopes (runtime, development, unknown). `runtime` is already the default scope, so setting it explicitly documents intent. `warn-only: true` is the trap — it makes the action never fail, overriding `fail-on-severity`. `allow-ghsas` skips specific advisories, and `comment-summary-in-pr` only controls the PR comment.",
+      "docs": [
+        {
+          "title": "Configuring the dependency review action",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-dependency-review-action"
+        },
+        {
+          "title": "actions/dependency-review-action",
+          "url": "https://github.com/actions/dependency-review-action"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-021",
+      "domain": "d3",
+      "type": "single",
+      "stem": "An auditor asks what the SBOM exported from a repository's dependency graph contains. Which information is **not** included?",
+      "options": [
+        "Repositories that depend on this repository (dependents)",
+        "Package versions",
+        "Package licenses",
+        "Package identifiers"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The exported SBOM (SPDX format) inventories the project's dependencies with versions, package identifiers, licenses, transitive paths and copyright information. It does **not** include dependents — the repositories that consume yours.",
+      "docs": [
+        {
+          "title": "Exporting a software bill of materials for your repository",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/establish-provenance-and-integrity/export-dependencies-as-sbom"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-022",
+      "domain": "d4",
+      "type": "single",
+      "stem": "CodeQL default setup is enabled on a repository. Which event does **not** trigger a default setup scan?",
+      "options": [
+        "A pull request from a fork that targets the default branch",
+        "A push to the default branch",
+        "A push to a protected branch",
+        "A pull request from a branch in the same repository that targets the default branch"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Default setup scans when it is enabled, on pushes to the default branch or any protected branch, on pull requests against the default or a protected branch — **excluding pull requests from forks** — and weekly if a push or pull request triggered a scan in the last 180 days. To control triggers yourself (for example to scan fork PRs or change the schedule), use advanced setup.",
+      "docs": [
+        {
+          "title": "About setup types for code scanning",
+          "url": "https://docs.github.com/en/code-security/concepts/code-scanning/setup-types"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-023",
+      "domain": "d4",
+      "type": "single",
+      "stem": "A Java repository cannot be built in CI because it depends on an internal build server. You still want CodeQL to analyze it with advanced setup. Which `build-mode` should you configure?",
+      "options": [
+        "none",
+        "autobuild",
+        "manual",
+        "skip"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`build-mode: none` analyzes source without building it. It is available for interpreted languages and for some compiled languages — C/C++, C#, Java and Rust — and is what default setup uses for them. `autobuild` and `manual` both require a successful build (automatic or your own commands between `init` and `analyze`). `skip` is not a valid value.",
+      "docs": [
+        {
+          "title": "CodeQL code scanning for compiled languages",
+          "url": "https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/manage-your-configuration/codeql-for-compiled-languages"
+        },
+        {
+          "title": "Workflow configuration options for code scanning",
+          "url": "https://docs.github.com/en/code-security/reference/code-scanning/workflow-configuration-options"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-024",
+      "domain": "d4",
+      "type": "dropdown",
+      "stem": "A third-party SAST tool writes its findings to `results.sarif` in a GitHub Actions job. You need the findings to appear as code scanning alerts, labeled as a distinct analysis for this tool. Complete the workflow by selecting the correct values.",
+      "exhibit": {
+        "lang": "yaml",
+        "code": "jobs:\n  sast:\n    runs-on: ubuntu-latest\n    permissions:\n      [[1]]: write\n      contents: read\n    steps:\n      - uses: actions/checkout@v6\n      - run: ./run-sast.sh --format sarif --output results.sarif\n      - uses: github/codeql-action/[[2]]@v4\n        with:\n          sarif_file: results.sarif\n          [[3]]: third-party-sast"
+      },
+      "blanks": [
+        {
+          "options": [
+            "security-events",
+            "contents",
+            "actions"
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "upload-sarif",
+            "analyze",
+            "init"
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "category",
+            "tool",
+            "languages"
+          ],
+          "answer": 0
+        }
+      ],
+      "explanation": "Uploading code scanning results needs `security-events: write`. The `github/codeql-action/upload-sarif` action takes `sarif_file` and an optional `category`, which distinguishes this analysis from others on the same commit (a later upload with the same tool and category replaces earlier results). `analyze` runs CodeQL queries; it doesn't upload an external file.",
+      "docs": [
+        {
+          "title": "Uploading a SARIF file to GitHub",
+          "url": "https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file"
+        },
+        {
+          "title": "SARIF support for code scanning",
+          "url": "https://docs.github.com/en/code-security/reference/code-scanning/sarif-files/sarif-support"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-025",
+      "domain": "d4",
+      "type": "yesno",
+      "stem": "For each statement about SARIF uploads to code scanning, select **Yes** if the statement is true. Otherwise, select **No**.",
+      "statements": [
+        {
+          "text": "Code scanning supports SARIF version 2.1.0.",
+          "answer": true
+        },
+        {
+          "text": "A gzip-compressed SARIF file can be at most 10 MB.",
+          "answer": true
+        },
+        {
+          "text": "A single run in a SARIF file can contain results from several different tools.",
+          "answer": false
+        },
+        {
+          "text": "The upload-sarif action computes `partialFingerprints` when they are missing from the file.",
+          "answer": true
+        }
+      ],
+      "explanation": "Only SARIF 2.1.0 is supported, and the gzip-compressed file limit is 10 MB (there are also limits such as 20 runs per file and 25,000 results per run). Each run must contain results from **one** tool. GitHub uses `partialFingerprints` to track alerts across uploads; the upload-sarif action fills them in if missing, but uploading directly through the REST API does not, which can create duplicate alerts.",
+      "docs": [
+        {
+          "title": "SARIF support for code scanning",
+          "url": "https://docs.github.com/en/code-security/reference/code-scanning/sarif-files/sarif-support"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-026",
+      "domain": "d4",
+      "type": "single",
+      "stem": "A CodeQL alert reports that user input reaches a SQL query. You want to see each step that the tainted data takes from its source to the sink. What should you do?",
+      "options": [
+        "Open the alert and click **Show paths** to view the data flow.",
+        "Enable debug logging and re-run the workflow.",
+        "Switch the repository to the security-and-quality query suite.",
+        "Export the repository's SBOM."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "For data-flow (taint-tracking) alerts, code scanning shows how data moves through the code; **Show paths** displays the path from source to sink, and related paths are grouped under one alert. Debug logging helps troubleshoot the analysis itself, and changing the query suite changes which queries run — neither explains an existing alert.",
+      "docs": [
+        {
+          "title": "Code scanning alerts",
+          "url": "https://docs.github.com/en/code-security/concepts/code-scanning/code-scanning-alerts"
+        },
+        {
+          "title": "Triaging code scanning alerts in pull requests",
+          "url": "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/triage-alerts-in-pull-requests"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-027",
+      "domain": "d4",
+      "type": "single",
+      "stem": "CodeQL analysis in your advanced setup workflow fails, and the logs don't contain enough detail to diagnose the problem. Which change produces more detailed CodeQL logs and debug artifacts?",
+      "options": [
+        "Set `debug: true` on the `github/codeql-action/init` step.",
+        "Switch the query suite to `security-extended`.",
+        "Set `upload: never` on the analyze step.",
+        "Set a `category` on the analyze step."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Setting `debug: true` on `init` (or re-running jobs with debug logging enabled, or setting `ACTIONS_STEP_DEBUG`) produces verbose logs and uploads debug artifacts. Debug artifacts can contain source code, so handle them carefully. The other options change what is analyzed or uploaded, not how much diagnostic information you get.",
+      "docs": [
+        {
+          "title": "Logs are not detailed enough",
+          "url": "https://docs.github.com/en/code-security/reference/code-scanning/troubleshoot-analysis-errors/logs-not-detailed-enough"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-028",
+      "domain": "d4",
+      "type": "single",
+      "stem": "A single CodeQL job analyzes four languages listed in the `languages` input of the init step and regularly exceeds the job timeout. What should you do first?",
+      "options": [
+        "Use a matrix strategy so that each language is analyzed in a separate job.",
+        "Switch to the security-and-quality query suite.",
+        "Remove the `schedule` trigger from the workflow.",
+        "Set `build-mode: manual` for every language."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Languages listed in one `init` step are analyzed **one after another** in the same job. A matrix runs a job per language in parallel, which shortens each job (larger runners also help). security-and-quality adds *more* queries and slows analysis; removing the schedule doesn't change per-run duration.",
+      "docs": [
+        {
+          "title": "Analysis takes too long",
+          "url": "https://docs.github.com/en/code-security/reference/code-scanning/troubleshoot-analysis-errors/analysis-takes-too-long"
+        },
+        {
+          "title": "Configuring advanced setup for code scanning",
+          "url": "https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configuring-advanced-setup-for-code-scanning"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-029",
+      "domain": "d5",
+      "type": "single",
+      "stem": "Which identifier does GitHub assign to every advisory in the GitHub Advisory Database?",
+      "options": [
+        "A GHSA ID, such as GHSA-xxxx-xxxx-xxxx",
+        "A CVE ID, such as CVE-2026-12345",
+        "A CWE ID, such as CWE-89",
+        "An EPSS ID, such as EPSS-0.42"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Every advisory in the GitHub Advisory Database has a **GHSA ID** (`GHSA-xxxx-xxxx-xxxx`, using a restricted alphabet). Many advisories also reference a CVE ID, but not all have one. A CWE ID classifies the weakness type, and EPSS is a probability score, not an identifier.",
+      "docs": [
+        {
+          "title": "GitHub Advisory Database",
+          "url": "https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/github-advisory-database"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-030",
+      "domain": "d5",
+      "type": "single",
+      "stem": "What does a CVSS score describe?",
+      "options": [
+        "How severe a vulnerability is, based on its characteristics",
+        "The probability that a vulnerability will be exploited in the next 30 days",
+        "The category of software weakness that caused the vulnerability",
+        "Whether your code actually calls the vulnerable function"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The Common Vulnerability Scoring System rates **severity** (low, medium/moderate, high, critical); the Advisory Database supports CVSS 3.1 and 4.0, and CodeQL security severity is derived from CVSS. Exploit likelihood is **EPSS**, the weakness category is **CWE**, and whether vulnerable code is reached is a reachability signal — all different prioritization inputs.",
+      "docs": [
+        {
+          "title": "GitHub Advisory Database",
+          "url": "https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/github-advisory-database"
+        },
+        {
+          "title": "Code scanning alerts",
+          "url": "https://docs.github.com/en/code-security/concepts/code-scanning/code-scanning-alerts"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-031",
+      "domain": "d5",
+      "type": "single",
+      "stem": "Security researchers want a private way to report vulnerabilities in your public open source repository instead of opening public issues. What should you enable?",
+      "options": [
+        "Private vulnerability reporting",
+        "The secret scanning partner program",
+        "Dependabot security updates",
+        "Dependency review"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**Private vulnerability reporting** gives researchers a *Report a vulnerability* button; the report arrives privately as a proposed security advisory (the reporter is added as a collaborator), so maintainers can fix the issue — for example in a temporary private fork — before disclosure. The partner program is for token providers, and the other options deal with dependencies.",
+      "docs": [
+        {
+          "title": "Configuring private vulnerability reporting for a repository",
+          "url": "https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository"
+        },
+        {
+          "title": "Privately reporting a security vulnerability",
+          "url": "https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately"
+        },
+        {
+          "title": "Repository security advisories",
+          "url": "https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/repository-security-advisories"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-032",
+      "domain": "d5",
+      "type": "yesno",
+      "stem": "For each statement about CodeQL query suites, select **Yes** if the statement is true. Otherwise, select **No**.",
+      "statements": [
+        {
+          "text": "The default and security-extended suites are available with default setup.",
+          "answer": true
+        },
+        {
+          "text": "The security-and-quality suite can be selected in default setup.",
+          "answer": false
+        },
+        {
+          "text": "Using a custom query suite requires advanced setup.",
+          "answer": true
+        },
+        {
+          "text": "The security-extended suite contains all the queries in the default suite.",
+          "answer": true
+        }
+      ],
+      "explanation": "`default` (high precision, few false positives) and `security-extended` (\"Extended\" in the UI: default plus slightly lower precision/severity queries) are available in default setup. `security-and-quality` adds maintainability and reliability queries and is available only with **advanced setup**, as are custom `.qls` suites.",
+      "docs": [
+        {
+          "title": "CodeQL query suites",
+          "url": "https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-query-suites"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-033",
+      "domain": "d5",
+      "type": "single",
+      "stem": "You create a branch ruleset with the **Require code scanning results** rule for CodeQL. Pull requests must be blocked when they introduce critical or high security alerts, but not medium or low ones. Which Security alerts threshold should you select?",
+      "options": [
+        "High or higher",
+        "Critical",
+        "Medium or higher",
+        "All"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "For each required tool you choose an *Alerts* threshold (None, Errors, Errors and Warnings, All) and a *Security alerts* threshold (None, Critical, High or higher, Medium or higher, All). **High or higher** blocks critical and high. *Critical* alone would let high alerts through, and *Medium or higher* is stricter than required.",
+      "docs": [
+        {
+          "title": "Set code scanning merge protection",
+          "url": "https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/manage-your-configuration/set-merge-protection"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-034",
+      "domain": "d5",
+      "type": "multiple",
+      "stem": "Which two settings can you define in a CodeQL configuration file? Each correct answer presents a complete solution. Choose two.",
+      "options": [
+        "`query-filters` to exclude specific queries",
+        "`paths-ignore` to skip directories for interpreted languages",
+        "A cron schedule for the analysis",
+        "The runner label for the analysis job",
+        "Permissions for the GITHUB_TOKEN"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "A CodeQL configuration file can set `name`, `disable-default-queries`, `queries`, `packs`, `query-filters`, `paths`, `paths-ignore` and `threat-models`. Schedules, runner labels and token permissions belong in the **workflow** file (or default setup's settings), not in the CodeQL config.",
+      "docs": [
+        {
+          "title": "Workflow configuration options for code scanning",
+          "url": "https://docs.github.com/en/code-security/reference/code-scanning/workflow-configuration-options"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-035",
+      "domain": "d5",
+      "type": "single",
+      "stem": "Your security team publishes a security campaign that contains 200 code scanning alerts. What happens to the code scanning alerts in the campaign?",
+      "options": [
+        "Copilot Autofix is automatically triggered to suggest fixes.",
+        "Alerts that are not fixed by the due date are automatically dismissed.",
+        "The alerts are converted into Dependabot alerts.",
+        "Each alert is automatically copied into a repository issue."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "For code scanning alerts in a campaign, **Copilot Autofix** is triggered automatically to suggest resolutions, and developers who can contribute are notified. Due dates drive tracking, not automatic dismissal. Tracking issues are optional — you can choose to create them per repository for code campaigns.",
+      "docs": [
+        {
+          "title": "About security campaigns",
+          "url": "https://docs.github.com/en/code-security/concepts/security-at-scale/about-security-campaigns"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-036",
+      "domain": "d6",
+      "type": "single",
+      "stem": "You want every push that push protection blocks in your organization to show developers a link to your internal secret-handling guidance, both on the command line and in the web UI. Where do you configure this?",
+      "options": [
+        "In the organization's Advanced Security **Global settings**, under secret scanning",
+        "In a custom security configuration applied to all repositories",
+        "In each repository's `.github/secret_scanning.yml` file",
+        "In the bypass list of an enterprise ruleset"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Security configurations control **repository-level** feature enablement, while **global settings** control organization-level behavior that every repository inherits — for example the option to add a resource link in the CLI and web UI when a commit is blocked, custom patterns, Copilot Autofix and Dependabot rules. `secret_scanning.yml` only excludes paths.",
+      "docs": [
+        {
+          "title": "Configuring global security settings for your organization",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-organization-security/establish-complete-coverage/configure-global-settings"
+        },
+        {
+          "title": "Enabling security features at scale",
+          "url": "https://docs.github.com/en/code-security/concepts/security-at-scale/organization-security"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-037",
+      "domain": "d6",
+      "type": "single",
+      "stem": "Your organization has a custom security configuration set as the default for new private and internal repositories. A private repository is **transferred** into the organization from another organization. What happens?",
+      "options": [
+        "Nothing is applied automatically; you must apply an appropriate security configuration to the repository manually.",
+        "The default configuration is applied automatically because the repository is private.",
+        "The repository keeps the configuration and enforcement from its previous organization.",
+        "GitHub applies the GitHub-recommended configuration to it."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A default configuration is applied only to **newly created** repositories. Repositories transferred into the organization are not treated as new, so you must apply a configuration yourself — select the repository on the Configurations page and use **Apply configuration**, or call the REST attach endpoint with `scope: all_without_configurations`. Configurations belong to an organization or enterprise and do not travel with a transferred repository.",
+      "docs": [
+        {
+          "title": "Creating a custom security configuration",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-organization-security/establish-complete-coverage/create-custom-configuration"
+        },
+        {
+          "title": "Applying a custom security configuration",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-organization-security/establish-complete-coverage/apply-custom-configuration"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-038",
+      "domain": "d6",
+      "type": "yesno",
+      "stem": "For each statement about enforced security configurations, select **Yes** if the statement is true. Otherwise, select **No**.",
+      "statements": [
+        {
+          "text": "Repository owners cannot change the enablement status of features that an enforced configuration enables or disables.",
+          "answer": true
+        },
+        {
+          "text": "If a user tries to change an enforced setting through the REST API, the call fails with an error.",
+          "answer": false
+        },
+        {
+          "text": "Disabling GitHub Actions in a repository after code scanning was enabled can break enforcement of code scanning for that repository.",
+          "answer": true
+        }
+      ],
+      "explanation": "Enforcement locks the enablement status of the features a configuration sets. A REST API attempt to change an enforced setting **appears to succeed** but changes nothing — a subtle trap when automating. Some situations break enforcement: Actions being disabled after enablement, required actions not being available, or changes to which languages default setup excludes.",
+      "docs": [
+        {
+          "title": "Security configuration enforcement",
+          "url": "https://docs.github.com/en/code-security/reference/security-at-scale/security-configuration-enforcement"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-039",
+      "domain": "d6",
+      "type": "single",
+      "stem": "An AppSec engineer must view and manage security alerts and security feature settings across all repositories in the organization while having only read access to code. Which role should an organization owner assign?",
+      "options": [
+        "Security manager",
+        "Organization owner",
+        "Maintain on every repository",
+        "Triage on every repository"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The predefined **security manager** organization role grants read access to all repositories, write access to all security alerts, and the ability to configure security features at organization and repository level — least privilege for security staff. Organization owner is far broader, Maintain grants write access to code, and Triage cannot manage security alerts or settings.",
+      "docs": [
+        {
+          "title": "Managing security managers in your organization",
+          "url": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-040",
+      "domain": "d6",
+      "type": "single",
+      "stem": "Contoso uses GitHub Enterprise Cloud. Its release managers are not organization owners or security managers. They must be able to review and approve push protection bypass requests across the organization without receiving broad administrative access. What should you do?",
+      "options": [
+        "Create a custom organization role that includes the *Review and manage secret scanning bypass requests* permission and assign it to the release managers' team.",
+        "Assign the security manager role to the release managers' team.",
+        "Grant the release managers the Admin role on every repository.",
+        "Make the release managers enterprise owners."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Custom organization roles (available on GitHub Enterprise Cloud) let you grant narrow fine-grained permissions. Users assigned a role with **review and manage secret scanning bypass requests** can review bypass requests (and bypass push protection themselves). The security manager role works but grants far more (write on all alerts, settings management), and repository Admin or enterprise owner are even broader.",
+      "docs": [
+        {
+          "title": "Permissions of custom organization roles",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-peoples-access-to-your-organization-with-roles/permissions-of-custom-organization-roles"
+        },
+        {
+          "title": "Delegated bypass for push protection",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/delegated-bypass"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-041",
+      "domain": "d6",
+      "type": "single",
+      "stem": "You use the REST API to attach a security configuration. It must be attached only to repositories that do not already have a configuration. Which `scope` value should you send to the attach endpoint?",
+      "options": [
+        "all_without_configurations",
+        "all",
+        "selected",
+        "private_or_internal"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The organization *attach* endpoint accepts `all`, `all_without_configurations`, `public`, `private_or_internal` and `selected` (with `selected_repository_ids`). `all_without_configurations` leaves existing attachments untouched. `all` would re-attach repositories that already use another configuration.",
+      "docs": [
+        {
+          "title": "REST API endpoints for code security configurations",
+          "url": "https://docs.github.com/en/rest/code-security/configurations"
+        }
+      ]
+    },
+    {
+      "id": "gh500-q-042",
+      "domain": "d6",
+      "type": "single",
+      "stem": "On GitHub Enterprise Server, the site administrator has enabled GitHub Code Security, but CodeQL default setup cannot be enabled for repositories. What is the most likely missing prerequisite?",
+      "options": [
+        "GitHub Actions is not enabled on the instance.",
+        "GitHub Connect is not enabled.",
+        "GitHub Secret Protection is not licensed.",
+        "Dependabot alerts are disabled."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "On GitHub Enterprise Server, features appear only after a site administrator enables them, and features that run as workflows — such as **code scanning default setup** and Dependabot security updates — also require **GitHub Actions** with runners. GitHub Connect is the prerequisite for Dependabot alerts (advisory sync), not for CodeQL default setup.",
+      "docs": [
+        {
+          "title": "Enabling GitHub Advanced Security for your enterprise (GHES)",
+          "url": "https://docs.github.com/en/enterprise-server@latest/admin/managing-code-security/managing-github-advanced-security-for-your-enterprise/enabling-github-advanced-security-for-your-enterprise"
+        },
+        {
+          "title": "Configuring default setup for code scanning at scale",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-organization-security/configure-specific-tools/code-scanning-at-scale"
+        }
+      ]
+    }
+  ]
+}

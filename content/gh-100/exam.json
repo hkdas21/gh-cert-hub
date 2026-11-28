@@ -1,0 +1,163 @@
+{
+  "code": "GH-100",
+  "slug": "gh-100",
+  "title": "GitHub Administration",
+  "level": "Intermediate",
+  "accent": "#0969da",
+  "tagline": "Identity and access, enterprise environments, compliance, Actions governance and usage monitoring.",
+  "audience": "Administrators of GitHub Enterprise Cloud and Server who manage identity, governance, Actions and secure development features.",
+  "skillsAsOf": "July 2026",
+  "passingScore": 700,
+  "maxScore": 1000,
+  "simulation": {
+    "questions": 50,
+    "minutes": 100,
+    "caseStudies": 1
+  },
+  "studyGuide": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-100",
+  "domains": [
+    {
+      "id": "d1",
+      "title": "Manage GitHub identities and access",
+      "weight": "15–20%",
+      "weightMid": 17.5,
+      "objectives": [
+        {
+          "group": "Manage user identities and authentication",
+          "items": [
+            "Describe differences between managed users and personal accounts",
+            "Configure and enforce SAML SSO and 2FA",
+            "Understand SCIM and team synchronization: implementation and key differences",
+            "Choose and configure identity providers",
+            "Explain GitHub's authentication and authorization model"
+          ]
+        },
+        {
+          "group": "Manage access and permissions",
+          "items": [
+            "Configure organization and repository roles",
+            "Define and manage enterprise teams",
+            "Audit access and permissions",
+            "Manage settings, policies, rulesets, and roles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "title": "Administer GitHub Enterprise environment",
+      "weight": "10–15%",
+      "weightMid": 12.5,
+      "objectives": [
+        {
+          "group": "Support GitHub Enterprise users and stakeholders",
+          "items": [
+            "Identify issues resolvable by admins vs GitHub Support",
+            "Generate support bundles and diagnostics"
+          ]
+        },
+        {
+          "group": "Recommend standards for developer processes",
+          "items": [
+            "Define standards for workflows, branching, reviews, and releases"
+          ]
+        },
+        {
+          "group": "Manage deployment and licensing",
+          "items": [
+            "Describe GitHub Enterprise deployment scenarios (GHEC with EMU, GHEC with data residency + EMU, GHEC with personal accounts, GHES)",
+            "Explain licensing and billing models",
+            "Monitor license usage and consumption"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "title": "Implement secure software development and compliance",
+      "weight": "25–30%",
+      "weightMid": 27.5,
+      "objectives": [
+        {
+          "group": "Configure security policies and rulesets",
+          "items": [
+            "Define organization and enterprise policies",
+            "Strengthen enterprise security posture and data protection",
+            "Implement audit logging and reporting"
+          ]
+        },
+        {
+          "group": "Enable repository security features",
+          "items": [
+            "Configure vulnerability alerts, secret scanning, and CodeQL",
+            "Manage Dependabot and security advisories",
+            "Define and implement a security response plan"
+          ]
+        },
+        {
+          "group": "Manage API access and integrations",
+          "items": [
+            "Configure personal access tokens",
+            "Understand rate limits for PATs and GitHub Apps",
+            "Describe GitHub Apps and OAuth apps",
+            "Approve or deny app usage based on policy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "title": "Manage GitHub Actions",
+      "weight": "20–25%",
+      "weightMid": 22.5,
+      "objectives": [
+        {
+          "group": "Configure workflows and reusable components",
+          "items": [
+            "Configure and manage reuse of actions and workflows across the enterprise",
+            "Apply organizational policies for GitHub Actions"
+          ]
+        },
+        {
+          "group": "Manage runners",
+          "items": [
+            "Manage runner groups and administer GitHub-hosted vs. self-hosted runner options",
+            "Apply IP allow lists and configure networking (including Azure private networking)",
+            "Monitor and troubleshoot runner performance"
+          ]
+        },
+        {
+          "group": "Manage encrypted secrets",
+          "items": [
+            "Define scope and access for secrets",
+            "Configure secrets at organization and repository levels",
+            "Integrate third-party vaults"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "title": "Monitor and optimize GitHub usage",
+      "weight": "10–15%",
+      "weightMid": 12.5,
+      "objectives": [
+        {
+          "group": "Monitor enterprise usage and activity",
+          "items": [
+            "Analyze audit logs and API usage",
+            "Distinguish admin responsibilities vs. GitHub Support and generate diagnostics",
+            "Evaluate enterprise usage patterns to identify adoption, activity, and underutilized features"
+          ]
+        },
+        {
+          "group": "Optimize cost and performance",
+          "items": [
+            "Interpret usage reports for metered products",
+            "Recommend strategies for license and resource optimization"
+          ]
+        }
+      ]
+    }
+  ]
+}

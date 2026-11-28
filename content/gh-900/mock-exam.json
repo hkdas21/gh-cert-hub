@@ -1,0 +1,2018 @@
+{
+  "caseStudies": [
+    {
+      "id": "cs1",
+      "title": "Contoso Pharmaceuticals",
+      "sections": [
+        {
+          "heading": "Overview",
+          "body": "Contoso Pharmaceuticals is a drug research company with 400 employees. It is moving its lab-automation and laboratory information management (LIMS) integration code from an on-premises centralized version control server to GitHub Enterprise Cloud. The company has purchased an enterprise account and plans to create one organization for each business unit: Research, Manufacturing and Quality."
+        },
+        {
+          "heading": "Existing environment",
+          "bullets": [
+            "Source code is stored on a centralized version control server. Developers must be connected to the corporate VPN to commit changes.",
+            "Employee identities are managed in Microsoft Entra ID.",
+            "The most critical repository, lims-integration, will be owned by the Quality organization. Its main branch feeds the validated production release.",
+            "Validation scripts are stored in a /validation/ directory at the root of lims-integration and are owned by the Quality reviewers team.",
+            "Several lab scientists maintain small Python scripts. They use Windows laptops and have never used Git or a command line.",
+            "Work is tracked in spreadsheets that are updated before a weekly status meeting."
+          ]
+        },
+        {
+          "heading": "Requirements",
+          "bullets": [
+            "GitHub accounts for employees must be created, updated and removed from Microsoft Entra ID, and employees must not be able to publish public content or contribute outside the enterprise with their company accounts.",
+            "No change may be merged into main in lims-integration without two approving reviews and passing CI checks. The rule must also apply to repository administrators.",
+            "Members of the Quality reviewers team must be requested for review automatically whenever a pull request changes files in /validation/.",
+            "Shared libraries must be visible to employees in all three organizations but must never be visible to the public.",
+            "Developers need a kanban board for sprint work, and release managers need a timeline of upcoming work by target date. Both must be based on the same issues.",
+            "Access must follow the principle of least privilege."
+          ]
+        },
+        {
+          "heading": "Problem statements",
+          "bullets": [
+            "Teams in different business units have each written their own copy of the same validation utilities.",
+            "Lab scientists are reluctant to contribute because they find Git commands intimidating.",
+            "Release managers cannot see progress between weekly status meetings."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs2",
+      "title": "Fabrikam, Inc.",
+      "sections": [
+        {
+          "heading": "Overview",
+          "body": "Fabrikam, Inc. builds mapping software. It maintains a popular open source SDK in the public fabrikam-oss organization, which uses GitHub Free, and develops its commercial services in the fabrikam organization, which uses the GitHub Team plan. Fabrikam has no plans to adopt GitHub Enterprise Cloud."
+        },
+        {
+          "heading": "Existing environment",
+          "bullets": [
+            "The fabrikam-oss/maps-sdk repository has more than 4,000 stars and about 300 external contributors.",
+            "The issue tracker is used for usage questions, feature ideas and bug reports alike. Maintainers answer the same questions repeatedly.",
+            "Bug reports are free-form Markdown and often omit the SDK version and the steps to reproduce the problem.",
+            "Setting up a local development environment requires specific Node.js and Python versions plus native geospatial libraries. New contributors often need two days to get started.",
+            "The fabrikam organization has 80 developers. None of them currently use GitHub Copilot.",
+            "Several maintainers of maps-sdk are independent contributors who live in regions supported by GitHub Sponsors."
+          ]
+        },
+        {
+          "heading": "Requirements",
+          "bullets": [
+            "Usage questions must be separated from actionable bug reports, and helpful answers must be easy for other users to find.",
+            "Every bug report must include the SDK version, selected from a list, and the steps to reproduce. Both fields must be required.",
+            "New contributors must be able to start coding in a consistent, fully configured environment that includes a terminal, within minutes and without installing tools locally.",
+            "Companies that depend on maps-sdk must be able to fund its maintainers directly on GitHub.",
+            "The 80 developers in the fabrikam organization must get GitHub Copilot, with seats and feature policies managed centrally by organization owners."
+          ]
+        },
+        {
+          "heading": "Problem statements",
+          "bullets": [
+            "Maintainers spend hours each week asking reporters for missing details.",
+            "Questions and bug reports are mixed together, so real bugs are hard to triage.",
+            "Contributor onboarding is slow and inconsistent."
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "gh900-x-001",
+      "domain": "d1",
+      "type": "single",
+      "stem": "Contoso has developers in several time zones who often work on flights without network access. They need to keep committing, branching and reviewing history while offline and synchronize later. Which characteristic of Git meets this need?",
+      "options": [
+        "Git is a distributed version control system in which every clone contains the full project history.",
+        "Git locks files on a central server so offline edits cannot conflict.",
+        "GitHub Actions caches the repository on each laptop.",
+        "GitHub Pages publishes an offline copy of each branch."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Because Git is distributed, each developer has a complete, self-contained copy of the repository and its history and does not need a constant connection to a central repository. Server-side file locking is a centralized-VCS pattern; Actions and Pages are unrelated to offline version control.",
+      "docs": [
+        {
+          "title": "About Git: About version control and Git",
+          "url": "https://docs.github.com/en/get-started/using-git/about-git#about-version-control-and-git"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-002",
+      "domain": "d1",
+      "type": "single",
+      "stem": "Your manager asks which part of your toolchain provides issues, pull requests and code review on top of version control. What should you answer?",
+      "options": [
+        "GitHub, the platform that hosts Git repositories",
+        "Git, the distributed version control system",
+        "The hidden .git folder created by git init",
+        "The git merge command"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "GitHub hosts Git repositories and adds collaboration tooling — issues (threaded discussions), pull requests, code review and Marketplace integrations. Git itself only provides version control: commits, branches, merges and history stored in the `.git` folder.",
+      "docs": [
+        {
+          "title": "About Git: How GitHub works",
+          "url": "https://docs.github.com/en/get-started/using-git/about-git#how-github-works"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-003",
+      "domain": "d1",
+      "type": "single",
+      "stem": "You have a local folder of project files that has never been under version control. You need Git to start tracking the folder. Which command should you run first?",
+      "options": [
+        "git init",
+        "git clone",
+        "git add .",
+        "git remote add origin"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`git init` turns an existing directory into a new Git repository by adding the hidden folder Git uses for version control. `git clone` is the tempting choice, but it copies a repository that already exists remotely; `git add` and `git remote add` only work after the repository exists.",
+      "docs": [
+        {
+          "title": "About Git: Basic Git commands",
+          "url": "https://docs.github.com/en/get-started/using-git/about-git#basic-git-commands"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-004",
+      "domain": "d1",
+      "type": "single",
+      "stem": "A teammate pushed new commits to the feature-a branch on GitHub. You already have feature-a checked out locally. You need your local branch to include the teammate's commits. Which command should you run?",
+      "options": [
+        "git pull",
+        "git push",
+        "git clone",
+        "git commit"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`git pull` updates the local line of development with commits from its remote counterpart. `git push` does the opposite — it sends local commits to the remote — and `git clone` would create a whole new copy instead of updating the existing one.",
+      "docs": [
+        {
+          "title": "About Git: Basic Git commands",
+          "url": "https://docs.github.com/en/get-started/using-git/about-git#basic-git-commands"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-005",
+      "domain": "d1",
+      "type": "single",
+      "stem": "Fabrikam runs 12 GitHub organizations, one per business unit. Leadership wants a single place to manage policies and billing for all of them. What should Fabrikam use?",
+      "options": [
+        "An enterprise account on GitHub Enterprise Cloud",
+        "A parent team that contains every organization",
+        "A GitHub Pro personal account for the CTO",
+        "A machine user that is an owner of every organization"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "An enterprise account is the central point of administration for multiple organizations — policies, billing, users and more. Teams group *people* inside an organization (or enterprise) and cannot contain organizations; personal plans and machine users provide no central governance.",
+      "docs": [
+        {
+          "title": "Types of GitHub accounts: Enterprise accounts",
+          "url": "https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts#enterprise-accounts"
+        },
+        {
+          "title": "Enterprise accounts",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-fundamentals/enterprise-accounts"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-006",
+      "domain": "d1",
+      "type": "single",
+      "stem": "Woodgrove Bank provisions developer accounts from its identity provider by using Enterprise Managed Users. A developer tries to open a pull request against a public open source repository outside the enterprise by using their managed user account. What is the result?",
+      "options": [
+        "The contribution is blocked, because managed user accounts cannot contribute to repositories outside the enterprise.",
+        "The pull request is created, but it is visible only to enterprise owners.",
+        "The pull request is created and automatically attributed to the enterprise account.",
+        "The pull request is created after an organization owner approves it."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A managed user account is created and partly controlled by the enterprise. It can create private repositories inside the enterprise but cannot create public content or contribute to repositories outside the enterprise. There is no approval path that turns this into an outside contribution.",
+      "docs": [
+        {
+          "title": "Types of GitHub accounts: Managed user accounts",
+          "url": "https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts#managed-user-accounts"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-007",
+      "domain": "d1",
+      "type": "single",
+      "stem": "A freelance developer uses a personal account and keeps client code in private repositories. They need protected branches and required pull request reviewers in those private repositories while keeping a personal account. Which plan should they choose?",
+      "options": [
+        "GitHub Pro",
+        "GitHub Free",
+        "GitHub Team",
+        "GitHub Enterprise Server"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "GitHub Free gives private repositories a limited feature set. GitHub Pro adds advanced tools for private repositories owned by a personal account, including protected branches, required reviewers and code owners. GitHub Team offers similar tools but is a plan for organizations, not personal accounts.",
+      "docs": [
+        {
+          "title": "GitHub's plans: GitHub Pro",
+          "url": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans#github-pro"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-008",
+      "domain": "d1",
+      "type": "single",
+      "stem": "You are following GitHub flow and have pushed a few commits to a topic branch. You want reviewers to comment on your approach before the work is finished, without signalling that it is ready to merge. What should you do?",
+      "options": [
+        "Open a pull request and mark it as a draft.",
+        "Push the commits directly to the default branch and ask for comments there.",
+        "Fork your own repository and share the fork link.",
+        "Create a release from the topic branch."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "GitHub flow recommends opening a pull request to ask for feedback; marking it as a **draft** asks for early input while making clear the change is not ready to merge. Pushing directly to the default branch skips review entirely, which is what GitHub flow is designed to avoid.",
+      "docs": [
+        {
+          "title": "GitHub flow: Create a pull request",
+          "url": "https://docs.github.com/en/get-started/using-github/github-flow#create-a-pull-request"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-009",
+      "domain": "d1",
+      "type": "single",
+      "stem": "On a topic branch you need to rename a variable throughout the code and add new unit tests. Later, you might want to keep the tests but undo the rename. How should you commit the work?",
+      "options": [
+        "Put the rename in one commit and the tests in a separate commit, each with a descriptive message.",
+        "Put both changes in a single commit so the history stays short.",
+        "Spread the rename across many small commits, one per file.",
+        "Commit nothing until the pull request is approved, then commit everything at once."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "GitHub flow recommends that each commit holds an isolated, complete change with a descriptive message. Separate commits let you revert just the rename. Combining both changes — or scattering the rename across many commits — makes a targeted revert harder.",
+      "docs": [
+        {
+          "title": "GitHub flow: Make changes",
+          "url": "https://docs.github.com/en/get-started/using-github/github-flow#make-changes"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-010",
+      "domain": "d1",
+      "type": "single",
+      "stem": "In a README.md file you write two lines of text one after the other with a single line break between them, but GitHub renders them as one line. You need the second line to start on a new line without adding a blank line. What should you do?",
+      "options": [
+        "End the first line with a backslash (\\).",
+        "Start the second line with the > character.",
+        "Wrap the second line in single backticks.",
+        "Add a # symbol at the start of the second line."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "In `.md` files a single newline does not create a line break. You can end the first line with two spaces, a backslash, or an HTML `<br/>` tag. (Issues, pull requests and discussions render the line break automatically, which is why this catches people out.) `>` creates a quote and `#` creates a heading.",
+      "docs": [
+        {
+          "title": "Basic writing and formatting syntax: Line breaks",
+          "url": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#line-breaks"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-011",
+      "domain": "d1",
+      "type": "dropdown",
+      "stem": "You are editing README.md in the root of a repository. You need a callout that GitHub renders with a distinctive color and icon for urgent information, and a link to docs/CONTRIBUTING.md that keeps working on any branch and in clones. How should you complete the Markdown? To answer, select the appropriate options in the answer area.",
+      "exhibit": {
+        "lang": "markdown",
+        "code": "## Setup\n\n> [[1]]\n> Rotating the signing key immediately invalidates all existing sessions.\n\nRead the [[2]] before opening a pull request."
+      },
+      "blanks": [
+        {
+          "options": [
+            "[!WARNING]",
+            "[WARNING]",
+            "<!-- WARNING -->",
+            "**WARNING:**"
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "[contribution guidelines](docs/CONTRIBUTING.md)",
+            "(contribution guidelines)[docs/CONTRIBUTING.md]",
+            "![contribution guidelines](docs/CONTRIBUTING.md)"
+          ],
+          "answer": 0
+        }
+      ],
+      "explanation": "Alerts use a blockquote whose first line is a type marker such as `> [!WARNING]` (others are NOTE, TIP, IMPORTANT and CAUTION). An HTML comment would hide the text instead. A relative link uses `[text](path)`; GitHub adjusts it for the current branch, so it keeps working in clones. Adding `!` turns the syntax into an image embed.",
+      "docs": [
+        {
+          "title": "Basic writing and formatting syntax: Alerts",
+          "url": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts"
+        },
+        {
+          "title": "Basic writing and formatting syntax: Relative links",
+          "url": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#relative-links"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-012",
+      "domain": "d1",
+      "type": "multiple",
+      "stem": "A designer who has never used the command line will contribute to a repository from a Windows laptop. Which two tasks does GitHub Desktop make easier for them? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Choosing which changed lines to include in a commit",
+        "Checking out a pull request locally to run checks without opening a browser",
+        "Verifying sign-in attempts from unrecognized devices",
+        "Receiving push notifications on a phone when someone mentions them",
+        "Publishing a static website directly from a repository"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "GitHub Desktop is a free, open source GUI for Windows and macOS that simplifies Git: selecting lines for a commit, adding co-authors, committing and pushing, and checking out pull requests. Verifying sign-ins and push notifications are GitHub Mobile features; publishing a static site is GitHub Pages.",
+      "docs": [
+        {
+          "title": "About GitHub Desktop",
+          "url": "https://docs.github.com/en/desktop/overview/about-github-desktop"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-013",
+      "domain": "d1",
+      "type": "multiple",
+      "stem": "A support lead wants to use a phone to stay on top of work in GitHub. Which two capabilities does GitHub Mobile provide? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Manage, triage and clear notifications",
+        "Use GitHub Mobile as a two-factor authentication method for a GitHub.com account",
+        "Clone repositories to local disk and commit by using a graphical interface",
+        "Run a dev container for a repository on the device",
+        "Install the app on Windows and macOS desktops"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "GitHub Mobile (Android and iOS) lets you triage notifications, review issues and pull requests, search code, use Copilot Chat, and secure your account with 2FA. Cloning and committing through a GUI on Windows or macOS describes GitHub Desktop, and dev containers run in Codespaces, not in the mobile app.",
+      "docs": [
+        {
+          "title": "GitHub Mobile",
+          "url": "https://docs.github.com/en/get-started/using-github/github-mobile"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-014",
+      "domain": "d1",
+      "type": "yesno",
+      "stem": "You are writing comments in issues and pull requests. For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "Typing @octo-org/reviewers in a comment notifies the members of that team.",
+          "answer": true
+        },
+        {
+          "text": "In an issue comment, a single line break in the text is rendered as a line break.",
+          "answer": true
+        },
+        {
+          "text": "Typing # in a comment box brings up a list of suggested issues and pull requests in the repository.",
+          "answer": true
+        },
+        {
+          "text": "Footnotes written with [^1] syntax render in repository wikis.",
+          "answer": false
+        }
+      ],
+      "explanation": "Team mentions use `@organization/team-name` and notify team members. Issues, pull requests and discussions render line breaks automatically (unlike `.md` files). Typing `#` opens issue/PR suggestions. Footnotes work in comments and `.md` files but are explicitly not supported in wikis.",
+      "docs": [
+        {
+          "title": "Basic writing and formatting syntax: Mentioning people and teams",
+          "url": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#mentioning-people-and-teams"
+        },
+        {
+          "title": "Basic writing and formatting syntax: Footnotes",
+          "url": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#footnotes"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-015",
+      "domain": "d1",
+      "type": "sequence",
+      "stem": "You are contributing a change by using GitHub flow. Which five actions should you perform in sequence? To answer, move the appropriate actions to the answer area and arrange them in the correct order.",
+      "items": [
+        "Create a branch from the default branch",
+        "Make changes, then commit and push them to the branch",
+        "Open a pull request and request reviewers",
+        "Address review comments by pushing more commits",
+        "Merge the pull request and delete the branch"
+      ],
+      "distractors": [
+        "Push the changes directly to the default branch",
+        "Create a release before requesting review"
+      ],
+      "explanation": "GitHub flow is a lightweight, branch-based workflow: branch → commit and push → open a pull request → respond to review → merge, then delete the branch. Pushing straight to the default branch bypasses the pull request review that the flow depends on.",
+      "docs": [
+        {
+          "title": "GitHub flow",
+          "url": "https://docs.github.com/en/get-started/using-github/github-flow"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-016",
+      "domain": "d1",
+      "type": "match",
+      "stem": "Match each Git command to its purpose. To answer, drag the appropriate command to each purpose. Each command may be used once, more than once, or not at all.",
+      "targets": [
+        {
+          "text": "Create a local copy of a remote project, including its files, history and branches",
+          "answer": "git clone"
+        },
+        {
+          "text": "Stage a change so that it is included in the next snapshot",
+          "answer": "git add"
+        },
+        {
+          "text": "Show whether changes are untracked, modified or staged",
+          "answer": "git status"
+        },
+        {
+          "text": "Upload local commits on a branch to the remote repository",
+          "answer": "git push"
+        }
+      ],
+      "values": [
+        "git clone",
+        "git add",
+        "git status",
+        "git push",
+        "git merge",
+        "git init"
+      ],
+      "explanation": "`git clone` copies an existing remote repository; `git add` stages; `git status` reports untracked/modified/staged files; `git push` updates the remote with local commits. `git init` creates a brand-new repository rather than copying one, and `git merge` combines branches.",
+      "docs": [
+        {
+          "title": "About Git: Basic Git commands",
+          "url": "https://docs.github.com/en/get-started/using-git/about-git#basic-git-commands"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-017",
+      "domain": "d1",
+      "type": "dragcode",
+      "stem": "You need to create a new local repository, make a first commit, and publish it to an empty repository that you created on GitHub. How should you complete the commands? To answer, drag the appropriate values to the correct targets. Each value may be used once, more than once, or not at all.",
+      "exhibit": {
+        "lang": "bash",
+        "code": "git [[1]] my-repo\ncd my-repo\ntouch README.md\ngit [[2]] README.md\ngit [[3]] -m \"add README to initial commit\"\ngit remote add origin https://github.com/contoso/my-repo.git\ngit [[4]] --set-upstream origin main"
+      },
+      "values": [
+        "init",
+        "add",
+        "commit",
+        "push",
+        "clone",
+        "pull",
+        "merge"
+      ],
+      "blanks": [
+        "init",
+        "add",
+        "commit",
+        "push"
+      ],
+      "explanation": "`git init my-repo` creates the repository, `git add` stages README.md, `git commit -m` records the snapshot, and `git push --set-upstream origin main` publishes the branch and sets its upstream. `clone` is wrong here because the repository does not yet exist anywhere to copy from.",
+      "docs": [
+        {
+          "title": "About Git: Basic Git commands",
+          "url": "https://docs.github.com/en/get-started/using-git/about-git#basic-git-commands"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-018",
+      "domain": "d2",
+      "type": "single",
+      "stem": "Contoso has 200 repositories in its organization. Most of them have no CONTRIBUTING.md or SECURITY.md. You need the same guidance to appear for every repository that lacks its own file, and you want to maintain it in one place. What should you do?",
+      "options": [
+        "Create a public repository named .github in the organization and add the files to it.",
+        "Create a private repository named .github in the organization and add the files to it.",
+        "Add the files to the organization's profile README.",
+        "Add the files to a template repository and regenerate each repository from it."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Default community health files live in a repository named `.github` owned by the organization or account. GitHub shows them for any repository that does not have its own file of that type, regardless of that repository's visibility. The `.github` repository itself must be **public** — a private one is the tempting but invalid choice. Licenses are the exception: they cannot be defaults.",
+      "docs": [
+        {
+          "title": "Creating a default community health file",
+          "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-019",
+      "domain": "d2",
+      "type": "single",
+      "stem": "You maintain a public repository. You need to know which external sites are sending visitors to it and how many full clones occurred during the past two weeks. Which Insights page should you open?",
+      "options": [
+        "Traffic",
+        "Pulse",
+        "Contributors",
+        "Dependency graph"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The **Traffic** graph shows full clones, visitors from the past 14 days, referring sites and popular content; anyone with push access can view it. **Pulse** is tempting but summarizes pull request, issue and commit activity rather than visitor sources.",
+      "docs": [
+        {
+          "title": "Viewing traffic to a repository",
+          "url": "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository"
+        },
+        {
+          "title": "Using Pulse to view a summary of repository activity",
+          "url": "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/using-pulse-to-view-a-summary-of-repository-activity"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-020",
+      "domain": "d2",
+      "type": "single",
+      "stem": "You maintain a public library repository with the dependency graph enabled. You want to see which other public repositories depend on your project. What should you use?",
+      "options": [
+        "The Dependents view of the repository's dependency graph",
+        "The Traffic graph under Insights",
+        "The Network graph under Insights",
+        "The stargazers list of the repository"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The dependency graph shows both *dependencies* (what your project uses) and *dependents* (public repositories and packages that depend on your project). Dependents are not reported for private repositories. Stargazers are people who starred the repository, which says nothing about code dependencies.",
+      "docs": [
+        {
+          "title": "Dependency graph: Dependents and \"used by\" data",
+          "url": "https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-the-dependency-graph#dependents-and-used-by-data"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-021",
+      "domain": "d2",
+      "type": "single",
+      "stem": "A developer reads that a new GitHub interface feature is in public preview. They want to turn it on for their own personal account and send feedback. What should they do?",
+      "options": [
+        "Open the profile menu, select Feature preview, and enable the feature.",
+        "Install the feature from GitHub Marketplace.",
+        "Ask GitHub Support to add the account to the private preview.",
+        "Create a .github repository that contains a feature flag file."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**Feature preview** (from the profile picture menu) lists features in public preview, lets you enable or disable each one for your personal account, and links to feedback. Private previews are invitation-based and may be undocumented; Marketplace is for apps and actions, not GitHub UI features.",
+      "docs": [
+        {
+          "title": "Exploring early access releases with feature preview",
+          "url": "https://docs.github.com/en/get-started/using-github/exploring-early-access-releases-with-feature-preview"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-022",
+      "domain": "d2",
+      "type": "multiple",
+      "stem": "A developer stars several repositories. Which two results does starring provide? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "The repositories are easy to find again on the developer's stars page.",
+        "It shows appreciation to the maintainers and contributes to repository rankings and Explore.",
+        "The developer is subscribed to every issue and pull request in the repositories.",
+        "The developer gains read access to the repositories if they are private.",
+        "A copy of each repository is created under the developer's account."
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Stars bookmark repositories and topics on your stars page, influence what you see in your feed, and signal appreciation; many rankings and Explore use star counts. Subscribing to all activity is *watching*, not starring. Starring never grants access, and copying a repository is forking.",
+      "docs": [
+        {
+          "title": "Saving repositories with stars",
+          "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-023",
+      "domain": "d2",
+      "type": "yesno",
+      "stem": "For each of the following statements about repository files and templates, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "If a repository has a README file in both the .github directory and the root directory, GitHub displays the one in the .github directory.",
+          "answer": true
+        },
+        {
+          "text": "A template repository can include files stored by using Git LFS.",
+          "answer": false
+        },
+        {
+          "text": "A repository generated from a template shares commit history with the template, so you can open pull requests between them.",
+          "answer": false
+        },
+        {
+          "text": "Contributing guidelines filenames are not case sensitive.",
+          "answer": true
+        }
+      ],
+      "explanation": "README (and CONTRIBUTING) lookup order is `.github`, then root, then `docs`. Template repositories cannot include Git LFS files, and branches created from a template have unrelated histories, so pull requests between them are not possible. GitHub matches CONTRIBUTING filenames case-insensitively.",
+      "docs": [
+        {
+          "title": "About the repository README file",
+          "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+        },
+        {
+          "title": "Creating a template repository",
+          "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository"
+        },
+        {
+          "title": "Setting guidelines for repository contributors",
+          "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-024",
+      "domain": "d2",
+      "type": "dropdown",
+      "stem": "You are creating a CODEOWNERS file. The platform team must own everything by default, the web team must be the only owners requested for JavaScript files, and the tech writers must own the docs directory at the repository root and its subdirectories. How should you complete the file? To answer, select the appropriate options in the answer area.",
+      "exhibit": {
+        "lang": "text",
+        "code": "# Default owners for everything in the repository\n[[1]]       @contoso/platform-team\n\n# JavaScript files\n*.js    [[2]]\n\n# The docs directory at the repository root\n[[3]]  @contoso/tech-writers"
+      },
+      "blanks": [
+        {
+          "options": [
+            "*",
+            "/",
+            "default"
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "@contoso/web-team",
+            "contoso/web-team",
+            "#web-team"
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "/docs/",
+            "docs.md",
+            "!docs"
+          ],
+          "answer": 0
+        }
+      ],
+      "explanation": "`*` matches every file. Teams are written as `@org/team-name`. `/docs/` matches the root docs directory and all its subdirectories. Because the **last** matching pattern takes precedence, a change that only touches `.js` files requests review from the web team, not the platform team. Negation with `!` is not supported in CODEOWNERS.",
+      "docs": [
+        {
+          "title": "About code owners: CODEOWNERS syntax",
+          "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners#codeowners-syntax"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-025",
+      "domain": "d2",
+      "type": "dragcode",
+      "stem": "A debug.log file was committed to the repository by mistake. You need to share a rule that ignores all .log files with everyone who clones the repository, and stop tracking debug.log without deleting it from your disk. How should you complete the commands? To answer, drag the appropriate values to the correct targets. Each value may be used once, more than once, or not at all.",
+      "exhibit": {
+        "lang": "bash",
+        "code": "cd contoso-web\ntouch [[1]]\n# add the rule *.log to the new file in your editor\ngit rm [[2]] debug.log\ngit [[3]] .gitignore\ngit commit -m \"Ignore log files\"\ngit push"
+      },
+      "values": [
+        ".gitignore",
+        ".git/info/exclude",
+        "--cached",
+        "--force",
+        "add",
+        "push"
+      ],
+      "blanks": [
+        ".gitignore",
+        "--cached",
+        "add"
+      ],
+      "explanation": "A `.gitignore` in the repository root is committed and shared. A file that is already tracked must be untracked with `git rm --cached`, which removes it from the index but keeps it on disk. Then stage the `.gitignore` with `git add` and commit. `.git/info/exclude` would only apply to your local clone.",
+      "docs": [
+        {
+          "title": "Ignoring files",
+          "url": "https://docs.github.com/en/get-started/git-basics/ignoring-files"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-026",
+      "domain": "d3",
+      "type": "single",
+      "stem": "A contributor opens a pull request that targets the release-2.0 branch, which is not the repository's default branch. The description contains \"Fixes #88\". After the pull request is merged, issue #88 is still open. Why?",
+      "options": [
+        "Closing keywords are interpreted only when the pull request targets the repository's default branch.",
+        "Closing keywords work only in commit messages, not in pull request descriptions.",
+        "The keyword must be written in uppercase, for example FIXES #88.",
+        "Only repository administrators can close issues with keywords."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Keywords such as `Fixes #88` link and close issues only for pull requests that target the default branch; for any other base branch they are ignored and no link is created. Keywords are valid in both descriptions and commit messages, and they are case-insensitive (colons are allowed too).",
+      "docs": [
+        {
+          "title": "Linking a pull request to an issue",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-027",
+      "domain": "d3",
+      "type": "single",
+      "stem": "Bug reports in your repository often miss the product version and log output. You need contributors to complete required fields and choose the version from a list when they open a bug report. What should you create?",
+      "options": [
+        "An issue form (.yml file) in the .github/ISSUE_TEMPLATE folder",
+        "A pull_request_template.md file in the root of the repository",
+        "A Markdown issue template in the docs folder of a feature branch",
+        "A CONTRIBUTING.md file that lists the required information"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Issue forms use YAML and GitHub's form schema to build web-form fields — inputs, text areas, dropdowns, checkboxes and uploads — that can be marked as required. They live in `.github/ISSUE_TEMPLATE` on the default branch. A Markdown template only gives guidance, and templates on non-default branches are not offered to contributors.",
+      "docs": [
+        {
+          "title": "Configuring issue templates: Creating issue forms",
+          "url": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository#creating-issue-forms"
+        },
+        {
+          "title": "About issue and pull request templates",
+          "url": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-028",
+      "domain": "d3",
+      "type": "single",
+      "stem": "You need to share a configuration snippet with an external partner. The snippet must not be visible to anyone who obtains or guesses its URL. What should you use?",
+      "options": [
+        "A private repository with the partner added as a collaborator",
+        "A secret gist",
+        "A public gist",
+        "A page in the wiki of a public repository"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Secret gists are hidden from Discover and search, but they are not private: anyone with the URL can view them. GitHub recommends a private repository when code must be kept away from prying eyes. A public repository's wiki is public too.",
+      "docs": [
+        {
+          "title": "Creating gists: About gists",
+          "url": "https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/creating-gists#about-gists"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-029",
+      "domain": "d3",
+      "type": "single",
+      "stem": "You want every new pull request in a repository to start with a checklist and a section for the related issue. What should you do?",
+      "options": [
+        "Commit a file named .github/pull_request_template.md to the default branch.",
+        "Commit a file named .github/pull_request_template.md to a feature branch.",
+        "Add the checklist to .github/ISSUE_TEMPLATE/config.yml.",
+        "Add the checklist to the repository's saved replies."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A pull request template (`pull_request_template.md` in the root, `docs/` or `.github/`) is copied into the body of every new pull request. Templates become available only after they are on the default branch — a template on a feature branch is ignored. `config.yml` configures the *issue* template chooser.",
+      "docs": [
+        {
+          "title": "Creating a pull request template for your repository",
+          "url": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-030",
+      "domain": "d3",
+      "type": "multiple",
+      "stem": "Your organization enables GitHub Discussions for a product repository. Which two actions can maintainers perform with discussions? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Mark a comment as the answer in a question-and-answer category",
+        "Convert an open-ended issue into a discussion",
+        "Require a discussion to be approved before a pull request can merge",
+        "Close a discussion automatically by adding \"Fixes\" and its number to a pull request description",
+        "Assign required reviewers to a discussion"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Discussion management tools include marking answers in Q&A categories, pinning, locking, closing, and converting issues into discussions. Closing keywords and required reviews are pull request and issue features — they are not ways to manage discussions.",
+      "docs": [
+        {
+          "title": "About discussions: Managing discussions",
+          "url": "https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/about-discussions#managing-discussions"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-031",
+      "domain": "d3",
+      "type": "yesno",
+      "stem": "A team lead is tuning how they receive GitHub notifications. For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "The Custom watch option lets you be notified only about selected events in a repository, such as releases and security alerts.",
+          "answer": true
+        },
+        {
+          "text": "GitHub Mobile can send push notifications when someone requests your review on a pull request.",
+          "answer": true
+        },
+        {
+          "text": "Replying to an email notification posts your reply as a comment on the issue or pull request.",
+          "answer": true
+        },
+        {
+          "text": "Attachments in an email reply are added to the resulting comment.",
+          "answer": false
+        }
+      ],
+      "explanation": "Custom watch settings filter by event type (issues, pull requests, releases, security alerts, discussions). GitHub Mobile push notifications cover direct mentions, assignments, review requests and deployment approvals. Email replies post as comments, but attachments are not included and some personal information is stripped.",
+      "docs": [
+        {
+          "title": "Configuring notifications",
+          "url": "https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-032",
+      "domain": "d3",
+      "type": "match",
+      "stem": "Match each requirement to the GitHub feature that best meets it. To answer, drag the appropriate feature to each requirement. Each feature may be used once, more than once, or not at all.",
+      "targets": [
+        {
+          "text": "Share a single code snippet that others can fork, clone, or embed in a blog post",
+          "answer": "Gists"
+        },
+        {
+          "text": "Keep long-form design notes and usage guides alongside a repository, beyond what the README covers",
+          "answer": "Wikis"
+        },
+        {
+          "text": "Publish a static project website from HTML, CSS and JavaScript files in a repository",
+          "answer": "GitHub Pages"
+        },
+        {
+          "text": "Host community Q&A where a helpful reply can be marked as the answer",
+          "answer": "GitHub Discussions"
+        }
+      ],
+      "values": [
+        "Gists",
+        "Wikis",
+        "GitHub Pages",
+        "GitHub Discussions",
+        "Releases",
+        "Issue templates"
+      ],
+      "explanation": "Gists are lightweight Git repositories for snippets. Wikis hold long-form documentation that would overload a README. GitHub Pages is static site hosting from a repository. Discussions provide forum-style Q&A with marked answers. Releases package software versions and issue templates standardize new issues — neither fits these needs.",
+      "docs": [
+        {
+          "title": "Creating gists",
+          "url": "https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/creating-gists"
+        },
+        {
+          "title": "About wikis",
+          "url": "https://docs.github.com/en/communities/documenting-your-project-with-wikis/about-wikis"
+        },
+        {
+          "title": "What is GitHub Pages?",
+          "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-033",
+      "domain": "d3",
+      "type": "dropdown",
+      "stem": "Your pull request targets the default branch of contoso/web-app. When it merges, it must close issue #214 in contoso/web-app and issue #57 in the contoso/payments-api repository. How should you complete the pull request description? To answer, select the appropriate options in the answer area.",
+      "exhibit": {
+        "lang": "markdown",
+        "code": "## Summary\nAdds retry logic to the payment client.\n\n[[1]] #214\nFixes [[2]]"
+      },
+      "blanks": [
+        {
+          "options": [
+            "Closes",
+            "Refs",
+            "See also"
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "contoso/payments-api#57",
+            "#payments-api-57",
+            "@contoso/payments-api#57"
+          ],
+          "answer": 0
+        }
+      ],
+      "explanation": "`Closes` is a supported closing keyword; `Refs` and `See also` only create references. An issue in another repository uses `OWNER/REPOSITORY#NUMBER` syntax, and each issue needs its own keyword. `@` is for mentioning people and teams, not issues.",
+      "docs": [
+        {
+          "title": "Linking a pull request to an issue using a keyword",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-034",
+      "domain": "d4",
+      "type": "single",
+      "stem": "A developer working in Visual Studio Code wants GitHub Copilot to implement a feature that touches several files, run tools such as the test suite, and keep iterating until the changes work, with the developer reviewing the result. What should the developer use?",
+      "options": [
+        "Copilot Chat in agent mode in the IDE",
+        "Inline code completions only",
+        "Copilot code review on the default branch",
+        "VS Code for the Web (github.dev)"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "In agent mode the chat agent can analyze code, run tools, make multi-file changes and summarize the work for your review; agent mode is supported in VS Code, Visual Studio, JetBrains IDEs, Eclipse and Xcode. Inline completions suggest code as you type but do not plan or run tools. Code review comments on a pull request rather than implementing a feature.",
+      "docs": [
+        {
+          "title": "Use chat in VS Code",
+          "url": "https://code.visualstudio.com/docs/chat/chat-overview"
+        },
+        {
+          "title": "GitHub Copilot plans (agent mode support)",
+          "url": "https://github.com/features/copilot/plans"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-035",
+      "domain": "d4",
+      "type": "single",
+      "stem": "A team lead has a well-scoped issue to add missing unit tests. They want Copilot to work on it in the background on GitHub and return a pull request for human review. What should they do?",
+      "options": [
+        "Assign the issue to Copilot.",
+        "Open the issue in VS Code for the Web and accept inline suggestions.",
+        "Request a Copilot code review on the issue.",
+        "Create a codespace from the issue and wait for it to finish."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "When you assign an issue to Copilot, it works autonomously, creates a pull request and requests your review when it has finished. Code review is requested on pull requests, not issues, and a codespace is an environment you work in yourself.",
+      "docs": [
+        {
+          "title": "Assigning an issue to Copilot",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users#assigning-an-issue-to-copilot"
+        },
+        {
+          "title": "GitHub Copilot on GitHub.com and GitHub Mobile",
+          "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-036",
+      "domain": "d4",
+      "type": "single",
+      "stem": "A developer finds that a different AI model gives better answers for complex refactoring questions. What should they do to use that model with GitHub Copilot?",
+      "options": [
+        "Select the model in Copilot's model picker; the available models depend on their plan and any organization policies.",
+        "Install a separate Copilot extension for each model provider.",
+        "Create a new GitHub account for each model.",
+        "Nothing — Copilot always uses a single fixed model."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Copilot supports multiple models from several providers, and you can change the model used to generate responses. Which models you can pick depends on your Copilot plan and, for organization seats, on the policies administrators set — some premium models may be disabled. No extra extensions or accounts are needed.",
+      "docs": [
+        {
+          "title": "GitHub Copilot on GitHub.com: AI models",
+          "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github#ai-models"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-037",
+      "domain": "d4",
+      "type": "single",
+      "stem": "Northwind Traders uses the GitHub Team plan and has no plans to adopt GitHub Enterprise Cloud. It needs Copilot for 60 developers, with seats and feature policies managed centrally by organization owners. Which Copilot plan should Northwind Traders purchase?",
+      "options": [
+        "Copilot Business",
+        "Copilot Enterprise",
+        "Copilot Pro for each developer",
+        "Copilot Free"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Copilot Business is available to organizations on GitHub Free, GitHub Team or Enterprise Cloud, with seat assignment and policy management by organization owners. Copilot Enterprise is the tempting choice but requires GitHub Enterprise Cloud. Individual plans (Free, Pro) are not centrally managed by the organization.",
+      "docs": [
+        {
+          "title": "Copilot seats and billing cycles for organizations and enterprises",
+          "url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/seats-and-billing-cycles"
+        },
+        {
+          "title": "About GitHub Copilot: Get access",
+          "url": "https://docs.github.com/en/copilot/get-started/about-github-copilot#get-access"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-038",
+      "domain": "d4",
+      "type": "multiple",
+      "stem": "Your repository already has a .devcontainer/devcontainer.json file. You need the Terraform CLI to be available in every new codespace created from the repository and in the codespace you are working in right now. Which two actions should you perform? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Add the Terraform feature to the features object in devcontainer.json and commit the change.",
+        "Rebuild the container in your current codespace.",
+        "Add Terraform to your personal dotfiles repository.",
+        "Turn on Settings Sync in Visual Studio Code.",
+        "Open the repository in VS Code for the Web."
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Features add tools, runtimes or libraries through the `features` object in `devcontainer.json`; committed configuration changes apply to new codespaces. Existing codespaces pick up the change only after you rebuild the container. Dotfiles and Settings Sync personalize *your* environment and would not reach teammates.",
+      "docs": [
+        {
+          "title": "Adding features to a devcontainer.json file",
+          "url": "https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/configuring-dev-containers/adding-features-to-a-devcontainer-file"
+        },
+        {
+          "title": "Introduction to dev containers: Applying configuration changes",
+          "url": "https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers#applying-configuration-changes-to-a-codespace"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-039",
+      "domain": "d4",
+      "type": "yesno",
+      "stem": "For each of the following statements about GitHub Codespaces and VS Code for the Web (github.dev), select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "VS Code for the Web is free, but it has no compute, so you cannot run your code or use an integrated terminal.",
+          "answer": true
+        },
+        {
+          "text": "A codespace can run its development container on Windows if you select a Windows image.",
+          "answer": false
+        },
+        {
+          "text": "Pressing the period (.) key while browsing a repository on GitHub opens it in VS Code for the Web.",
+          "answer": true
+        },
+        {
+          "text": "Personal accounts include a monthly quota of free GitHub Codespaces usage.",
+          "answer": true
+        }
+      ],
+      "explanation": "VS Code for the Web runs in the browser sandbox with no VM. Codespaces always run in a Linux Docker container on a VM — Windows and macOS are not supported for the remote container. Pressing `.` (or changing github.com to github.dev) opens VS Code for the Web. Personal Free and Pro accounts include monthly Codespaces usage.",
+      "docs": [
+        {
+          "title": "Using VS Code for the Web from GitHub",
+          "url": "https://docs.github.com/en/codespaces/the-githubdev-web-based-editor"
+        },
+        {
+          "title": "What are GitHub Codespaces?",
+          "url": "https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-040",
+      "domain": "d4",
+      "type": "match",
+      "stem": "Match each description to the GitHub Actions component. To answer, drag the appropriate component to each description. Each component may be used once, more than once, or not at all.",
+      "targets": [
+        {
+          "text": "A configurable automated process defined in a YAML file in the .github/workflows directory",
+          "answer": "Workflow"
+        },
+        {
+          "text": "A specific activity, such as opening a pull request, that starts a run",
+          "answer": "Event"
+        },
+        {
+          "text": "A set of steps that execute in order on the same runner",
+          "answer": "Job"
+        },
+        {
+          "text": "A reusable extension, often found in GitHub Marketplace, that performs a task within a step",
+          "answer": "Action"
+        },
+        {
+          "text": "A server that executes jobs when a workflow is triggered",
+          "answer": "Runner"
+        }
+      ],
+      "values": [
+        "Workflow",
+        "Event",
+        "Job",
+        "Action",
+        "Runner",
+        "Dev container"
+      ],
+      "explanation": "Events trigger workflows; a workflow contains jobs; each job runs its steps on one runner; steps run scripts or actions, which are reusable extensions you can find in GitHub Marketplace. A dev container belongs to Codespaces, not Actions.",
+      "docs": [
+        {
+          "title": "Understanding GitHub Actions: The components of GitHub Actions",
+          "url": "https://docs.github.com/en/actions/get-started/understand-github-actions#the-components-of-github-actions"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-041",
+      "domain": "d4",
+      "type": "dragcode",
+      "stem": "You are writing a custom dev container configuration. Codespaces must build the container from the Dockerfile stored next to the configuration file and add the Terraform feature. How should you complete the file? To answer, drag the appropriate values to the correct targets. Each value may be used once, more than once, or not at all.",
+      "exhibit": {
+        "lang": "jsonc",
+        "code": "// .devcontainer/devcontainer.json\n{\n  \"name\": \"Contoso API\",\n  \"[[1]]\": {\n    \"[[2]]\": \"Dockerfile\"\n  },\n  \"[[3]]\": {\n    \"ghcr.io/devcontainers/features/terraform:1\": {}\n  }\n}"
+      },
+      "values": [
+        "build",
+        "dockerfile",
+        "features",
+        "image",
+        "extensions",
+        "workflows"
+      ],
+      "blanks": [
+        "build",
+        "dockerfile",
+        "features"
+      ],
+      "explanation": "A Dockerfile is referenced with `\"build\": { \"dockerfile\": \"Dockerfile\" }`, and tools are added through the `features` object. `image` is the alternative when you want to point directly at an existing container image instead of building from a Dockerfile. The file is JSONC, so comments are allowed.",
+      "docs": [
+        {
+          "title": "Introduction to dev containers: Dockerfile",
+          "url": "https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers#dockerfile"
+        },
+        {
+          "title": "Adding features to a devcontainer.json file",
+          "url": "https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/configuring-dev-containers/adding-features-to-a-devcontainer-file"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-042",
+      "domain": "d5",
+      "type": "single",
+      "stem": "Tailspin Toys tracks work in an organization project. Every new issue in the game-engine repository that has the bug label must appear in the project automatically, without anyone adding it manually. What should you configure?",
+      "options": [
+        "The project's auto-add workflow with a filter for the repository and the bug label",
+        "A milestone named bug in the game-engine repository",
+        "A saved reply that adds the project to each bug",
+        "A roadmap view filtered by the bug label"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Built-in project workflows can automatically add items from a repository when they match a filter (and can also auto-archive items). A filtered view only changes what you *see* among items already in the project; it does not add new ones.",
+      "docs": [
+        {
+          "title": "Using the built-in automations",
+          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-043",
+      "domain": "d5",
+      "type": "single",
+      "stem": "Leadership wants a quick, high-level view of whether a project is \"On track\" or \"At risk\", together with its start and target dates and a short formatted message. What should the project lead use?",
+      "options": [
+        "A project status update",
+        "A pinned issue in each repository",
+        "A milestone description",
+        "A custom text field on every item"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Project status updates let you set a status such as On track or At risk, add start and target dates, and write a Markdown message. They appear in the project's side panel and header and in project lists. Milestone descriptions and pinned issues are repository-level and do not summarize a project.",
+      "docs": [
+        {
+          "title": "About Projects: Sharing status updates",
+          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects#sharing-status-updates"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-044",
+      "domain": "d5",
+      "type": "single",
+      "stem": "A project manager groups a project's table view by Assignees and drags an issue from Ana's group to Ben's group. What is the result?",
+      "options": [
+        "The issue itself is reassigned to Ben, because project changes sync back to the issue.",
+        "Only the project item changes; the issue keeps Ana as the assignee.",
+        "A copy of the issue is created and assigned to Ben.",
+        "The drag is blocked because assignees can be changed only on the issue page."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Projects are built from your issues and pull requests, and the integration works both ways: changing an assignee in the project (including by dragging between groups) updates the issue. No copy is made and the change is not limited to the project.",
+      "docs": [
+        {
+          "title": "About Projects: Staying up-to-date",
+          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects#staying-up-to-date"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-045",
+      "domain": "d5",
+      "type": "yesno",
+      "stem": "For each of the following statements about GitHub Projects, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "A project can have up to 50 fields, including built-in metadata and custom fields.",
+          "answer": true
+        },
+        {
+          "text": "Each view in a project can use a different layout.",
+          "answer": true
+        },
+        {
+          "text": "Insights charts include items that have been archived or deleted.",
+          "answer": false
+        },
+        {
+          "text": "A project template includes the project's auto-add workflows.",
+          "answer": false
+        }
+      ],
+      "explanation": "Projects support up to 50 fields and you can set each view to Table, Board or Roadmap independently. Insights does not track archived or deleted items. Project templates include views, custom fields, draft issues, configured workflows **except auto-add workflows**, and insights.",
+      "docs": [
+        {
+          "title": "About Projects",
+          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects"
+        },
+        {
+          "title": "About insights for Projects",
+          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/about-insights-for-projects"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-046",
+      "domain": "d5",
+      "type": "match",
+      "stem": "Match each requirement to the GitHub feature that meets it. To answer, drag the appropriate feature to each requirement. Each feature may be used once, more than once, or not at all.",
+      "targets": [
+        {
+          "text": "Track a group of issues in one repository toward a due date, with a completion percentage",
+          "answer": "Milestones"
+        },
+        {
+          "text": "Categorize issues and pull requests, for example as bug or enhancement",
+          "answer": "Labels"
+        },
+        {
+          "text": "Reuse a standard response in issues across many repositories",
+          "answer": "Saved replies"
+        },
+        {
+          "text": "Make it clear who is responsible for working on an issue",
+          "answer": "Assignees"
+        }
+      ],
+      "values": [
+        "Milestones",
+        "Labels",
+        "Saved replies",
+        "Assignees",
+        "Wikis",
+        "Stars"
+      ],
+      "explanation": "Milestones group issues and pull requests and show due date and completion percentage. Labels categorize work. Saved replies are reusable, account-level responses. Assignees (up to 10 per issue or pull request) show who is working on an item. Wikis document projects and stars bookmark repositories.",
+      "docs": [
+        {
+          "title": "About milestones",
+          "url": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones"
+        },
+        {
+          "title": "About saved replies",
+          "url": "https://docs.github.com/en/get-started/writing-on-github/working-with-saved-replies/about-saved-replies"
+        },
+        {
+          "title": "Assigning issues and pull requests to other GitHub users",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-047",
+      "domain": "d6",
+      "type": "single",
+      "stem": "Fabrikam's organization owners need every organization member, billing manager and outside collaborator to secure their personal account with two-factor authentication. What should they do?",
+      "options": [
+        "Require two-factor authentication in the organization's security settings.",
+        "Create a passkey for each user from the organization settings.",
+        "Enable required signed commits on every protected branch.",
+        "Move every user to a managed user account."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Organization owners can require members, billing managers and outside collaborators to use 2FA. Owners cannot create passkeys for other people, and signed commits verify commit authorship rather than how people sign in. Migrating to EMU is a much larger change that is not needed to enforce 2FA.",
+      "docs": [
+        {
+          "title": "About two-factor authentication: Requiring 2FA in your organization",
+          "url": "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/about-two-factor-authentication#requiring-two-factor-authentication-in-your-organization"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-048",
+      "domain": "d6",
+      "type": "single",
+      "stem": "Contoso's security team must view security alerts and manage security feature settings across all repositories in the organization, with read access to all repositories, but without full administrative control of the organization. Which role should you assign to the team?",
+      "options": [
+        "Security manager",
+        "Organization owner",
+        "Billing manager",
+        "Organization moderator"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The security manager role can be assigned to a member or team and grants permission to view security alerts and manage security settings across the organization, plus read access to all repositories — the least access a security team needs. Organization owners have complete administrative access, which exceeds the requirement.",
+      "docs": [
+        {
+          "title": "Roles in an organization: Security managers",
+          "url": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization#security-managers"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-049",
+      "domain": "d6",
+      "type": "single",
+      "stem": "A consultant needs write access to two repositories in your organization for three months. The consultant must not become a member of the organization. What should you do?",
+      "options": [
+        "Add the consultant as an outside collaborator on the two repositories.",
+        "Add the consultant to a team that has write access to the two repositories.",
+        "Invite the consultant as an organization member with the billing manager role.",
+        "Share a secret gist that contains the repository contents."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "An outside collaborator has access to one or more organization repositories without being an organization member — ideal for consultants and temporary staff. The team option is tempting, but teams can only contain organization members.",
+      "docs": [
+        {
+          "title": "Roles in an organization: Outside collaborators",
+          "url": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization#outside-collaborators"
+        },
+        {
+          "title": "About organization teams",
+          "url": "https://docs.github.com/en/organizations/organizing-members-into-teams/about-teams"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-050",
+      "domain": "d6",
+      "type": "single",
+      "stem": "An organization owner on Copilot Business opens Settings > Copilot > Policies to enable a Copilot feature, but the policy cannot be changed. The organization belongs to an enterprise. What is the most likely cause?",
+      "options": [
+        "An enterprise owner has already set that policy at the enterprise level, which organizations cannot override.",
+        "Copilot policies can be changed only by billing managers.",
+        "Copilot Business does not support organization-level policies.",
+        "The organization owner must first enable the feature in every repository."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Copilot policies are also managed at the enterprise level. If an enterprise owner chose a specific policy — enabled everywhere, disabled everywhere, or enabled for selected organizations — organization owners cannot override it. Otherwise, organization owners on Copilot Business or Enterprise manage features under **Policies** and model availability under **Models**.",
+      "docs": [
+        {
+          "title": "Managing policies and features for GitHub Copilot in your organization",
+          "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-051",
+      "domain": "d6",
+      "type": "single",
+      "stem": "The main branch has a branch protection rule that requires one approving review. Repository administrators keep merging their own pull requests without reviews. You need the rule to apply to administrators too. What should you enable?",
+      "options": [
+        "Do not allow bypassing the above settings",
+        "Require signed commits",
+        "Require linear history",
+        "Allow force pushes"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "By default, branch protection restrictions do not apply to people with admin permissions (or custom roles with the bypass permission). Enabling **Do not allow bypassing the above settings** applies them to administrators as well. Signed commits and linear history add other requirements but do not stop admins bypassing reviews.",
+      "docs": [
+        {
+          "title": "About protected branches: Do not allow bypassing the above settings",
+          "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#do-not-allow-bypassing-the-above-settings"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-052",
+      "domain": "d6",
+      "type": "multiple",
+      "stem": "A project manager has the Maintain role on an organization repository. Which two actions require the Admin role and cannot be performed with Maintain? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Change the repository's visibility",
+        "Manage branch protection rules and repository rulesets",
+        "Edit the repository's description",
+        "Manage the repository's topics",
+        "Merge a pull request"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Maintain is for managing a repository without sensitive or destructive actions: it can edit the description, manage topics, configure pull request merges and merge pull requests. Changing visibility and managing branch protection rules or rulesets are Admin-only.",
+      "docs": [
+        {
+          "title": "Repository roles for an organization: Permissions for each role",
+          "url": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization#permissions-for-each-role"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-053",
+      "domain": "d6",
+      "type": "yesno",
+      "stem": "For each of the following statements about access and security, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "Organization owners always have access to every repository created in the organization.",
+          "answer": true
+        },
+        {
+          "text": "Public repositories are accessible to everyone on the internet.",
+          "answer": true
+        },
+        {
+          "text": "Passkeys can also be used for sudo mode and for resetting your password.",
+          "answer": true
+        },
+        {
+          "text": "If you lose all of your 2FA credentials and recovery methods, GitHub Support can restore access to your account.",
+          "answer": false
+        }
+      ],
+      "explanation": "Owners have admin access to all organization repositories. Public repositories are open to everyone, which is why security features and a SECURITY.md are recommended. Passkeys work for sign-in, sudo mode and password reset. GitHub Support will not restore 2FA-protected accounts when all credentials and recovery methods are lost.",
+      "docs": [
+        {
+          "title": "About repositories: About repository visibility",
+          "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories#about-repository-visibility"
+        },
+        {
+          "title": "About passkeys",
+          "url": "https://docs.github.com/en/authentication/authenticating-with-a-passkey/about-passkeys"
+        },
+        {
+          "title": "About two-factor authentication",
+          "url": "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/about-two-factor-authentication"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-054",
+      "domain": "d6",
+      "type": "sequence",
+      "stem": "You are explaining repository roles for organization repositories to new team leads. Arrange the roles in order from least access to most access. To answer, move all roles to the answer area and arrange them in the correct order.",
+      "items": [
+        "Read",
+        "Triage",
+        "Moderate",
+        "Write",
+        "Maintain",
+        "Admin"
+      ],
+      "distractors": [
+        "Billing manager"
+      ],
+      "explanation": "From least to most access: Read (view and discuss), Triage (manage issues and pull requests without write), Moderate (moderate and edit issues and discussions without write), Write (push code), Maintain (manage the repository without sensitive or destructive actions) and Admin (full access, including security settings and deletion). Billing manager is an organization role, not a repository role.",
+      "docs": [
+        {
+          "title": "Repository roles for an organization",
+          "url": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-055",
+      "domain": "d7",
+      "type": "single",
+      "stem": "The maintainers of an open source project want first-time contributors to easily find beginner-friendly issues, including from the repository's contribute page. What should they do?",
+      "options": [
+        "Apply the good first issue label to suitable issues.",
+        "Add the beginner-friendly issues to a milestone named Beginners.",
+        "Pin a discussion that lists the issues.",
+        "Assign the issues to the maintainers' team."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`good first issue` is a default label for issues suited to first-time contributors, and issues with this label populate the repository's contribute page. Contributors also search for `good first issue` and `help wanted` labels when looking for projects. A milestone tracks progress toward a goal, not contributor discoverability.",
+      "docs": [
+        {
+          "title": "Managing labels: About default labels",
+          "url": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels#about-default-labels"
+        },
+        {
+          "title": "Finding ways to contribute to open source on GitHub",
+          "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/finding-ways-to-contribute-to-open-source-on-github"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-056",
+      "domain": "d7",
+      "type": "single",
+      "stem": "You fork a public repository to your personal account to experiment privately. You try to change the fork's visibility to private. What happens?",
+      "options": [
+        "You cannot change it, because a fork's visibility follows its upstream repository: forks of public repositories are public.",
+        "The fork becomes private, and the upstream maintainers lose access to it.",
+        "The fork becomes private only after the upstream owner approves.",
+        "The fork becomes internal to your personal account."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A fork's visibility depends on the upstream repository — public repository forks are public, private repository forks are private — and you cannot change a fork's visibility by itself. If you need a private copy, create a new repository instead of a fork. Internal visibility is only available for enterprise-owned organizations.",
+      "docs": [
+        {
+          "title": "Forks: Visibility of forks",
+          "url": "https://docs.github.com/en/pull-requests/reference/forks#visibility-of-forks"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-057",
+      "domain": "d7",
+      "type": "single",
+      "stem": "Several Fabrikam teams have each built their own logging library because they could not see or contribute to each other's code. Leadership wants to apply open source practices inside the company without publishing proprietary code. What should Fabrikam do?",
+      "options": [
+        "Adopt InnerSource: make internal projects visible to employees and accept contributions through issues and pull requests.",
+        "Make every repository public so that teams can find each other's code.",
+        "Give every developer the Admin role on every repository.",
+        "Archive all but one logging library and block new repositories."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "InnerSource brings open source collaboration behind the firewall: projects are discoverable across the company, anyone with access can raise issues and contribute pull requests, and maintainers guide direction. It keeps nonpublic code inside the company, so making repositories public is unnecessary. Granting Admin everywhere violates least privilege.",
+      "docs": [
+        {
+          "title": "An introduction to innersource",
+          "url": "https://github.com/resources/articles/innersource"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-058",
+      "domain": "d7",
+      "type": "multiple",
+      "stem": "Your organization plans to support the open source projects it depends on through GitHub Sponsors. Which two statements are true? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Sponsors can choose one-time or monthly payments from tiers that the sponsored account defines.",
+        "Anyone who contributes to open source and lives in a supported region can become a sponsored developer, including for non-code contributions such as documentation or triage.",
+        "Sponsorships from organization accounts have no fees.",
+        "Only organizations, not individual developers, can receive sponsorships.",
+        "You must live in a supported region to sponsor someone."
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Sponsored accounts define tiers with one-time or monthly amounts. Contributors of all kinds (code, documentation, triage, design and more) in supported regions can become sponsored developers, and organizations can be sponsored too. Organization sponsorships carry a fee of up to 6%. Anyone in any region can *sponsor*; only recipients must reside in supported regions.",
+      "docs": [
+        {
+          "title": "About GitHub Sponsors",
+          "url": "https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-059",
+      "domain": "d7",
+      "type": "match",
+      "stem": "Match each goal to the GitHub feature that best achieves it. To answer, drag the appropriate feature to each goal. Each feature may be used once, more than once, or not at all.",
+      "targets": [
+        {
+          "text": "Propose changes to an upstream project where you do not have write access",
+          "answer": "Fork"
+        },
+        {
+          "text": "Start a new project with the same files and folder structure as an existing one, but with a fresh history",
+          "answer": "Template repository"
+        },
+        {
+          "text": "See a developer's public activity on your personal dashboard",
+          "answer": "Follow"
+        },
+        {
+          "text": "Bookmark a repository so you can find it later and show appreciation to its maintainers",
+          "answer": "Star"
+        }
+      ],
+      "values": [
+        "Fork",
+        "Template repository",
+        "Follow",
+        "Star",
+        "Archive",
+        "Gist"
+      ],
+      "explanation": "Forks are separate repositories connected to the upstream, ideal for proposing changes through pull requests. Template repositories generate new repositories with unrelated histories. Following shows a person's public activity on your dashboard. Stars bookmark repositories and signal appreciation. Archiving makes a repository read-only.",
+      "docs": [
+        {
+          "title": "Forks",
+          "url": "https://docs.github.com/en/pull-requests/reference/forks"
+        },
+        {
+          "title": "Creating a template repository",
+          "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository"
+        },
+        {
+          "title": "Following people",
+          "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/following-people"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-060",
+      "domain": "d6",
+      "type": "single",
+      "caseStudy": "cs1",
+      "stem": "You need to meet the identity requirement for Contoso employees. What should you implement?",
+      "options": [
+        "Enterprise Managed Users, with Microsoft Entra ID provisioning and authenticating the managed user accounts",
+        "Personal accounts that employees create themselves, linked to the organizations with SAML single sign-on",
+        "Personal accounts with an organization requirement for two-factor authentication",
+        "Outside collaborator access for every employee"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "With Enterprise Managed Users, the IdP (Entra ID is a partner IdP) provisions accounts and controls their lifecycle, and managed user accounts cannot create public content or collaborate outside the enterprise. With SAML SSO on personal accounts, employees still own their personal accounts and can contribute publicly with them, so the restriction would not be met.",
+      "docs": [
+        {
+          "title": "About Enterprise Managed Users",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/enterprise-managed-users"
+        },
+        {
+          "title": "Types of GitHub accounts: Managed user accounts",
+          "url": "https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts#managed-user-accounts"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-061",
+      "domain": "d2",
+      "type": "single",
+      "caseStudy": "cs1",
+      "stem": "You need to meet the requirement for reviewing changes to the validation scripts. What should you do?",
+      "options": [
+        "Add a CODEOWNERS entry that assigns /validation/ to the Quality reviewers team, and make sure the team has write access to lims-integration.",
+        "Add a pull request template that @mentions the Quality reviewers team.",
+        "Create a saved reply that requests a review from the Quality reviewers team.",
+        "Add the Quality reviewers team to the repository with the Triage role."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Code owners are automatically requested for review when a pull request modifies files they own, and `/validation/` matches that root directory and its subdirectories. Teams listed as code owners must be visible and have explicit write access. A template mention or saved reply depends on someone remembering to use it, and the Triage role does not meet the write requirement for code owners.",
+      "docs": [
+        {
+          "title": "About code owners",
+          "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-062",
+      "domain": "d6",
+      "type": "yesno",
+      "caseStudy": "cs1",
+      "stem": "For each of the following statements about Contoso's planned configuration, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "Creating the shared libraries with internal visibility meets the requirement for sharing code across the three organizations.",
+          "answer": true
+        },
+        {
+          "text": "To meet the lims-integration requirement, the branch protection rule for main must have \"Do not allow bypassing the above settings\" enabled.",
+          "answer": true
+        },
+        {
+          "text": "Granting lab scientists the Read role on a repository lets them push their Python script changes to a branch in that repository.",
+          "answer": false
+        },
+        {
+          "text": "An employee can use their managed user account to open pull requests against public open source projects outside the enterprise.",
+          "answer": false
+        }
+      ],
+      "explanation": "Internal visibility is available to repositories in enterprise-owned organizations on GitHub Enterprise Cloud and keeps code inside the enterprise. Branch protection does not apply to admins by default, so the bypass restriction is needed. Pushing requires at least the Write role. Managed user accounts cannot collaborate outside the enterprise.",
+      "docs": [
+        {
+          "title": "About repositories: About repository visibility",
+          "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories#about-repository-visibility"
+        },
+        {
+          "title": "About protected branches",
+          "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+        },
+        {
+          "title": "Repository roles for an organization",
+          "url": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-063",
+      "domain": "d5",
+      "type": "single",
+      "caseStudy": "cs1",
+      "stem": "You need to meet the planning requirement for developers and release managers with the least administrative effort. What should you do?",
+      "options": [
+        "Create one project that contains the issues, with a board layout view for sprint work and a roadmap layout view for release planning.",
+        "Create two separate projects and copy each issue into both of them.",
+        "Create a milestone for each sprint and ask release managers to read the milestone pages.",
+        "Create a table layout view sorted by target date and export it to the existing spreadsheets."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A project can hold multiple saved views, and each view can use its own layout: a board (kanban columns based on Status) for developers and a roadmap (timeline using date and iteration fields) for release managers — all built from the same issues, which stay in sync automatically. Duplicating issues or exporting to spreadsheets adds manual work and drift.",
+      "docs": [
+        {
+          "title": "About Projects",
+          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects"
+        },
+        {
+          "title": "Changing the layout of a view",
+          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/changing-the-layout-of-a-view"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-064",
+      "domain": "d1",
+      "type": "sequence",
+      "caseStudy": "cs1",
+      "stem": "A lab scientist will use GitHub Desktop to contribute a change to a Python script and have it reviewed. Which five actions should the scientist perform in sequence? To answer, move the appropriate actions to the answer area and arrange them in the correct order.",
+      "items": [
+        "In GitHub Desktop, clone the repository and create a new branch.",
+        "Edit the script in an editor such as Visual Studio Code.",
+        "In GitHub Desktop, commit the changes to the branch.",
+        "Push the branch to GitHub.",
+        "Open a pull request on GitHub and request a review."
+      ],
+      "distractors": [
+        "Merge the branch into main locally and push main.",
+        "Fork the repository into the scientist's personal account."
+      ],
+      "explanation": "GitHub Desktop gives a graphical way to clone, branch, commit and push, and works alongside an editor such as VS Code. The change then follows GitHub flow: push the branch and open a pull request for review. Merging into main locally would bypass the required reviews, and forking is unnecessary for employees who already have write access and can create branches in the shared repository.",
+      "docs": [
+        {
+          "title": "About GitHub Desktop",
+          "url": "https://docs.github.com/en/desktop/overview/about-github-desktop"
+        },
+        {
+          "title": "GitHub flow",
+          "url": "https://docs.github.com/en/get-started/using-github/github-flow"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-065",
+      "domain": "d3",
+      "type": "single",
+      "caseStudy": "cs2",
+      "stem": "You need to meet the requirement for handling usage questions in maps-sdk. What should you do?",
+      "options": [
+        "Enable GitHub Discussions, use a question-and-answer category, and convert existing question issues into discussions.",
+        "Create a question label and apply it to all question issues.",
+        "Move the questions into the repository wiki.",
+        "Create secret gists that answer each frequently asked question."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Discussions separate open-ended conversation from actionable work. In question-and-answer categories, maintainers can mark a comment as the answer so others find it quickly, and open-ended issues can be converted into discussions. A label keeps questions in the same issue tracker, which is the problem to solve.",
+      "docs": [
+        {
+          "title": "About discussions",
+          "url": "https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/about-discussions"
+        },
+        {
+          "title": "About issues: Comparing issues and discussions",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues#comparing-issues-and-discussions"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-066",
+      "domain": "d3",
+      "type": "dropdown",
+      "caseStudy": "cs2",
+      "stem": "You are creating an issue form to meet the bug report requirement. How should you complete the form? To answer, select the appropriate options in the answer area.",
+      "exhibit": {
+        "lang": "yaml",
+        "code": "# .github/ISSUE_TEMPLATE/bug_report.yml\nname: Bug report\ndescription: Report a reproducible problem in the SDK\nlabels: [\"bug\"]\nbody:\n  - type: [[1]]\n    id: version\n    attributes:\n      label: SDK version\n      options:\n        - 3.2.x\n        - 3.1.x\n    validations:\n      required: true\n  - type: [[2]]\n    id: repro\n    attributes:\n      label: Steps to reproduce\n    validations:\n      [[3]]: true"
+      },
+      "blanks": [
+        {
+          "options": [
+            "dropdown",
+            "input",
+            "checkboxes"
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "textarea",
+            "markdown",
+            "upload"
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "required",
+            "mandatory",
+            "enforce"
+          ],
+          "answer": 0
+        }
+      ],
+      "explanation": "Issue forms use GitHub's form schema in YAML files under `.github/ISSUE_TEMPLATE`. A `dropdown` element offers a fixed list of options, a `textarea` collects multi-line steps, and `validations: required: true` makes a field mandatory. A `markdown` element only displays text and cannot collect input.",
+      "docs": [
+        {
+          "title": "Configuring issue templates: Creating issue forms",
+          "url": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository#creating-issue-forms"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-067",
+      "domain": "d4",
+      "type": "single",
+      "caseStudy": "cs2",
+      "stem": "You need to meet the onboarding requirement for new contributors. What should you do?",
+      "options": [
+        "Add a dev container configuration in .devcontainer/devcontainer.json and have contributors create a codespace for the repository.",
+        "Ask contributors to press the period (.) key to open the repository in VS Code for the Web.",
+        "Document the setup steps in the repository wiki.",
+        "Publish a setup script as a public gist."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A dev container configuration committed to the repository gives every codespace the same runtimes and tools, and a codespace is a cloud-hosted environment with a terminal that starts within minutes. VS Code for the Web opens instantly but has no compute or terminal, and documentation or scripts still require local installation.",
+      "docs": [
+        {
+          "title": "Introduction to dev containers",
+          "url": "https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers"
+        },
+        {
+          "title": "Using VS Code for the Web from GitHub",
+          "url": "https://docs.github.com/en/codespaces/the-githubdev-web-based-editor"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-068",
+      "domain": "d7",
+      "type": "single",
+      "caseStudy": "cs2",
+      "stem": "You need to meet the funding requirement for the maps-sdk maintainers. What should you recommend?",
+      "options": [
+        "The maintainers set up GitHub Sponsors profiles, and a FUNDING.yml file is added to the repository to display a sponsor button.",
+        "Fabrikam lists maps-sdk as a paid app in GitHub Marketplace.",
+        "Fabrikam makes maps-sdk private and sells access to the repository.",
+        "The maintainers add their payment details to the repository's SECURITY.md file."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "GitHub Sponsors lets companies and individuals financially support the people and organizations who maintain open source projects, directly on GitHub; contributors in supported regions can become sponsored developers. A `FUNDING.yml` file displays a sponsor button in the repository. Marketplace is for apps and actions, not for funding a library's maintainers.",
+      "docs": [
+        {
+          "title": "About GitHub Sponsors",
+          "url": "https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors"
+        },
+        {
+          "title": "Creating a default community health file: Supported file types",
+          "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file#supported-file-types"
+        }
+      ]
+    },
+    {
+      "id": "gh900-x-069",
+      "domain": "d4",
+      "type": "multiple",
+      "caseStudy": "cs2",
+      "stem": "You need to meet the GitHub Copilot requirement for the fabrikam organization. Which two actions should you perform? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Purchase Copilot Business for the fabrikam organization.",
+        "Assign Copilot seats to the 80 developers and configure feature policies in the organization's Copilot settings.",
+        "Purchase Copilot Enterprise for the fabrikam organization.",
+        "Ask each developer to subscribe to Copilot Pro and submit an expense claim.",
+        "Enable Copilot separately in the settings of each repository."
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Organizations on GitHub Free or GitHub Team can purchase Copilot Business; organization owners then assign seats (access requires an assigned seat) and manage features and models under the organization's Copilot policies. Copilot Enterprise requires GitHub Enterprise Cloud, which Fabrikam does not plan to adopt. Individual Copilot Pro subscriptions are not managed by the organization.",
+      "docs": [
+        {
+          "title": "Copilot seats and billing cycles for organizations and enterprises",
+          "url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/seats-and-billing-cycles"
+        },
+        {
+          "title": "Managing policies and features for GitHub Copilot in your organization",
+          "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies"
+        },
+        {
+          "title": "About GitHub Copilot: Get access",
+          "url": "https://docs.github.com/en/copilot/get-started/about-github-copilot#get-access"
+        }
+      ]
+    }
+  ]
+}

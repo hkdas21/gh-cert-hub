@@ -1,0 +1,134 @@
+{
+  "official": [
+    {
+      "title": "GitHub Certified: Agentic AI Developer (GH-600)",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-developer/",
+      "kind": "certification",
+      "description": "Official certification page: audience, six assessed domains, 120-minute proctored exam, price, scheduling and retake policy."
+    },
+    {
+      "title": "Study guide for Exam GH-600: Developing in Agentic AI Systems",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-600",
+      "kind": "study-guide",
+      "description": "Skills measured with domain weights, the audience profile and recommended study resources."
+    },
+    {
+      "title": "Course GH-600T00-A: Developing in Agentic AI Systems",
+      "url": "https://learn.microsoft.com/en-us/training/courses/gh-600t00",
+      "kind": "course",
+      "description": "One-day instructor-led course, also available for self-paced study through its two learning paths."
+    },
+    {
+      "title": "Exam sandbox",
+      "url": "https://aka.ms/examdemo",
+      "kind": "sandbox",
+      "description": "Try the exam interface and question types before test day."
+    }
+  ],
+  "learningPaths": [
+    {
+      "title": "Developing in Agentic AI Systems Part 1 of 2",
+      "url": "https://learn.microsoft.com/en-us/training/courses/gh-600t00",
+      "description": "3 modules (about 2 h 45 min). Open it from the course syllabus. The study guide lists Foundations of Agentic AI in GitHub; Designing Agent Architecture and SDLC Integration; and Tooling, MCP, and Agent Execution Environments."
+    },
+    {
+      "title": "Developing in agentic AI systems part 2 of 2",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-developer/",
+      "description": "3 modules (about 3 h 5 min), listed under \"Prepare for the exam\" on the certification page."
+    }
+  ],
+  "handsOn": [
+    {
+      "title": "GitHub Skills: Expand your team with Copilot coding agent",
+      "url": "https://github.com/skills/expand-your-team-with-copilot",
+      "description": "Assign issues to Copilot cloud agent and iterate on its pull requests right on GitHub."
+    },
+    {
+      "title": "GitHub Skills: Customize your GitHub Copilot experience",
+      "url": "https://github.com/skills/customize-your-github-copilot-experience",
+      "description": "Set up custom instructions, agent skills and custom agents."
+    },
+    {
+      "title": "GitHub Skills: Integrate MCP with GitHub Copilot",
+      "url": "https://github.com/skills/integrate-mcp-with-copilot",
+      "description": "MCP basics, setting up the GitHub MCP server and using it from agent mode."
+    },
+    {
+      "title": "GitHub Skills: Create applications with the Copilot CLI",
+      "url": "https://github.com/skills/create-applications-with-the-copilot-cli",
+      "description": "Use Copilot CLI to manage issues and build a small Node.js app from the terminal."
+    },
+    {
+      "title": "GitHub Skills: Agent Orchestration: Build Your AI Dream Team",
+      "url": "https://github.com/skills/agent-orchestration-build-your-ai-dream-team",
+      "description": "Coordinate custom agents in Copilot CLI to plan, design, build and validate a project."
+    },
+    {
+      "title": "GitHub Skills: Work with workflow artifacts",
+      "url": "https://github.com/skills/workflow-artifacts",
+      "description": "Upload, download and reuse artifacts, which is the hand-off mechanism for multi-agent pipelines."
+    }
+  ],
+  "docs": [
+    {
+      "title": "Risks and mitigations for Copilot cloud agent",
+      "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations",
+      "description": "Built-in protections: write-access triggers, one branch, draft PRs, workflow approval and signed commits."
+    },
+    {
+      "title": "Custom agents configuration",
+      "url": "https://docs.github.com/en/copilot/reference/custom-agents-configuration",
+      "description": "Frontmatter properties, tool aliases, MCP server config, precedence and versioning."
+    },
+    {
+      "title": "Copilot customization cheat sheet",
+      "url": "https://docs.github.com/en/copilot/reference/customization-cheat-sheet",
+      "description": "Instructions, prompt files, custom agents, skills, hooks and MCP: locations and support by surface."
+    },
+    {
+      "title": "Copilot CLI command reference",
+      "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference",
+      "description": "Every flag and slash command: -p, --agent, --allow-tool, --no-ask-user, --autopilot, /fleet, /delegate."
+    },
+    {
+      "title": "Copilot CLI configuration directory",
+      "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference",
+      "description": "~/.copilot layout: session-state, logs, settings.json, mcp-config.json, agents and hooks."
+    },
+    {
+      "title": "Configure MCP servers for your repository",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers",
+      "description": "mcpServers JSON for cloud agent and code review, COPILOT_MCP_ secrets and GitHub MCP server toolsets."
+    },
+    {
+      "title": "Configure the development environment (copilot-setup-steps)",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment",
+      "description": "The copilot-setup-steps job, honored keys, larger and self-hosted runners."
+    },
+    {
+      "title": "Copilot hooks reference",
+      "url": "https://docs.github.com/en/copilot/reference/hooks-reference",
+      "description": "Hook events, command and HTTP hooks, preToolUse decisions, matcher and fail-open/closed rules."
+    },
+    {
+      "title": "Restrict MCP server access to a custom registry",
+      "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/restrict-based-on-registry",
+      "description": "MCP registry URL with the Allow all or Registry only policy for organizations and enterprises."
+    },
+    {
+      "title": "GitHub Copilot on GitHub.com (Copilot in the cloud / cloud agent)",
+      "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github",
+      "description": "Cloud agent overview: Actions-based sessions vs cloud sandboxes, one branch/one PR, 59-minute limit, ruleset compatibility."
+    },
+    {
+      "title": "Workflow syntax: concurrency",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#concurrency",
+      "description": "Concurrency groups, cancel-in-progress and queue for overlapping agent runs."
+    },
+    {
+      "title": "Audit log events for agents",
+      "url": "https://docs.github.com/en/copilot/reference/enterprise-administrators/agentic-audit-log-events",
+      "description": "actor:Copilot filter, actor_is_agent, agent_session_id and user fields."
+    }
+  ]
+}

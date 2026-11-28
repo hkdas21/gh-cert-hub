@@ -1,0 +1,145 @@
+{
+  "official": [
+    {
+      "title": "GitHub Administration certification (GH-100)",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-administration/",
+      "kind": "certification",
+      "description": "Official exam page: audience, domains, 100-minute proctored exam, scheduling via Pearson VUE."
+    },
+    {
+      "title": "Study guide for Exam GH-100: GitHub Enterprise Administrator",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-100",
+      "kind": "study-guide",
+      "description": "Skills measured as of July 2026, domain weights, passing score 700 and study resources."
+    },
+    {
+      "title": "Course GH-100T00-A: GitHub fundamentals – Administration basics and product features",
+      "url": "https://learn.microsoft.com/en-us/training/courses/gh-100t00",
+      "kind": "course",
+      "description": "One-day instructor-led course mapped to the GH-100 learning paths."
+    },
+    {
+      "title": "Practice Assessments for Microsoft Certifications (includes GH-100)",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications",
+      "kind": "practice",
+      "description": "Free GH-100 practice assessment; the legacy version is also linked from the certification page."
+    },
+    {
+      "title": "Exam sandbox",
+      "url": "https://aka.ms/examdemo",
+      "kind": "sandbox",
+      "description": "Try the exam UI and question types before test day."
+    }
+  ],
+  "learningPaths": [
+    {
+      "title": "GitHub fundamentals – Administration basics and product features Part 1 of 2",
+      "url": "https://learn.microsoft.com/en-us/training/paths/github-administration-products/",
+      "description": "Intro to GitHub, GitHub administration, products and billing, secure repositories (4 modules)."
+    },
+    {
+      "title": "GitHub fundamentals – Administration basics and product features Part 2 of 2",
+      "url": "https://learn.microsoft.com/en-us/training/paths/github-admin-2/github-admin-2",
+      "description": "Security policies and rulesets, authN/authZ, enterprise support, Actions in the enterprise, Packages (5 modules)."
+    },
+    {
+      "title": "Introduction to GitHub administration",
+      "url": "https://learn.microsoft.com/en-us/training/modules/github-introduction-administration/",
+      "description": "Module: org structures, permission levels, authentication and directory integration."
+    },
+    {
+      "title": "GitHub administration for enterprise support and adoption",
+      "url": "https://learn.microsoft.com/en-us/training/modules/github-administration-for-enterprise-support-adoption/",
+      "description": "Module: SAML SSO, GitHub Connect, when to open a Support ticket, EMU."
+    },
+    {
+      "title": "Manage GitHub Actions in the enterprise",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-github-actions-enterprise/",
+      "description": "Module: actions policies, reusable components, runners and encrypted secrets."
+    },
+    {
+      "title": "Authenticate and authorize user identities on GitHub",
+      "url": "https://learn.microsoft.com/en-us/training/modules/authenticate-authorize-user-identities-github/",
+      "description": "Module: authentication/authorization model, SAML SSO, team synchronization."
+    },
+    {
+      "title": "Manage sensitive data and security policies within GitHub",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-sensitive-data-security-policies/",
+      "description": "Module: security policies, repository rulesets, reporting and logging."
+    }
+  ],
+  "handsOn": [
+    {
+      "title": "Setting up a trial of GitHub Enterprise Cloud",
+      "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/overview/setting-up-a-trial-of-github-enterprise-cloud",
+      "description": "30-day GHEC trial to practise policies, rulesets, roles and Actions settings."
+    },
+    {
+      "title": "Setting up a trial of GitHub Enterprise Server",
+      "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/overview/setting-up-a-trial-of-github-enterprise-server",
+      "description": "45-day GHES trial to practise Management Console, diagnostics and support bundles."
+    },
+    {
+      "title": "GitHub Skills: Secure your repository's supply chain",
+      "url": "https://github.com/skills/secure-repository-supply-chain",
+      "description": "Hands-on: view dependencies and Dependabot alerts, enable Dependabot security and version updates."
+    },
+    {
+      "title": "GitHub Skills: Create and use reusable workflows",
+      "url": "https://github.com/skills/reusable-workflows",
+      "description": "Hands-on: define and call reusable workflows and see how permissions flow to nested workflows."
+    }
+  ],
+  "docs": [
+    {
+      "title": "Choosing an enterprise type for GitHub Enterprise Cloud",
+      "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-fundamentals/choose-an-enterprise-type",
+      "description": "EMU vs personal accounts decision questions, data residency requirement."
+    },
+    {
+      "title": "About Enterprise Managed Users",
+      "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/enterprise-managed-users",
+      "description": "IdP-driven lifecycle, partner IdPs, SAML/OIDC + SCIM."
+    },
+    {
+      "title": "Abilities of roles in an enterprise",
+      "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-accounts-and-repositories/managing-roles-in-your-enterprise/abilities-of-roles",
+      "description": "Enterprise owner, billing manager, guest collaborator, custom enterprise roles."
+    },
+    {
+      "title": "About rulesets",
+      "url": "https://docs.github.com/en/enterprise-cloud@latest/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets",
+      "description": "Branch, tag and push rulesets; layering, statuses and bypass."
+    },
+    {
+      "title": "Restricting network traffic to your enterprise with an IP allow list",
+      "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/configuring-settings/hardening-security-for-your-enterprise/restricting-network-traffic-to-your-enterprise-with-an-ip-allow-list",
+      "description": "IP allow list scope, inheritance, GitHub Apps and IdP CAP alternative."
+    },
+    {
+      "title": "Streaming the audit log for your enterprise",
+      "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise",
+      "description": "SIEM/storage destinations and API request events."
+    },
+    {
+      "title": "Enforcing policies for GitHub Actions in your enterprise",
+      "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise",
+      "description": "Allowed actions, SHA pinning, retention, fork PRs, GITHUB_TOKEN defaults, runners."
+    },
+    {
+      "title": "About Azure private networking for GitHub-hosted runners in your enterprise",
+      "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/configuring-settings/configuring-private-networking-for-hosted-compute-products/about-azure-private-networking-for-github-hosted-runners-in-your-enterprise",
+      "description": "Run larger runners inside your Azure VNet."
+    },
+    {
+      "title": "Rate limits for the REST API",
+      "url": "https://docs.github.com/en/enterprise-cloud@latest/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+      "description": "Primary and secondary limits for users, GitHub Apps and GITHUB_TOKEN."
+    },
+    {
+      "title": "People who consume a license in an organization",
+      "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/reference/github-license-users",
+      "description": "License consumption rules for GHEC and GHES."
+    }
+  ]
+}

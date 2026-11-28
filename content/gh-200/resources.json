@@ -1,0 +1,135 @@
+{
+  "official": [
+    {
+      "title": "GitHub Actions certification (Exam GH-200)",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-actions/",
+      "kind": "certification",
+      "description": "Official certification page: audience, 100-minute proctored exam, price, languages and scheduling through Pearson VUE."
+    },
+    {
+      "title": "Study guide for Exam GH-200: GitHub Actions",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
+      "kind": "study-guide",
+      "description": "Skills measured as of January 2026 with domain weights, plus the change log and study resources."
+    },
+    {
+      "title": "Course GH-200T00-A: Automate your workflow with GitHub Actions",
+      "url": "https://learn.microsoft.com/en-us/training/courses/gh-200t00",
+      "kind": "course",
+      "description": "One-day instructor-led course; its syllabus maps to the two self-paced learning paths."
+    },
+    {
+      "title": "GH-200 practice assessment (free)",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-actions/?practice-assessment-type=certification#certification-practice-for-the-exam",
+      "kind": "practice",
+      "description": "Microsoft's free practice assessment that shows the style, wording and difficulty of exam questions."
+    },
+    {
+      "title": "Exam sandbox",
+      "url": "https://aka.ms/examdemo",
+      "kind": "sandbox",
+      "description": "Try the exam user interface and question types before exam day."
+    }
+  ],
+  "learningPaths": [
+    {
+      "title": "Automate your workflow with GitHub Actions (Part 1 of 2)",
+      "url": "https://learn.microsoft.com/en-us/training/paths/github-actions/",
+      "description": "Workflow basics, CI workflows, deploying to Azure (artifacts, badges, environments) and GitHub Script."
+    },
+    {
+      "title": "Automate your workflow with GitHub Actions (Part 2 of 2)",
+      "url": "https://learn.microsoft.com/en-us/training/paths/github-actions-2/",
+      "description": "Publishing to GitHub Packages, creating and publishing custom actions, and managing GitHub Actions in the enterprise."
+    },
+    {
+      "title": "Introduction to GitHub Actions (module)",
+      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-github-actions/",
+      "description": "Short refresher on workflows, events, jobs and runners, listed under the study guide's additional resources."
+    }
+  ],
+  "handsOn": [
+    {
+      "title": "GitHub Skills: Hello GitHub Actions",
+      "url": "https://github.com/skills/hello-github-actions",
+      "description": "Create a workflow file, add a job and a run step, and watch it run on a pull request."
+    },
+    {
+      "title": "GitHub Skills: Test with Actions",
+      "url": "https://github.com/skills/test-with-actions",
+      "description": "Build a CI workflow that tests several Python versions in parallel and enforce it before merging."
+    },
+    {
+      "title": "GitHub Skills: Create and use reusable workflows",
+      "url": "https://github.com/skills/reusable-workflows",
+      "description": "Write a reusable workflow, call it from another workflow and see how permissions flow between them."
+    },
+    {
+      "title": "GitHub Skills: Work with Workflow Artifacts",
+      "url": "https://github.com/skills/workflow-artifacts",
+      "description": "Upload, preview and download artifacts, reuse a build artifact, and gate deployment with an environment."
+    },
+    {
+      "title": "GitHub Skills: Write JavaScript Actions",
+      "url": "https://github.com/skills/write-javascript-actions",
+      "description": "Build, bundle and use a custom JavaScript action with an action.yml and an output."
+    },
+    {
+      "title": "GitHub Skills: Publish Docker Images",
+      "url": "https://github.com/skills/publish-docker-images",
+      "description": "Build and publish container images to GitHub Container Registry with automated tagging."
+    }
+  ],
+  "docs": [
+    {
+      "title": "Workflow syntax for GitHub Actions",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "description": "Every workflow key: on, permissions, concurrency, jobs, needs, strategy, services, container and steps."
+    },
+    {
+      "title": "Events that trigger workflows",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+      "description": "Each event's activity types, GITHUB_SHA/GITHUB_REF values and caveats (schedule, workflow_dispatch, pull_request_target)."
+    },
+    {
+      "title": "Contexts reference",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts",
+      "description": "Properties of github, env, vars, secrets, inputs, matrix, needs, steps and runner, plus where each context is available."
+    },
+    {
+      "title": "Evaluate expressions in workflows and actions",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions",
+      "description": "Literals, operators, functions (contains, fromJSON, hashFiles, case) and status check functions."
+    },
+    {
+      "title": "Workflow commands for GitHub Actions",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands",
+      "description": "Annotations, masking, and environment files: GITHUB_OUTPUT, GITHUB_ENV, GITHUB_PATH, GITHUB_STEP_SUMMARY."
+    },
+    {
+      "title": "Reusing workflow configurations",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations",
+      "description": "Reusable workflow access and limits, workflow template metadata, and YAML anchors and aliases."
+    },
+    {
+      "title": "Metadata syntax reference (action.yml)",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax",
+      "description": "Inputs, outputs, runs for JavaScript, Docker and composite actions, pre/post scripts and branding."
+    },
+    {
+      "title": "Secure use reference",
+      "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "description": "Secrets hygiene, script-injection mitigations, SHA pinning, untrusted checkouts and self-hosted runner hardening."
+    },
+    {
+      "title": "OpenID Connect",
+      "url": "https://docs.github.com/en/actions/concepts/security/openid-connect",
+      "description": "How workflows exchange a job-scoped OIDC token for short-lived cloud credentials instead of stored secrets."
+    },
+    {
+      "title": "Using artifact attestations to establish provenance for builds",
+      "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations",
+      "description": "Generate build provenance and SBOM attestations with actions/attest and verify them with gh attestation verify."
+    }
+  ]
+}

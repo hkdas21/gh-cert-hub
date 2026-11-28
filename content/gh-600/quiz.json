@@ -1,0 +1,1160 @@
+{
+  "questions": [
+    {
+      "id": "gh600-q-001",
+      "domain": "d1",
+      "type": "single",
+      "stem": "Your team is starting to delegate work to Copilot cloud agent. Which task is the best first candidate to assign to the agent?",
+      "options": [
+        "Redesign the domain model shared by three repositories, where the requirements are still being debated",
+        "Investigate an intermittent slowdown that nobody has reproduced yet and decide what the fix should be",
+        "Add unit tests for the date-parsing helpers in `src/utils/dates.ts`, with acceptance criteria listing the edge cases that must be covered",
+        "Lead the response to an active production incident that is locking customers out of their accounts"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "GitHub recommends starting the agent on clear, well-scoped tasks such as improving test coverage, fixing bugs, or updating docs, and giving it complete acceptance criteria. Incident response, production-critical or authentication-sensitive work, broad cross-repository refactors, and ambiguous open-ended investigations are listed as tasks you may prefer to keep for humans. The incident option is tempting because it is urgent, but urgency plus security impact is exactly what calls for human judgment.",
+      "docs": [
+        {
+          "title": "Best practices for using GitHub Copilot to work on tasks",
+          "url": "https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results#choosing-the-right-type-of-tasks-to-give-to-copilot"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-002",
+      "domain": "d1",
+      "type": "multiple",
+      "stem": "You are writing an issue that will be assigned to Copilot cloud agent. Which two elements should the issue contain so that the agent has clear inputs and measurable success criteria? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "A personal access token so that the agent can push directly to the default branch",
+        "A request to disable the agent firewall so it can research the problem online",
+        "Complete acceptance criteria that describe what a good solution looks like, such as whether unit tests are required",
+        "A clear description of the problem or the work required",
+        "An instruction telling the agent to mark its pull request as ready for review when done"
+      ],
+      "answer": [
+        2,
+        3
+      ],
+      "explanation": "An ideal task for the agent includes a clear problem description, complete acceptance criteria, and directions about which files to change. Treat the issue as the prompt. Tokens never belong in issues, the agent cannot mark its own pull requests as ready for review, and disabling the firewall widens exfiltration risk without improving the task definition.",
+      "docs": [
+        {
+          "title": "Best practices for using GitHub Copilot to work on tasks",
+          "url": "https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results#making-sure-your-issues-are-well-scoped"
+        },
+        {
+          "title": "Risks and mitigations for GitHub Copilot cloud agent",
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-003",
+      "domain": "d1",
+      "type": "single",
+      "stem": "In Copilot CLI you want the agent to explore the codebase and produce an implementation plan, while being blocked from editing project files until you approve the plan. What should you use?",
+      "options": [
+        "`--allow-all-tools`",
+        "`--autopilot`",
+        "`/fleet`",
+        "Plan mode (`/plan` or start with `--plan`)"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Plan mode lets Copilot CLI analyze the codebase but blocks edits, patches, or shell commands that would change workspace files. The block is enforced by the CLI, not just requested from the model. You approve the plan to leave plan mode. `--autopilot` does the opposite: it lets the agent keep working until it calls task_complete. `/fleet` parallelizes execution and does not hold work for approval.",
+      "docs": [
+        {
+          "title": "GitHub Copilot CLI command reference",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#plan-mode"
+        },
+        {
+          "title": "GitHub Copilot CLI command reference",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#command-line-options"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-004",
+      "domain": "d1",
+      "type": "yesno",
+      "stem": "For each statement about planning in Copilot CLI, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "In plan mode, attempts to edit project files are blocked by the CLI itself rather than relying only on the model to comply.",
+          "answer": true
+        },
+        {
+          "text": "Plan mode prevents Copilot from writing the plan file that you later review.",
+          "answer": false
+        },
+        {
+          "text": "Starting a session with `--plan --mode autopilot` moves into autopilot once the plan is ready, without waiting for a human to approve it.",
+          "answer": true
+        },
+        {
+          "text": "Plan mode is an absolute guarantee that nothing on disk can change, including through connected MCP tools.",
+          "answer": false
+        }
+      ],
+      "explanation": "Plan mode blocks direct edits to your project, but Copilot may still write its own plan and notes in a private planning workspace. The docs call plan mode a safety net, not a guarantee: commands with unclear effects and external or MCP tool calls are intentionally let through. `--plan --mode autopilot` (or COPILOT_PLAN_THEN_AUTOPILOT) is plan-then-autopilot, which skips the human approval step. Do not use it when the plan must be approved before anything runs.",
+      "docs": [
+        {
+          "title": "GitHub Copilot CLI command reference",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#plan-mode"
+        },
+        {
+          "title": "GitHub Copilot CLI command reference",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#plan-then-autopilot"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-005",
+      "domain": "d1",
+      "type": "single",
+      "stem": "A team lead wants Copilot to understand a legacy module and agree on an approach before any pull request exists, so that reviewers are not flooded with throwaway PRs. What should the team do?",
+      "options": [
+        "Turn off required reviews for branches that start with `copilot/` so the agent can merge its experiments",
+        "Ask Copilot to research the repository and create an implementation plan, then iterate on changes on a branch and decide afterward whether to open a pull request",
+        "Assign the issue to Copilot so it opens a draft pull request immediately, then close it if the approach is wrong",
+        "Run Copilot CLI with `--yolo` so it does not stop to ask about the approach"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "GitHub documents a research, plan, and iterate workflow. Copilot researches the repo, creates an implementation plan, and makes iterative changes on a branch so you can agree on an approach and review the diff before you decide to open a pull request. Assigning the issue right away creates a PR before the approach is agreed. The other options remove human checkpoints instead of adding a planning stage.",
+      "docs": [
+        {
+          "title": "Best practices for using GitHub Copilot to work on tasks",
+          "url": "https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results#researching-planning-and-iterating-before-opening-a-pull-request"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-006",
+      "domain": "d1",
+      "type": "single",
+      "stem": "During code review, an auditor asks why Copilot cloud agent made a particular commit on a pull request. Where is the most direct trace from the commit to the agent's reasoning?",
+      "options": [
+        "The commit message, which links to the session logs for the agent session that made the change",
+        "The repository's Actions cache entries for the run",
+        "The organization's firewall allowlist history",
+        "The Copilot Memory page in the repository settings"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Commits from Copilot cloud agent are authored by Copilot, list the person who started the task as co-author, and include a link to the session logs. The logs show the agent's reasoning and the tools it used. This makes agent work inspectable in standard GitHub tooling. Memory stores durable facts, not per-commit rationale.",
+      "docs": [
+        {
+          "title": "Managing agent sessions",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents#trace-commits-to-session-logs"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-007",
+      "domain": "d1",
+      "type": "dropdown",
+      "stem": "Complete the Copilot CLI commands so that (1) a local session starts in plan mode and automatically continues to autopilot once the plan is ready, and (2) a CI run never stops to ask the user a question.",
+      "exhibit": {
+        "lang": "bash",
+        "code": "# 1. Local: plan first, then continue autonomously when the plan is ready\ncopilot [[1]] --mode autopilot\n\n# 2. CI: the agent must work without asking clarifying questions\ncopilot -p \"Summarize today's commits into summary.md\" \\\n  --allow-tool='shell(git:*)' --allow-tool=write [[2]]"
+      },
+      "blanks": [
+        {
+          "options": [
+            "--plan",
+            "--fleet",
+            "--continue"
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "--no-ask-user",
+            "--interactive",
+            "--resume"
+          ],
+          "answer": 0
+        }
+      ],
+      "explanation": "`--plan` combined with `--mode autopilot` is the documented plan-then-autopilot pairing. Any other `--plan --mode` pairing is rejected. `--no-ask-user` disables the ask_user tool so the agent works autonomously, which matters in CI because no one is there to answer. `--fleet` parallelizes work, and `--continue` or `--resume` reopen earlier sessions.",
+      "docs": [
+        {
+          "title": "GitHub Copilot CLI command reference",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#command-line-options"
+        },
+        {
+          "title": "Automating tasks with Copilot CLI and GitHub Actions",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions#run-copilot-cli"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-008",
+      "domain": "d2",
+      "type": "single",
+      "stem": "You create `.github/agents/security-reviewer.agent.md`. Which YAML frontmatter property is required for the profile to be valid?",
+      "options": [
+        "`description`",
+        "`target`",
+        "`name`",
+        "`tools`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`description` is the only required frontmatter property. It describes the agent's purpose and capabilities. `name` is optional and defaults to the file name without `.md` or `.agent.md`. If `tools` is omitted, all tools are available. If `target` is omitted, the agent works in both `vscode` and `github-copilot`.",
+      "docs": [
+        {
+          "title": "Custom agents configuration",
+          "url": "https://docs.github.com/en/copilot/reference/custom-agents-configuration#yaml-frontmatter-properties"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-009",
+      "domain": "d2",
+      "type": "single",
+      "stem": "A custom agent only rewrites text that you paste into the prompt. Security wants it to have no access to any built-in or MCP tools. How should you configure the `tools` property?",
+      "options": [
+        "Omit the `tools` property",
+        "`tools: [\"read\"]`",
+        "`tools: [\"*\"]`",
+        "`tools: []`"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "An empty list (`tools: []`) disables all tools, both built-in tools and MCP tools. Omitting the property or using `\"*\"` enables all available tools, which is the opposite of what security wants. `[\"read\"]` still leaves file-read access.",
+      "docs": [
+        {
+          "title": "Custom agents configuration",
+          "url": "https://docs.github.com/en/copilot/reference/custom-agents-configuration#tools-processing"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-010",
+      "domain": "d2",
+      "type": "multiple",
+      "stem": "You add a local Sentry MCP server to a repository's MCP configuration for Copilot cloud agent. The server needs an API token. Which two actions are required? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Add the token to the firewall custom allowlist",
+        "Map the server's environment variable to that secret in the `env` object, for example `\"SENTRY_ACCESS_TOKEN\": \"$COPILOT_MCP_SENTRY_ACCESS_TOKEN\"`",
+        "Store the token as a GitHub Actions repository secret named `SENTRY_ACCESS_TOKEN`",
+        "Add the token value to `.github/copilot-instructions.md` so the agent can find it",
+        "Create an Agents secret in the repository or organization whose name starts with `COPILOT_MCP_`"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "explanation": "MCP configuration can only read Agents secrets and variables whose names start with `COPILOT_MCP_`, referenced in `env` (or `headers` for remote servers) with `$VAR` or `${VAR}`. Copilot cloud agent does not receive Actions, Codespaces, or Dependabot secrets. Never put credentials in instruction files.",
+      "docs": [
+        {
+          "title": "Configure MCP servers for your repository",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers#writing-a-json-configuration-for-mcp-servers"
+        },
+        {
+          "title": "Configure secrets and variables for Copilot cloud agent",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/configure-secrets-and-variables"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-011",
+      "domain": "d2",
+      "type": "dropdown",
+      "stem": "Complete the repository MCP configuration for Copilot cloud agent. The first server is started with `npx`, the second is a remote Streamable HTTP endpoint, and the third is a legacy Server-Sent Events endpoint.",
+      "exhibit": {
+        "lang": "json",
+        "code": "{\n  \"mcpServers\": {\n    \"azure\": {\n      \"type\": \"[[1]]\",\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@azure/mcp@latest\", \"server\", \"start\"],\n      \"tools\": [\"*\"]\n    },\n    \"atlassian\": {\n      \"type\": \"[[2]]\",\n      \"url\": \"https://mcp.atlassian.com/v2/mcp\",\n      \"tools\": [\"*\"],\n      \"headers\": { \"Authorization\": \"$COPILOT_MCP_ATLASSIAN_AUTH\" }\n    },\n    \"cloudflare\": {\n      \"type\": \"[[3]]\",\n      \"url\": \"https://docs.mcp.cloudflare.com/sse\",\n      \"tools\": [\"*\"]\n    }\n  }\n}"
+      },
+      "blanks": [
+        {
+          "options": [
+            "http",
+            "sse",
+            "local"
+          ],
+          "answer": 2
+        },
+        {
+          "options": [
+            "stdio",
+            "local",
+            "http"
+          ],
+          "answer": 2
+        },
+        {
+          "options": [
+            "sse",
+            "stdio",
+            "local"
+          ],
+          "answer": 0
+        }
+      ],
+      "explanation": "Copilot cloud agent accepts `local` (or its alias `stdio`), `http`, and `sse`. A server started with `command` and `args` runs as a local process, so it is `local`. A server reached through a top-level `url` is remote: `http` for Streamable HTTP and `sse` for Server-Sent Events. `stdio` never applies to a URL-based server.",
+      "docs": [
+        {
+          "title": "Configure MCP servers for your repository",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers#example-configurations"
+        },
+        {
+          "title": "GitHub Copilot CLI command reference",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#transport-types"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-012",
+      "domain": "d2",
+      "type": "single",
+      "stem": "A developer committed `.github/workflows/copilot-setup-steps.yml` to `feature/agent-env`. The file contains one job named `setup` that installs dependencies. Copilot cloud agent sessions on GitHub Actions still start without the dependencies. What should you do?",
+      "options": [
+        "Add `on: copilot` as the workflow trigger",
+        "Rename the file to `copilot.yml` and keep it on the feature branch",
+        "Move the steps into `.github/copilot-instructions.md` as shell commands",
+        "Rename the job to `copilot-setup-steps` and merge the file into the default branch"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "The setup file must contain a single job named `copilot-setup-steps`, or Copilot won't pick it up. The workflow also won't trigger unless the file is on the default branch. Instructions can describe build steps, but they don't run anything deterministically before the agent starts.",
+      "docs": [
+        {
+          "title": "Configure the development environment for agents on GitHub Actions",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment#customizing-copilots-development-environment-with-copilot-setup-steps"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-013",
+      "domain": "d2",
+      "type": "yesno",
+      "stem": "For each statement about Copilot CLI tool permissions, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "`--allow-tool='shell(git:*)'` matches `git push` but does not match a command named `gitea`.",
+          "answer": true
+        },
+        {
+          "text": "Deny rules take precedence over allow rules, even when `--allow-all` is set.",
+          "answer": true
+        },
+        {
+          "text": "`--available-tools` grants permission to run the listed tools without prompting.",
+          "answer": false
+        },
+        {
+          "text": "When `COPILOT_GITHUB_TOKEN`, `GH_TOKEN`, and `GITHUB_TOKEN` are all set, the CLI uses `COPILOT_GITHUB_TOKEN`.",
+          "answer": true
+        }
+      ],
+      "explanation": "The `:*` suffix matches the command stem followed by a space, so `shell(git:*)` matches `git push` but not `gitea`. Deny rules always win, even with allow-all. `--available-tools` only controls which tools the model can see. `--allow-tool` is the option that grants permission without prompting. The CLI checks `COPILOT_GITHUB_TOKEN`, then `GH_TOKEN`, then `GITHUB_TOKEN`.",
+      "docs": [
+        {
+          "title": "GitHub Copilot CLI command reference",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#tool-permission-patterns"
+        },
+        {
+          "title": "GitHub Copilot CLI command reference",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#copilot-login-options"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-014",
+      "domain": "d2",
+      "type": "single",
+      "stem": "Copilot cloud agent needs to read issues and pull requests from another repository in the same organization, but the built-in GitHub MCP server can see only the current repository. What should you do?",
+      "options": [
+        "Disable the agent firewall for the repository",
+        "Set `target: github-copilot` in the custom agent profile",
+        "Add `github/*` to the custom agent's `tools` list",
+        "In the repository's MCP settings, configure the GitHub MCP server with a fine-grained personal access token limited to the needed repositories, stored as the Agents secret `COPILOT_MCP_GITHUB_PERSONAL_ACCESS_TOKEN`"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "By default, the built-in GitHub MCP server connects with a specially scoped read-only token for the current repository. For wider access, configure it in repository MCP settings with a PAT (fine-grained and read-only is recommended) or a GitHub App, and store the credentials as `COPILOT_MCP_` Agents secrets. `github/*` only enables every tool of the existing server and does not widen the token's scope.",
+      "docs": [
+        {
+          "title": "Configure MCP servers for your repository",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers#customizing-the-built-in-github-mcp-server"
+        },
+        {
+          "title": "Custom agents configuration",
+          "url": "https://docs.github.com/en/copilot/reference/custom-agents-configuration#tool-names-for-out-of-the-box-mcp-servers"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-015",
+      "domain": "d3",
+      "type": "single",
+      "stem": "Copilot keeps retrieving a repository-level memory but never upvotes it, because it cannot validate the memory's citations. With default settings, what happens to that memory?",
+      "options": [
+        "It becomes permanent, because it is retrieved often",
+        "It expires after 28 days, the same as GitHub Actions-based session chat data",
+        "It expires after the default 90-day period, because retrieving a memory does not reset its expiry",
+        "It is automatically converted into a custom instructions file"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Memories expire after a period without reinforcement. The default is 90 days. The expiry period starts when the memory is created and resets only when Copilot upvotes it. Simply retrieving a memory does not reset it. This pruning keeps stale facts from lingering. The 28-day figure is the chat data retention for GitHub Actions-based sessions, which is a different thing.",
+      "docs": [
+        {
+          "title": "About GitHub Copilot Memory",
+          "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory#retention-and-expiry"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-016",
+      "domain": "d3",
+      "type": "single",
+      "stem": "In a Copilot CLI session, a developer says \"Explain your changes before you apply them.\" Copilot decides to store this as a memory. How is it scoped?",
+      "options": [
+        "As a user-level preference that follows the developer across repositories",
+        "As a session-only note that is discarded when the session ends",
+        "As a repository-level fact that is shared with every collaborator on the repository",
+        "As an organization custom instruction"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Copilot scopes a memory by who it applies to. A statement about how you personally want Copilot to behave becomes a user-level preference that applies wherever you work. Facts that would be true for anyone working in the codebase, such as \"this repository uses Vitest\", become repository-level facts. If your intent is ambiguous, Copilot asks you to clarify.",
+      "docs": [
+        {
+          "title": "About GitHub Copilot Memory",
+          "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory#types-of-memories"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-017",
+      "domain": "d3",
+      "type": "yesno",
+      "stem": "For each statement about Copilot CLI session state, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "Session history is stored per session ID under `~/.copilot/session-state/`, including an `events.jsonl` event log.",
+          "answer": true
+        },
+        {
+          "text": "`--continue` resumes the most recent session in the current working directory and falls back to the globally most recent session.",
+          "answer": true
+        },
+        {
+          "text": "You can combine `--resume` and `--continue` on the same command line.",
+          "answer": false
+        },
+        {
+          "text": "Deleting `~/.copilot/logs/` prevents you from resuming earlier sessions.",
+          "answer": false
+        }
+      ],
+      "explanation": "Each session directory under `session-state/` stores `events.jsonl` and workspace artifacts such as plans and checkpoints, and this data enables `--resume` and `--continue`. The two options conflict with each other. The `logs/` directory holds process log files and is safe to delete. Deleting `session-state/` is what removes resumable history.",
+      "docs": [
+        {
+          "title": "GitHub Copilot CLI configuration directory",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference#session-state"
+        },
+        {
+          "title": "GitHub Copilot CLI command reference",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#command-line-options"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-018",
+      "domain": "d3",
+      "type": "single",
+      "stem": "Security requires that every agent session apply the rule \"Use the shared `AuditLogger` for all authorization decisions.\" Where should you put this rule so that it is applied consistently and stays visible to reviewers?",
+      "options": [
+        "In the description of the next pull request",
+        "In repository custom instructions, such as `.github/copilot-instructions.md`",
+        "In Copilot Memory, by asking Copilot to remember it",
+        "In the session's chat history, by repeating it at the start of each session"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Copilot Memory is curated by Copilot. It decides what to remember and whether a memory still applies, so a stored fact should not be relied on as a rule. GitHub recommends custom instructions for important rules such as security requirements, because you maintain them and can review them. Neither mechanism guarantees compliance, so the agent's work still needs review.",
+      "docs": [
+        {
+          "title": "About GitHub Copilot Memory",
+          "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory#using-custom-instructions-alongside-copilot-memory"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-019",
+      "domain": "d3",
+      "type": "single",
+      "stem": "A CI job runs `copilot -p` and should use the repository facts that Copilot has learned. In interactive sessions on developer machines, memory works. What is the most likely reason it is not used in CI?",
+      "options": [
+        "Memory is off by default in programmatic (`-p`) sessions, so the run must pass `--enable-memory`",
+        "The CLI must be started with `--continue` to load memories",
+        "Repository-level facts are pooled across all of the organization's repositories and must be filtered by name",
+        "Copilot Memory is available only in the GitHub Copilot app"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Copilot CLI interactive sessions follow your GitHub settings, but programmatic sessions have memory off and need `--enable-memory` for each run. Repository facts are not pooled across an organization's repositories. `--continue` resumes session history, which is separate from Copilot Memory.",
+      "docs": [
+        {
+          "title": "About GitHub Copilot Memory",
+          "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory#settings-for-each-surface"
+        },
+        {
+          "title": "GitHub Copilot CLI command reference",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#command-line-options"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-020",
+      "domain": "d3",
+      "type": "multiple",
+      "stem": "Which two Copilot Memory behaviors help prevent stale context from steering the agent? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Memories that are downvoted past a threshold are no longer used and are deleted after a period of disuse",
+        "Memories never expire once they have been upvoted",
+        "Memories that contain detected secrets are stored but hidden from the settings page",
+        "Retrieving a memory resets its expiry period",
+        "Before using a repository fact, Copilot checks the fact's citations against the current branch"
+      ],
+      "answer": [
+        0,
+        4
+      ],
+      "explanation": "Copilot checks citations against the current branch and uses voting to reinforce or retire memories. Downvoted memories past a threshold stop being used and are eventually deleted. Only upvoting resets expiry, and upvoted memories still expire if they are not reinforced again. Memories in which a secret is detected are rejected and not stored at all.",
+      "docs": [
+        {
+          "title": "About GitHub Copilot Memory",
+          "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory#how-memories-are-reinforced-and-retired"
+        },
+        {
+          "title": "About GitHub Copilot Memory",
+          "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory#what-copilot-does-not-store"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-021",
+      "domain": "d3",
+      "type": "single",
+      "stem": "In Copilot CLI, a `reviewer` custom agent that the main agent launches as a subagent keeps ignoring the conventions in the repository's `AGENTS.md`. When you select the same agent directly with `--agent`, it follows them. What should you change?",
+      "options": [
+        "Add `include-custom-instructions: true` to the reviewer agent's frontmatter",
+        "Set `infer: false` in the reviewer agent's frontmatter",
+        "Move `AGENTS.md` into `~/.copilot/agents/`",
+        "Start the session with `--no-custom-instructions`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A custom agent spawned as a subagent does not receive the repository instruction files (`copilot-instructions.md`, `AGENTS.md`, `CLAUDE.md`) by default. Setting `include-custom-instructions: true` opts it in. A session agent selected with `--agent` does receive them, which explains the difference. `--no-custom-instructions` would remove instructions from every agent, and `infer` only controls auto-delegation.",
+      "docs": [
+        {
+          "title": "GitHub Copilot CLI command reference",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#repository-custom-instructions-for-subagents"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-022",
+      "domain": "d4",
+      "type": "single",
+      "stem": "Copilot cloud agent opened a pull request an hour ago, but no new commits have appeared. The timeline shows a \"Copilot started work\" event. What should you check first to find out what the agent is doing?",
+      "options": [
+        "The repository's Insights > Traffic page",
+        "The repository's Dependabot alerts",
+        "The organization's billing usage report",
+        "Select View session to open the session logs, which stream the agent's reasoning and tool calls live"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Session logs are the main trace for agent behavior. They show Copilot's reasoning and the tools it used to understand the repository, make changes, and validate its work, and they stream live. Open them from View session on the \"Copilot started work\" timeline event.",
+      "docs": [
+        {
+          "title": "Troubleshooting GitHub Copilot cloud agent",
+          "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/troubleshoot-cloud-agent"
+        },
+        {
+          "title": "Managing agent sessions",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents#review-session-logs"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-023",
+      "domain": "d4",
+      "type": "single",
+      "stem": "A session log shows Copilot cloud agent (running on GitHub Actions) spending many turns guessing install commands. It then fails to download a package from your private registry. How should you classify and fix the root cause?",
+      "options": [
+        "A reasoning error: rewrite the issue in more forceful language",
+        "A model issue: switch to a larger model",
+        "Tool misuse: remove the `execute` tool from the agent so it stops running install commands",
+        "An environment issue: preinstall dependencies in `copilot-setup-steps.yml` and give the registry credential to the agent as an Agents secret"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "GitHub notes that discovering dependencies by trial and error is slow and unreliable for LLMs, and can fail completely for private packages. Copilot setup steps install them deterministically before the agent starts, and Agents secrets make private-registry credentials available as environment variables. Removing `execute` would stop the agent from building and testing at all.",
+      "docs": [
+        {
+          "title": "Configure the development environment for agents on GitHub Actions",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment#preinstalling-tools-or-dependencies-in-copilots-environment"
+        },
+        {
+          "title": "Configure secrets and variables for Copilot cloud agent",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/configure-secrets-and-variables#using-secrets-and-variables"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-024",
+      "domain": "d4",
+      "type": "multiple",
+      "stem": "Copilot cloud agent checks the code it generates before it completes a pull request. Which two automated scanning signals does it use without requiring a GitHub Advanced Security, Secret Protection, or Code Security license? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Secret scanning for API keys, tokens, and other secrets",
+        "Branch protection rule evaluation",
+        "Environment wait timers",
+        "Dependabot version updates for every dependency",
+        "CodeQL analysis for code security issues"
+      ],
+      "answer": [
+        0,
+        4
+      ],
+      "explanation": "By default, the agent runs CodeQL, checks newly added dependencies against the GitHub Advisory Database for malware and High or Critical CVSS vulnerabilities, runs secret scanning, and gets a second opinion from Copilot code review. You can review the results in the session log. Dependabot version updates, branch protection, and wait timers are not part of this validation.",
+      "docs": [
+        {
+          "title": "Risks and mitigations for GitHub Copilot cloud agent",
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations"
+        },
+        {
+          "title": "Configuring settings for GitHub Copilot in the cloud",
+          "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/configuring-agent-settings"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-025",
+      "domain": "d4",
+      "type": "single",
+      "stem": "Copilot cloud agent tried to call an external API during a session, but the call was blocked. Where does the evidence of the blocked request appear by default?",
+      "options": [
+        "In the repository's code scanning alerts",
+        "Only in the organization's audit log as `firewall.block`",
+        "Nowhere, because the request fails silently",
+        "As a warning in the pull request body (or in a comment on an existing pull request) that shows the blocked address and the command that made the request"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "When the firewall blocks a request, Copilot adds a warning to the pull request body for new pull requests, or a comment for existing ones. The warning shows the blocked address and the triggering command. Use it to decide whether to add the host to the custom allowlist.",
+      "docs": [
+        {
+          "title": "Customizing or disabling the firewall for GitHub Copilot",
+          "url": "https://docs.github.com/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall#overview"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-026",
+      "domain": "d4",
+      "type": "yesno",
+      "stem": "For each statement about how Copilot cloud agent output is evaluated, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "By default, Copilot cloud agent gets a second opinion from Copilot code review and tries to resolve the issues it raises before completing the pull request.",
+          "answer": true
+        },
+        {
+          "text": "Only a repository administrator can disable the built-in validation tools.",
+          "answer": true
+        },
+        {
+          "text": "If your repository requires approvals, your own approval of a Copilot pull request counts toward the required number.",
+          "answer": false
+        },
+        {
+          "text": "Copilot code review uses an MCP tool only if the tool sets `annotations.readOnlyHint` to `true`.",
+          "answer": true
+        }
+      ],
+      "explanation": "The validation tools, including the code review second opinion, are on by default, and a repository administrator can toggle them. If your repository requires approvals, your approval of a Copilot pull request won't count toward the required number. Another reviewer must approve. Copilot code review excludes MCP tools that do not declare `readOnlyHint: true`.",
+      "docs": [
+        {
+          "title": "Configuring settings for GitHub Copilot in the cloud",
+          "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/configuring-agent-settings"
+        },
+        {
+          "title": "Review output from Copilot",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output"
+        },
+        {
+          "title": "Configure MCP servers for your repository",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers#writing-a-json-configuration-for-mcp-servers"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-027",
+      "domain": "d4",
+      "type": "single",
+      "stem": "An evaluation shows that a `docs-writer` custom agent sometimes runs shell commands that change build files. It only needs to read code and edit Markdown. Which tuning change addresses the tool misuse most directly?",
+      "options": [
+        "Add \"please do not run commands\" to the agent's prompt",
+        "Set `disable-model-invocation: true`",
+        "Change its `tools` list to `[\"read\", \"search\", \"edit\"]` so that `execute` is no longer available",
+        "Change its `model` to a newer model"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Narrowing the tools list enforces least privilege. Without `execute` (alias `shell` or `Bash`), the agent cannot run commands. A prompt change is guidance, not enforcement. `disable-model-invocation` only stops Copilot from automatically choosing the agent and does not limit what it can do once selected.",
+      "docs": [
+        {
+          "title": "Custom agents configuration",
+          "url": "https://docs.github.com/en/copilot/reference/custom-agents-configuration#tool-aliases"
+        },
+        {
+          "title": "Custom agents configuration",
+          "url": "https://docs.github.com/en/copilot/reference/custom-agents-configuration#yaml-frontmatter-properties"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-028",
+      "domain": "d4",
+      "type": "single",
+      "stem": "A `preToolUse` policy hook should have denied a dangerous shell command, but the command ran. The hook log shows \"Hook command timed out after 30 seconds\". What is the root cause?",
+      "options": [
+        "Hook timeouts fail open, so the tool call continued through the normal permission flow",
+        "The hook returned `permissionDecision: \"ask\"`, which is always treated as allow",
+        "`preToolUse` hooks cannot block shell commands",
+        "The hook crashed, and crashes always fail open for `preToolUse`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Timeouts are fail-open for every event, including `preToolUse` and admin-deployed policy hooks. The tool call proceeds through the normal permission flow. By contrast, a `preToolUse` command hook that crashes or exits with a non-zero code (including 2) fails closed and denies the call. Make the hook faster or raise `timeoutSec`, and keep enforcement layers such as branch protection.",
+      "docs": [
+        {
+          "title": "GitHub Copilot hooks reference",
+          "url": "https://docs.github.com/en/copilot/reference/hooks-reference#exit-codes-for-command-hooks"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-029",
+      "domain": "d5",
+      "type": "single",
+      "stem": "What does the `/fleet` slash command do in Copilot CLI?",
+      "options": [
+        "It hands the current task to Copilot cloud agent, which opens a pull request",
+        "It runs the same prompt on every model you have access to and picks the best answer",
+        "It restarts all live sessions with the current model",
+        "The main agent splits the request into subtasks, acts as orchestrator, and runs independent subtasks in parallel subagents where dependencies allow"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "With `/fleet`, the main agent decides whether the work can be divided, assigns subtasks to subagents, manages dependencies between them, and runs them in parallel where possible. `/delegate` is the command that sends work to the cloud agent to create a pull request, and `/restart` restores sessions.",
+      "docs": [
+        {
+          "title": "Delegating and parallelizing work with agents",
+          "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/delegating-and-parallelizing-work-with-agents"
+        },
+        {
+          "title": "GitHub Copilot CLI command reference",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#slash-commands-in-the-interactive-interface"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-030",
+      "domain": "d5",
+      "type": "single",
+      "stem": "Several agents push commits to the same pull request branch, and each push starts the validation workflow. Only the latest run per pull request matters, and runs for other pull requests must not be affected. Which configuration should you add at the top level of the workflow?",
+      "options": [
+        "`concurrency: { group: ${{ github.sha }}, queue: max }`",
+        "`strategy: { fail-fast: true }`",
+        "`concurrency: { group: validation, cancel-in-progress: true }`",
+        "`concurrency: { group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}, cancel-in-progress: true }`"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Grouping by workflow name plus the pull request's source branch (`github.head_ref`, which is set only for `pull_request` and `pull_request_target`, with `github.run_id` as a fallback) puts all runs for one pull request in a single group. `cancel-in-progress: true` then cancels the older run. A fixed group would cancel runs across all pull requests, `github.sha` changes on every push, and `fail-fast` applies only to matrix jobs.",
+      "docs": [
+        {
+          "title": "Control the concurrency of workflows and jobs",
+          "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency"
+        },
+        {
+          "title": "Contexts reference",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#github-context"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-031",
+      "domain": "d5",
+      "type": "yesno",
+      "stem": "For each statement about coordinating agent jobs in GitHub Actions, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "`strategy.fail-fast` defaults to `true`, so one failed matrix job cancels the in-progress and queued jobs in that matrix.",
+          "answer": true
+        },
+        {
+          "text": "If a job listed in `needs` fails, the dependent job is skipped unless it uses a conditional such as `always()`.",
+          "answer": true
+        },
+        {
+          "text": "You can combine `queue: max` with `cancel-in-progress: true` in one concurrency group.",
+          "answer": false
+        },
+        {
+          "text": "Concurrency group names are case-sensitive, so `Deploy` and `deploy` are separate groups.",
+          "answer": false
+        }
+      ],
+      "explanation": "`fail-fast` defaults to true. Set it to false when matrix agents should finish independently. Jobs that depend on a failed or skipped job are skipped unless a conditional lets them continue. The combination of `queue: max` and `cancel-in-progress: true` causes a workflow validation error. Group names are case-insensitive.",
+      "docs": [
+        {
+          "title": "Workflow syntax for GitHub Actions",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstrategyfail-fast"
+        },
+        {
+          "title": "Workflow syntax for GitHub Actions",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds"
+        },
+        {
+          "title": "Control the concurrency of workflows and jobs",
+          "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-032",
+      "domain": "d5",
+      "type": "single",
+      "stem": "Why might `/fleet` produce better results on a large task than having the main agent do all the work itself?",
+      "options": [
+        "Subagents always use the same model as the main agent, which guarantees consistent answers",
+        "Subagents share one context window, so every subagent knows everything",
+        "`/fleet` always reduces AI credit consumption",
+        "Each subagent has its own context window, separate from the main agent and the other subagents, so it can focus on its subtask"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "A separate context window per subagent keeps each one focused on its own bounded subtask. You can also assign specialized custom agents or models to particular subtasks. Because each subagent talks to the model independently, `/fleet` can use more AI credits, not fewer.",
+      "docs": [
+        {
+          "title": "Delegating and parallelizing work with agents",
+          "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/delegating-and-parallelizing-work-with-agents"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-033",
+      "domain": "d5",
+      "type": "single",
+      "stem": "In a workflow, a `review` job and an `audit` job each run a different custom agent with Copilot CLI and write a Markdown report. A `consolidate` job must start only after both succeed and must read both reports. How should you hand off the reports?",
+      "options": [
+        "Run all three jobs in parallel and read the reports from the shared runner disk",
+        "Pass the reports through the `concurrency` group name",
+        "Upload each report with `actions/upload-artifact`, set `needs: [review, audit]` on `consolidate`, and download the reports with `actions/download-artifact`",
+        "Have each agent store its report in Copilot Memory and read it back in `consolidate`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Artifacts share files between jobs, and `needs` makes the dependent job wait until the jobs it depends on finish successfully. Each job runs on a fresh runner, so there is no shared disk. Memory is for durable facts, not per-run handoffs.",
+      "docs": [
+        {
+          "title": "Store and share data with workflow artifacts",
+          "url": "https://docs.github.com/en/actions/tutorials/store-and-share-data#passing-data-between-jobs-in-a-workflow"
+        },
+        {
+          "title": "Workflow syntax for GitHub Actions",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-034",
+      "domain": "d5",
+      "type": "single",
+      "stem": "A repository has `.github/agents/reviewer.agent.md`, and the organization's `.github-private` repository has `agents/reviewer.agent.md`. Which agent does Copilot cloud agent use when someone selects `reviewer` in that repository?",
+      "options": [
+        "The repository-level agent, because the lowest-level configuration takes precedence",
+        "Neither, because the name conflict disables the agent",
+        "Both, merged into one profile",
+        "The organization-level agent, because organization settings always override repositories"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Agents are deduplicated by file name, and the lowest-level configuration takes precedence. A repository agent overrides an organization agent, which overrides an enterprise agent. Keep this in mind when you add a shared agent to existing multi-agent workflows.",
+      "docs": [
+        {
+          "title": "Custom agents configuration",
+          "url": "https://docs.github.com/en/copilot/reference/custom-agents-configuration#custom-agents-names"
+        },
+        {
+          "title": "Creating custom agents for Copilot cloud agent",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/create-custom-agents"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-035",
+      "domain": "d5",
+      "type": "dropdown",
+      "stem": "Complete the hook configuration so that (1) project testing policy is injected into the prompt whenever the `test-writer` subagent starts, and (2) a stop hook can make the main agent take another turn when tests still fail.",
+      "exhibit": {
+        "lang": "text",
+        "code": "File: .github/hooks/coordination.json\n{\n  \"version\": 1,\n  \"hooks\": {\n    \"[[1]]\": [\n      { \"type\": \"command\", \"matcher\": \"test-writer\", \"bash\": \"./scripts/inject-test-policy.sh\" }\n    ],\n    \"agentStop\": [\n      { \"type\": \"command\", \"bash\": \"./scripts/check-tests.sh\" }\n    ]\n  }\n}\n\nOutput printed by check-tests.sh when tests fail:\n{ \"decision\": \"[[2]]\", \"reason\": \"Unit tests still failing in src/cart. Fix them before finishing.\" }"
+      },
+      "blanks": [
+        {
+          "options": [
+            "preCompact",
+            "subagentStart",
+            "sessionStart"
+          ],
+          "answer": 1
+        },
+        {
+          "options": [
+            "ask",
+            "deny",
+            "block"
+          ],
+          "answer": 2
+        }
+      ],
+      "explanation": "`subagentStart` fires before a subagent runs. Its matcher is tested against the agent name, and any `additionalContext` it returns is prepended to the subagent's prompt. For `agentStop` and `subagentStop`, `decision: \"block\"` forces another turn and uses `reason` as the prompt. After 8 consecutive blocks the runaway guard ends the turn anyway. `deny` and `ask` are `preToolUse` permission decisions.",
+      "docs": [
+        {
+          "title": "GitHub Copilot hooks reference",
+          "url": "https://docs.github.com/en/copilot/reference/hooks-reference#hook-events"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-036",
+      "domain": "d6",
+      "type": "single",
+      "stem": "You need a guardrail that blocks `git push --force` before it runs in Copilot cloud agent sessions. Which hook event and output should you use?",
+      "options": [
+        "`permissionRequest`, printing `{\"behavior\": \"deny\"}`",
+        "`notification`, printing `{\"additionalContext\": \"...\"}`",
+        "`preToolUse`, printing `{\"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"...\"}`",
+        "`postToolUse`, printing `{\"modifiedResult\": ...}`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`preToolUse` runs before each tool executes and can allow, deny, or modify the call. A reason is required when denying. `permissionRequest` is CLI-only. In Copilot in the cloud, tool calls are pre-approved, so it either does not fire or has no effect. `postToolUse` runs after the command has already executed, and `notification` does not fire in the cloud.",
+      "docs": [
+        {
+          "title": "GitHub Copilot hooks reference",
+          "url": "https://docs.github.com/en/copilot/reference/hooks-reference#pretooluse-decision-control"
+        },
+        {
+          "title": "GitHub Copilot hooks reference",
+          "url": "https://docs.github.com/en/copilot/reference/hooks-reference#hook-events"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-037",
+      "domain": "d6",
+      "type": "single",
+      "stem": "Production deployments from pull requests that agents create must be approved by a human, and the person who triggered the deployment must not be able to approve it. What should you configure?",
+      "options": [
+        "A concurrency group named `production`",
+        "A path-specific instruction that tells the agent to request approval",
+        "A repository Agents secret named `COPILOT_MCP_DEPLOY_APPROVER`",
+        "A `production` environment with required reviewers and Prevent self-review enabled, referenced by the deploy job"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Required reviewers on an environment hold any job that references it until one reviewer approves. Prevent self-review stops the person who initiated the deployment from approving it, even if they are a required reviewer. Environment secrets stay unavailable until approval. Concurrency, secrets, and instructions don't create an approval gate.",
+      "docs": [
+        {
+          "title": "Deployments and environments",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments#required-reviewers"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-038",
+      "domain": "d6",
+      "type": "multiple",
+      "stem": "Which two built-in protections limit what Copilot cloud agent can do in a repository? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Only users with write access to the repository can trigger the agent, and comments from users without write access are never presented to it",
+        "The agent can run `git push --force` to the default branch when an issue asks it to",
+        "The agent firewall is disabled by default for new repositories",
+        "The agent can push to only one branch: a new `copilot/` branch, or the existing pull request branch when it is mentioned on a pull request",
+        "The agent can merge its own pull request after all required checks pass"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explanation": "GitHub limits who can trigger the agent and limits it to a single branch. It can perform only simple push operations, without running `git push` directly, and it is subject to branch protections and required checks. It cannot approve or merge pull requests. The firewall is on by default.",
+      "docs": [
+        {
+          "title": "Risks and mitigations for GitHub Copilot cloud agent",
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-039",
+      "domain": "d6",
+      "type": "yesno",
+      "stem": "For each statement about workflow runs on Copilot pull requests, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "By default, GitHub Actions workflows do not run automatically when Copilot pushes changes to a pull request.",
+          "answer": true
+        },
+        {
+          "text": "Turning off the Require approval for workflow runs setting can let unreviewed Copilot code gain write access to the repository or reach Actions secrets.",
+          "answer": true
+        },
+        {
+          "text": "The developer who asked Copilot to create the pull request can provide the required approval for it.",
+          "answer": false
+        },
+        {
+          "text": "When Copilot opens a pull request under its own app identity and branch protection requires at least one approval, one additional approval is required.",
+          "answer": true
+        }
+      ],
+      "explanation": "Workflows can be privileged, so they wait for someone with write access to select Approve and run workflows. Turning off that requirement is risky. GitHub prevents the requester from approving the pull request, which keeps Required approvals meaningful. An extra approval is always required under branch protection, and by default under rulesets, when a pull request is not attributed to a person.",
+      "docs": [
+        {
+          "title": "Risks and mitigations for GitHub Copilot cloud agent",
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations"
+        },
+        {
+          "title": "Configuring settings for GitHub Copilot in the cloud",
+          "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/configuring-agent-settings"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-040",
+      "domain": "d6",
+      "type": "single",
+      "stem": "An organization-owned repository runs Copilot CLI in a workflow and authenticates with the built-in `GITHUB_TOKEN` instead of a personal access token. The agent only needs to read the repository. What is the least-privilege `permissions` block?",
+      "options": [
+        "`permissions: {}`",
+        "`permissions: { contents: read, copilot-requests: write }`",
+        "`permissions: { contents: write, pull-requests: write }`",
+        "`permissions: write-all`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "With the organization policy Allow use of Copilot CLI billed to the organization turned on, a workflow can use `GITHUB_TOKEN` if it grants `copilot-requests: write`. That permission supports only `write` or `none`. Add `contents: read` so the job can read the repository. `{}` removes all permissions, including the one needed for Copilot requests.",
+      "docs": [
+        {
+          "title": "Using Copilot CLI in GitHub Actions with GITHUB_TOKEN",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli-in-actions"
+        },
+        {
+          "title": "Workflow syntax for GitHub Actions",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-041",
+      "domain": "d6",
+      "type": "dropdown",
+      "stem": "Complete the guardrail. The hook script must block the tool call in both Copilot CLI and Copilot cloud agent, and the configuration file must load from the repository.",
+      "exhibit": {
+        "lang": "bash",
+        "code": "# Hook configuration file location: [[1]]block-secrets.json\n# Script output when the command reads a .env file:\necho '{\"permissionDecision\": \"[[2]]\", \"permissionDecisionReason\": \"Reading .env files is not allowed\"}'"
+      },
+      "blanks": [
+        {
+          "options": [
+            "~/.copilot/hooks/",
+            ".github/hooks/",
+            ".github/copilot/"
+          ],
+          "answer": 1
+        },
+        {
+          "options": [
+            "ask",
+            "deny",
+            "allow"
+          ],
+          "answer": 1
+        }
+      ],
+      "explanation": "Repository hook files live in `.github/hooks/*.json`. That is the only hook configuration that Copilot cloud agent loads from the cloned repository. User-level `~/.copilot/hooks/` files apply only to that user's CLI. `deny` blocks the call. `ask` is treated as deny in cloud agent and in CLI autopilot, but in an interactive CLI session it prompts the user, so it doesn't block reliably.",
+      "docs": [
+        {
+          "title": "GitHub Copilot hooks reference",
+          "url": "https://docs.github.com/en/copilot/reference/hooks-reference#hooks-locations"
+        },
+        {
+          "title": "GitHub Copilot hooks reference",
+          "url": "https://docs.github.com/en/copilot/reference/hooks-reference#pretooluse-decision-control"
+        }
+      ]
+    },
+    {
+      "id": "gh600-q-042",
+      "domain": "d6",
+      "type": "single",
+      "stem": "Security wants developers to use only approved MCP servers in their IDEs and in Copilot CLI. Which control addresses this requirement?",
+      "options": [
+        "Configure an MCP registry URL in the organization or enterprise Copilot policies and set Restrict MCP access to registry servers to Registry only",
+        "Add `--deny-url` rules to each developer's CLI settings",
+        "Add a path-specific instruction that lists the approved servers",
+        "Remove the MCP hosts from the Copilot cloud agent firewall custom allowlist"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "An MCP registry URL combined with the Registry only policy determines which MCP servers developers can discover and use in supported IDEs and Copilot CLI. Registry only also blocks Copilot connectors. The firewall controls network egress from the cloud agent environment and is a different control. The docs also note that managed-settings allowlists are the more secure, generally available alternative to the registry policy, which is in public preview.",
+      "docs": [
+        {
+          "title": "Restrict MCP server access to a custom registry",
+          "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/restrict-based-on-registry"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1122 @@
+{
+  "questions": [
+    {
+      "id": "gh300-q-001",
+      "domain": "d1",
+      "type": "single",
+      "stem": "Your team is drafting an AI usage charter. One principle must state that the people who design and deploy an AI system are answerable for how it operates, and that humans keep meaningful control over highly autonomous systems. Which Microsoft responsible AI principle does this describe?",
+      "options": [
+        "Accountability",
+        "Transparency",
+        "Inclusiveness",
+        "Reliability and safety"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Accountability is about people owning the outcomes of AI systems and keeping AI from being the final authority on decisions that affect people. Transparency is the tempting distractor, but it is about making the system's behavior understandable (interpretability), not about who is answerable for it.",
+      "docs": [
+        {
+          "title": "What is Responsible AI? (Microsoft Learn)",
+          "url": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai"
+        },
+        {
+          "title": "Learn: Responsible AI with GitHub Copilot",
+          "url": "https://learn.microsoft.com/en-us/training/modules/responsible-ai-with-github-copilot/"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-002",
+      "domain": "d1",
+      "type": "yesno",
+      "stem": "For each statement about the limitations of GitHub Copilot Chat, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "Copilot Chat can produce code that appears valid but is not correct or does not reflect what the developer intended.",
+          "answer": true
+        },
+        {
+          "text": "Because Copilot Chat is trained on a very large dataset, its responses are free of bias.",
+          "answer": false
+        },
+        {
+          "text": "English is the primary supported language, so response quality can differ for prompts written in other natural languages.",
+          "answer": true
+        },
+        {
+          "text": "Copilot Chat is designed to answer general non-coding questions as reliably as coding questions.",
+          "answer": false
+        }
+      ],
+      "explanation": "GitHub lists inaccurate code, possible biases inherited from training data, and English-optimized performance as Chat limitations. Training on a large dataset does not remove bias — it can carry bias over. Chat is intended for coding tasks; GitHub states it is not designed for non-coding questions, and keeping prompts on coding topics improves quality.",
+      "docs": [
+        {
+          "title": "Responsible use of GitHub Copilot Chat",
+          "url": "https://docs.github.com/en/copilot/responsible-use/chat"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-003",
+      "domain": "d1",
+      "type": "single",
+      "stem": "A developer accepts every Copilot Chat answer without reading it because \"it usually works\". A subtle bug from one of those answers later reaches production. Which risk does this behavior illustrate?",
+      "options": [
+        "Hallucination",
+        "Prompt injection",
+        "Overreliance on AI output",
+        "Public code matching"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Overreliance is accepting incorrect or incomplete AI output without adequate scrutiny, which is dangerous because AI mistakes can be hard to spot. Hallucination is tempting, but it describes the output itself being fabricated or unsupported; the issue here is the human behavior of not validating whatever the output is.",
+      "docs": [
+        {
+          "title": "Responsible use of GitHub Copilot Chat",
+          "url": "https://docs.github.com/en/copilot/responsible-use/chat"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-004",
+      "domain": "d1",
+      "type": "multiple",
+      "stem": "Copilot generated a large block of code that might match code in a public repository. Which two actions does GitHub recommend to reduce the risk? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Rely on the Block setting for public code, because it prevents matches in every Copilot surface",
+        "Run intellectual property (IP) scanning and check the code for security vulnerabilities",
+        "Test the code rigorously, as you would test any code you did not write yourself",
+        "Ask Copilot Chat to confirm that the code is original",
+        "Turn off repository custom instructions"
+      ],
+      "answer": [
+        1,
+        2
+      ],
+      "explanation": "GitHub's guidance is to treat generated output like any third-party code: test it rigorously, run IP scanning and check it for vulnerabilities. The Block setting is the tempting distractor — it filters matching suggestions, but GitHub notes agents such as Copilot cloud agent and Copilot CLI can still produce matching code, which is surfaced in session logs. Asking the model to vouch for originality is not a control.",
+      "docs": [
+        {
+          "title": "Responsible use of GitHub Copilot Chat",
+          "url": "https://docs.github.com/en/copilot/responsible-use/chat"
+        },
+        {
+          "title": "Responsible use of GitHub Copilot agents",
+          "url": "https://docs.github.com/en/copilot/responsible-use/agents"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-005",
+      "domain": "d1",
+      "type": "single",
+      "stem": "A manager asks how Copilot inline suggestions keep a human in control of code changes. What should you answer?",
+      "options": [
+        "Suggestions are committed to a separate branch that an administrator must approve",
+        "Suggestions are visually distinct and are applied only when the developer explicitly accepts them",
+        "Suggestions are applied automatically, but each is reverted unless tests pass",
+        "Suggestions are applied only after Copilot code review approves them"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Inline suggestions appear as distinct ghost text and nothing changes in the file until the developer deliberately accepts (for example, with Tab). The other options invent approval workflows that do not exist for inline suggestions; the responsibility to review remains with the developer, who assumes the risks of the code they accept.",
+      "docs": [
+        {
+          "title": "Responsible use of GitHub Copilot inline suggestions",
+          "url": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-006",
+      "domain": "d1",
+      "type": "single",
+      "stem": "Copilot code review left no comments on a large pull request. A teammate proposes merging without human review because \"the AI found nothing\". What should you do?",
+      "options": [
+        "Re-run Copilot code review with a different model selected for the review",
+        "Keep the human review, because Copilot code review can miss problems and is meant to supplement, not replace, human reviewers",
+        "Merge the pull request, because a Copilot review with no comments counts as an approval",
+        "Disable custom instructions and request a second Copilot review"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "GitHub states Copilot code review can miss issues—especially in large or complex changes—and can also raise false positives, so it should supplement human review. By default Copilot leaves a Comment review that does not count as an approval, and you cannot switch the model that code review uses.",
+      "docs": [
+        {
+          "title": "Responsible use of GitHub Copilot agents",
+          "url": "https://docs.github.com/en/copilot/responsible-use/agents"
+        },
+        {
+          "title": "About GitHub Copilot code review",
+          "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-007",
+      "domain": "d1",
+      "type": "single",
+      "stem": "A pull request created with Copilot adds an npm package that nobody on the team recognizes. According to GitHub's guidance for reviewing AI-generated code, what should you check first?",
+      "options": [
+        "That the package really exists, is the intended package, and has a compatible license — AI tools can suggest hallucinated or look-alike package names",
+        "Only that the project still builds after installing the package",
+        "Nothing — dependencies suggested by Copilot are verified against the npm registry before they are suggested",
+        "That the package is listed in .github/copilot-instructions.md"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "GitHub's review guidance calls out hallucinated packages, look-alike names exploited by attackers (\"slopsquatting\"), and license conflicts as risks in AI-generated changes, so new dependencies need explicit verification. A successful build is the tempting answer, but a malicious or wrongly licensed package can build perfectly well.",
+      "docs": [
+        {
+          "title": "Reviewing AI-generated code",
+          "url": "https://docs.github.com/en/copilot/tutorials/review-ai-generated-code"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-008",
+      "domain": "d2",
+      "type": "dropdown",
+      "stem": "A developer on a Linux workstation with Node.js 22 needs to install GitHub Copilot CLI with npm and then sign in from inside the first interactive session. Complete the commands.",
+      "exhibit": {
+        "lang": "bash",
+        "code": "npm install -g [[1]]\ncopilot\n# inside the session, when prompted to authenticate:\n[[2]]"
+      },
+      "blanks": [
+        {
+          "options": [
+            "@github/copilot-cli",
+            "@github/copilot",
+            "gh-copilot"
+          ],
+          "answer": 1
+        },
+        {
+          "options": [
+            "/usage",
+            "/init",
+            "/login"
+          ],
+          "answer": 2
+        }
+      ],
+      "explanation": "The npm package is @github/copilot (Node.js 22 or later is required) and the binary is copilot. On first launch without credentials you are prompted to run /login. gh-copilot was the old GitHub CLI extension, which was retired in October 2025 and replaced by the agentic Copilot CLI. /init creates a .github/copilot-instructions.md file and /usage shows session usage.",
+      "docs": [
+        {
+          "title": "Installing GitHub Copilot CLI",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli"
+        },
+        {
+          "title": "Changelog: deprecation of the gh-copilot extension",
+          "url": "https://github.blog/changelog/2025-09-25-upcoming-deprecation-of-gh-copilot-cli-extension/"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-009",
+      "domain": "d2",
+      "type": "yesno",
+      "stem": "For each statement about GitHub Copilot CLI, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "A --deny-tool rule takes precedence over --allow-all-tools.",
+          "answer": true
+        },
+        {
+          "text": "Starting a line with ! sends the shell command to Copilot for review before it runs.",
+          "answer": false
+        },
+        {
+          "text": "Typing @ followed by a file path adds that file's contents to the conversation context.",
+          "answer": true
+        },
+        {
+          "text": "A classic personal access token (ghp_ prefix) can be used to authenticate Copilot CLI.",
+          "answer": false
+        }
+      ],
+      "explanation": "Deny rules always win over allow rules, including --allow-all-tools. The ! prefix runs the command directly in your local shell and bypasses Copilot entirely. @path adds a file to context. Copilot CLI accepts fine-grained PATs that have the \"Copilot Requests\" permission and OAuth tokens, but not classic ghp_ tokens.",
+      "docs": [
+        {
+          "title": "GitHub Copilot CLI command reference",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+        },
+        {
+          "title": "Installing GitHub Copilot CLI",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-010",
+      "domain": "d2",
+      "type": "single",
+      "stem": "You want Copilot in VS Code to research the codebase and propose a step-by-step implementation for a new feature, without changing any files until you approve the approach. What should you use?",
+      "options": [
+        "Inline chat (Ctrl+I)",
+        "Plan mode",
+        "Next edit suggestions",
+        "Agent mode"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The plan agent researches with read-only tools and changes no code until you approve; choosing Start Implementation hands the plan to agent mode. Agent mode is the tempting answer, but it edits files and runs commands autonomously. Note that plan mode is not available in Visual Studio.",
+      "docs": [
+        {
+          "title": "Using plan mode in your IDE",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-plan-mode"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-011",
+      "domain": "d2",
+      "type": "single",
+      "stem": "A repository requires one approving review before merging. A developer requests a review from Copilot on GitHub.com and it posts several comments. With default settings, how does this review affect the merge requirement?",
+      "options": [
+        "It counts as the required approval if Copilot finds no high-severity issues",
+        "It is a Comment review, so it does not count toward the required approval",
+        "It is a Request changes review that blocks the merge until all comments are resolved",
+        "It counts as an approval only if the developer resolves every comment"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "By default Copilot code review leaves a Comment review — never Approve or Request changes — so it does not satisfy required approvals. Approvals by Copilot are off by default and must be explicitly configured; even then, a later push dismisses the approval.",
+      "docs": [
+        {
+          "title": "Using GitHub Copilot code review",
+          "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review"
+        },
+        {
+          "title": "Configuring automatic code review by Copilot",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-012",
+      "domain": "d2",
+      "type": "single",
+      "stem": "You create .github/instructions/migrations.instructions.md. The guidance must be used by Copilot cloud agent but ignored by Copilot code review. What should you add to the file's frontmatter alongside applyTo?",
+      "options": [
+        "agents: [\"cloud-agent\"]",
+        "excludeAgent: \"cloud-agent\"",
+        "reviewer: false",
+        "excludeAgent: \"code-review\""
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "excludeAgent names the agent that should NOT read the file, so excluding \"code-review\" leaves the instructions for cloud agent only. Choosing \"cloud-agent\" is the tempting mistake: it does the opposite. Without excludeAgent, both cloud agent and code review use path-specific instructions.",
+      "docs": [
+        {
+          "title": "Adding repository custom instructions for GitHub Copilot",
+          "url": "https://docs.github.com/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-013",
+      "domain": "d2",
+      "type": "single",
+      "stem": "An organization owner needs a script that lists every Copilot seat in the organization, including each user's last activity. Which REST API request should the script call?",
+      "options": [
+        "GET /orgs/{org}/members/{username}/copilot",
+        "GET /orgs/{org}/copilot/metrics/reports/users-1-day",
+        "GET /orgs/{org}/copilot/billing/seats",
+        "GET /orgs/{org}/copilot/billing"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "GET /orgs/{org}/copilot/billing/seats returns the paginated list of seat assignments (with fields such as last_activity_at). GET /orgs/{org}/copilot/billing returns the organization's seat breakdown and settings rather than per-user seats, and /members/{username}/copilot returns a single user's seat.",
+      "docs": [
+        {
+          "title": "REST API endpoints for Copilot user management",
+          "url": "https://docs.github.com/en/rest/copilot/copilot-user-management"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-014",
+      "domain": "d2",
+      "type": "multiple",
+      "stem": "A security auditor asks which Copilot activities appear in the organization audit log. Which two event names are documented Copilot audit log events? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "copilot.content_exclusion_changed",
+        "copilot.chat_message_sent",
+        "copilot.suggestion_accepted",
+        "copilot.cfb_seat_added",
+        "copilot.prompt_submitted"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explanation": "Seat changes (for example copilot.cfb_seat_added) and settings changes (for example copilot.content_exclusion_changed) are audited; search them with action:copilot. The audit log does not include client session data such as the prompts developers send or the suggestions they accept, so the other events do not exist.",
+      "docs": [
+        {
+          "title": "Reviewing audit logs for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/review-audit-logs"
+        },
+        {
+          "title": "Audit log events for your organization",
+          "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-015",
+      "domain": "d2",
+      "type": "single",
+      "stem": "A developer whose Copilot seat is assigned by an organization reports that Copilot CLI refuses to start a session, while Copilot Chat in VS Code works. What is the most likely cause?",
+      "options": [
+        "Copilot CLI is only included in the Copilot Pro+ and Max plans",
+        "Copilot CLI requires a separate GitHub Actions license",
+        "The developer must first install the gh-copilot extension",
+        "The organization's Copilot CLI policy is not enabled"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Copilot CLI is included in all Copilot plans, but if you receive Copilot through an organization, the Copilot CLI policy must be enabled in the organization's settings. The plan-restriction distractor is wrong because the plans page states that all plans include Copilot CLI, and the gh-copilot extension has been retired.",
+      "docs": [
+        {
+          "title": "About GitHub Copilot CLI",
+          "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli"
+        },
+        {
+          "title": "Plans for GitHub Copilot",
+          "url": "https://docs.github.com/copilot/get-started/plans-for-github-copilot"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-016",
+      "domain": "d3",
+      "type": "single",
+      "stem": "A developer pauses while typing inside a function in VS Code. Which description best matches how Copilot builds the prompt for the inline suggestion?",
+      "options": [
+        "The code around the cursor is pre-processed and combined with context such as snippets from other open editor tabs",
+        "Only the current line is sent, with no surrounding context",
+        "The repository's full commit history is sent so the model can infer the coding style",
+        "The entire repository is uploaded and indexed before each suggestion"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "For inline suggestions, Copilot pre-processes the code surrounding the cursor and adds context such as snippets from open tabs before sending the prompt to the model. That is why keeping relevant files open (and irrelevant ones closed) improves results. Sending only the current line would give the model too little context, and Copilot doesn't upload the whole repository or commit history for each suggestion.",
+      "docs": [
+        {
+          "title": "Responsible use of GitHub Copilot inline suggestions",
+          "url": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions"
+        },
+        {
+          "title": "Prompt engineering for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-017",
+      "domain": "d3",
+      "type": "yesno",
+      "stem": "For each statement about how Copilot handles data, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "GitHub uses Copilot Business and Copilot Enterprise customer data to train AI models.",
+          "answer": false
+        },
+        {
+          "text": "Individual subscribers can opt out of having their Copilot interaction data used for model training.",
+          "answer": true
+        },
+        {
+          "text": "Requests sent to OpenAI-hosted models still pass through Copilot's content filters.",
+          "answer": true
+        }
+      ],
+      "explanation": "GitHub does not train models on Copilot Business or Enterprise customer data. Interaction data from individual plans may be used for training unless the user opts out. Regardless of the model provider, prompts and responses pass through Copilot's filters (harmful content and, when enabled, public code matching), and GitHub has a zero data retention agreement with OpenAI.",
+      "docs": [
+        {
+          "title": "Hosting of models for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-018",
+      "domain": "d3",
+      "type": "single",
+      "stem": "With the public code filter set to Block, what does Copilot compare against its index of public code on GitHub?",
+      "options": [
+        "The complete contents of the repository",
+        "Only the file name and language of the current file",
+        "The developer's full prompt history for the session",
+        "The suggestion plus roughly 150 characters of surrounding code"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "The duplication detection filter checks the suggestion together with about 150 characters of surrounding code; matches or near matches are not shown. The index covers public GitHub repositories only — not private repositories or code hosted elsewhere.",
+      "docs": [
+        {
+          "title": "Managing Copilot policies as an individual subscriber",
+          "url": "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies"
+        },
+        {
+          "title": "GitHub Copilot in IDEs (code referencing)",
+          "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-019",
+      "domain": "d3",
+      "type": "single",
+      "stem": "In GitHub's description of how Copilot Chat processes a request, which stage adds context such as the current repository, open files, and chat history to the user's prompt?",
+      "options": [
+        "Language model analysis",
+        "Input processing",
+        "Output formatting",
+        "Response generation"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Input processing pre-processes the prompt and enriches it with context before it is sent to the model. Output formatting is the final stage that applies syntax highlighting and indentation; it does not add context.",
+      "docs": [
+        {
+          "title": "Responsible use of GitHub Copilot Chat",
+          "url": "https://docs.github.com/en/copilot/responsible-use/chat"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-020",
+      "domain": "d3",
+      "type": "single",
+      "stem": "A team notices that Copilot's suggestions are noticeably better in JavaScript than in a niche in-house scripting language. What best explains this limitation?",
+      "options": [
+        "The niche language must be added to the repository's content exclusion list",
+        "Copilot disables content filtering for less common languages",
+        "Suggestion quality depends on how well a language is represented in the model's training data",
+        "Copilot only supports languages that have a GitHub Linguist grammar"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Copilot's models were trained on large amounts of public code, so languages with more (and more varied) training data, such as JavaScript, tend to get better suggestions. Content filters apply regardless of language, and content exclusion stops Copilot from using files — it does not improve quality.",
+      "docs": [
+        {
+          "title": "Responsible use of GitHub Copilot inline suggestions",
+          "url": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions"
+        },
+        {
+          "title": "Responsible use of GitHub Copilot Chat",
+          "url": "https://docs.github.com/en/copilot/responsible-use/chat"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-021",
+      "domain": "d3",
+      "type": "single",
+      "stem": "After an organization configures content exclusion, the security team asks what the Copilot extension sends to GitHub so that the correct exclusion policy can be applied. What should you tell them?",
+      "options": [
+        "The current repository URL, which GitHub does not log",
+        "A hash of every file in the workspace",
+        "Nothing — exclusion rules are stored only in the local repository",
+        "The full list of files the developer has opened that day"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The client sends the current repository URL so the server can return the matching policy, and these URLs are not logged. Exclusion rules are configured in repository, organization, or enterprise settings on GitHub, not stored in local files, which is why the client has to ask GitHub for them.",
+      "docs": [
+        {
+          "title": "Content exclusion for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-022",
+      "domain": "d3",
+      "type": "single",
+      "stem": "The Learn module on Copilot's large language models explains how GitHub adapted a pretrained model to its coding task by adding small trainable components to each layer while leaving the original model weights unchanged. Which technique is this?",
+      "options": [
+        "Reinforcement learning from human feedback",
+        "Retrieval-augmented generation (RAG)",
+        "Few-shot prompting",
+        "LoRA (Low-Rank Adaptation)"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "LoRA is a fine-tuning technique that adds small trainable parts to each layer while keeping the pretrained weights frozen, which makes adaptation cheaper than full fine-tuning. Few-shot prompting is tempting but changes only the prompt, not the model.",
+      "docs": [
+        {
+          "title": "Learn: Introduction to prompt engineering with GitHub Copilot",
+          "url": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/"
+        },
+        {
+          "title": "Learn unit source: GitHub Copilot large language models",
+          "url": "https://github.com/MicrosoftDocs/learn/blob/main/learn-pr/github/introduction-prompt-engineering-with-github-copilot/includes/5-github-copilot-large-language-models.md"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-023",
+      "domain": "d4",
+      "type": "single",
+      "stem": "In a Copilot Chat prompt, you paste three sample log lines with the structured objects you expect from each, then ask Copilot to write a parser that produces the same structure. Which prompting technique are you using?",
+      "options": [
+        "One-shot prompting",
+        "Zero-shot prompting",
+        "Few-shot prompting",
+        "Chain prompting"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Supplying several input/output examples is few-shot prompting, which helps Copilot follow your format and cover more cases. Zero-shot gives no examples, and one-shot gives exactly one example.",
+      "docs": [
+        {
+          "title": "Learn: Introduction to prompt engineering with GitHub Copilot",
+          "url": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/"
+        },
+        {
+          "title": "Learn unit source: Prompt engineering foundations and best practices",
+          "url": "https://github.com/MicrosoftDocs/learn/blob/main/learn-pr/github/introduction-prompt-engineering-with-github-copilot/includes/2-prompt-engineering-foundations-best-practices.md"
+        },
+        {
+          "title": "Prompt engineering for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-024",
+      "domain": "d4",
+      "type": "multiple",
+      "stem": "Inline suggestions in a TypeScript file keep using the wrong HTTP library and ignore the project's helper functions. Which two actions should improve the context Copilot uses? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Write a short, vague comment so Copilot can choose the best approach",
+        "Turn off next edit suggestions",
+        "Add the import statements for the libraries you intend to use at the top of the file",
+        "Open as many files from the repository as possible so Copilot sees everything",
+        "Open the files that contain the relevant helpers and close unrelated files"
+      ],
+      "answer": [
+        2,
+        4
+      ],
+      "explanation": "Copilot uses the current file and open files as context, so imports and relevant open tabs steer suggestions toward the right library and helpers. Opening everything adds noise rather than relevance, and a vague comment gives Copilot less to work with.",
+      "docs": [
+        {
+          "title": "Prompt engineering for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
+        },
+        {
+          "title": "VS Code: Inline suggestions from GitHub Copilot",
+          "url": "https://code.visualstudio.com/docs/editing/ai-powered-suggestions"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-025",
+      "domain": "d4",
+      "type": "single",
+      "stem": "You are writing a long Copilot Chat prompt that has a goal and eight requirements. According to GitHub's prompt engineering guidance, how should you structure it?",
+      "options": [
+        "Describe the overall goal first, then list the specific requirements with the most important ones first",
+        "List every requirement first and describe the goal in the final sentence",
+        "Split each requirement into a separate chat thread",
+        "Put the most important requirement in the middle so Copilot weighs it evenly"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "GitHub recommends starting general and then getting specific, and notes that Copilot gives extra weight to instructions at the beginning and end of a prompt — so the goal and top requirements belong up front. Placing key requirements in the middle works against that weighting, and splitting them across separate threads would lose the shared context.",
+      "docs": [
+        {
+          "title": "Prompt engineering for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-026",
+      "domain": "d4",
+      "type": "yesno",
+      "stem": "For each statement about managing context in Copilot Chat, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "Starting a new conversation for an unrelated task keeps irrelevant history out of the context.",
+          "answer": true
+        },
+        {
+          "text": "Removing an earlier request that is no longer helpful can improve later responses in the same conversation.",
+          "answer": true
+        },
+        {
+          "text": "In VS Code, adding #codebase to a prompt places the entire contents of the workspace into the request.",
+          "answer": false
+        }
+      ],
+      "explanation": "Chat history is part of the context, so GitHub recommends starting a new conversation for new tasks and deleting requests that are no longer relevant. #codebase triggers a workspace search that retrieves relevant pieces; it does not add the whole codebase to the request.",
+      "docs": [
+        {
+          "title": "Prompt engineering for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
+        },
+        {
+          "title": "Best practices for using GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/get-started/best-practices"
+        },
+        {
+          "title": "VS Code: Manage context for AI",
+          "url": "https://code.visualstudio.com/docs/chat/copilot-chat-context"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-027",
+      "domain": "d4",
+      "type": "single",
+      "stem": "A file contains five functions. You select nothing and ask Copilot Chat \"What does this do?\" and receive an unhelpful answer. What is the best way to improve the prompt?",
+      "options": [
+        "Add \"Remember to always be accurate\" to the prompt",
+        "Repeat the same question until a better answer appears",
+        "Name the target explicitly, for example \"What does the createUser function do?\"",
+        "Ask \"Explain everything in this repository\""
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "\"This\" is ambiguous when several things are in scope; GitHub recommends removing ambiguity by naming exactly what you mean. Generic meta-instructions such as \"be accurate\" add no information, and widening the scope makes the answer less specific.",
+      "docs": [
+        {
+          "title": "Prompt engineering for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-028",
+      "domain": "d4",
+      "type": "single",
+      "stem": "You begin a prompt with \"You are a senior C++ developer who cares about readability and performance\" and then ask for a review of a function. Which technique is this?",
+      "options": [
+        "Chain-of-thought tuning",
+        "Zero-shot prompting with examples",
+        "Prompt file invocation",
+        "Role (persona) prompting"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Assigning Copilot a persona sets the perspective and priorities for the response; GitHub's best practices use exactly this example. \"Zero-shot with examples\" is a contradiction, and prompt files are reusable Markdown files you run on demand, not an in-prompt technique.",
+      "docs": [
+        {
+          "title": "Best practices for using GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/get-started/best-practices"
+        },
+        {
+          "title": "Learn unit source: Prompt engineering foundations and best practices",
+          "url": "https://github.com/MicrosoftDocs/learn/blob/main/learn-pr/github/introduction-prompt-engineering-with-github-copilot/includes/2-prompt-engineering-foundations-best-practices.md"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-029",
+      "domain": "d4",
+      "type": "single",
+      "stem": "Your team wants a reusable \"draft release notes\" prompt that any developer can run on demand from VS Code chat by typing a slash command. The prompt must not be added to every chat request. What should you create?",
+      "options": [
+        "A content exclusion rule for the release notes folder",
+        "A .github/copilot-instructions.md file",
+        "A prompt file in .github/prompts with the .prompt.md extension",
+        "A path-specific .instructions.md file with applyTo: \"**\""
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Prompt files are reusable prompts you choose when to run (type / plus the prompt name in chat). Custom instructions files are the tempting distractor, but they are added automatically to requests, which the requirement rules out. Note that VS Code now encourages migrating prompt files to skills, but .prompt.md files remain the documented reusable-prompt format.",
+      "docs": [
+        {
+          "title": "VS Code: Prompt files",
+          "url": "https://code.visualstudio.com/docs/agent-customization/prompt-files"
+        },
+        {
+          "title": "About custom instructions for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-030",
+      "domain": "d5",
+      "type": "single",
+      "stem": "A validatePrice function accepts prices greater than 0 and up to 1000 inclusive, and rejects everything else. You ask Copilot to generate unit tests that cover edge cases. Which set of inputs best targets the boundaries?",
+      "options": [
+        "Random values generated at test time",
+        "500 only, because it is a typical value",
+        "0, a negative value, 1000, and a value above 1000",
+        "1, 2, 3 and 4"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Edge-case tests sit on and around the limits: 0 and a negative value (should fail), 1000 (the inclusive upper bound, should pass) and a value above 1000 (should fail). GitHub's unit-test recipe asks Copilot to validate both success and failure and to include edge cases. Typical or random values rarely exercise the boundaries.",
+      "docs": [
+        {
+          "title": "Cookbook: Generate unit tests",
+          "url": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/testing-code/generate-unit-tests"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-031",
+      "domain": "d5",
+      "type": "single",
+      "stem": "Unit tests for an order service currently call a real payment API, making them slow and flaky. You want Copilot to rewrite them so they verify the service is called correctly without hitting the API. Which prompt is most appropriate?",
+      "options": [
+        "/explain Why are these tests slow?",
+        "Generate an end-to-end test that calls the production payment API.",
+        "/fix Make the payment API faster.",
+        "/tests Create a unit test to ensure the payment service is called correctly. Mock the payment service object."
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Mocking abstracts away the external dependency so unit tests stay fast and isolated; GitHub's mock-objects recipe uses a /tests prompt that explicitly asks Copilot to mock the service. An end-to-end test against production is the opposite of isolation, and /explain only describes the problem.",
+      "docs": [
+        {
+          "title": "Cookbook: Create mock objects to abstract layers",
+          "url": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/testing-code/create-mock-objects"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-032",
+      "domain": "d5",
+      "type": "multiple",
+      "stem": "You ask Copilot Chat to improve the readability of a 120-line method full of nested if statements and a long if/else chain that maps status codes to messages. Which two refactorings are typical Copilot suggestions for this goal? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Rename variables to single letters to shorten lines",
+        "Wrap the whole method body in a try/catch block",
+        "Combine all helper methods into the single method to reduce file count",
+        "Use guard clauses to return early and remove nesting",
+        "Replace the if/else chain with a dictionary (map) lookup"
+      ],
+      "answer": [
+        3,
+        4
+      ],
+      "explanation": "GitHub's readability recipe shows Copilot introducing guard clauses to flatten nesting, replacing if/else chains with a mapping, splitting large methods, and improving names. Merging helpers into one method and using cryptic names make code harder to read, and a blanket try/catch hides errors rather than clarifying logic.",
+      "docs": [
+        {
+          "title": "Cookbook: Improve code readability and maintainability",
+          "url": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/improve-code-readability"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-033",
+      "domain": "d5",
+      "type": "single",
+      "stem": "Your team plans to use Copilot Chat as the only security check before releases by asking it to \"find all vulnerabilities\" in each file. What does GitHub recommend?",
+      "options": [
+        "Adopt the plan, because Copilot's security analysis is equivalent to CodeQL",
+        "Ask Copilot to approve each release once it reports no vulnerabilities",
+        "Use Copilot to find and fix specific issues, but don't rely on it for comprehensive security analysis; use tools such as code scanning",
+        "Disable Copilot for security-sensitive files and rely only on manual review"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Copilot can spot common weaknesses such as XSS or SQL injection and suggest fixes, but GitHub states it should not be relied on for comprehensive security analysis — use dedicated tooling such as code scanning as well. Completely disabling Copilot is unnecessary; the right approach is layered checks.",
+      "docs": [
+        {
+          "title": "Cookbook: Find existing vulnerabilities in code",
+          "url": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/analyze-security/find-vulnerabilities"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-034",
+      "domain": "d5",
+      "type": "single",
+      "stem": "A function finds prime numbers by checking every candidate with trial division, and it is too slow for large inputs. You prompt \"Optimize this code for performance\". Which kind of improvement does GitHub's optimization recipe show Copilot proposing?",
+      "options": [
+        "Switching to a more efficient algorithm, such as the Sieve of Eratosthenes",
+        "Adding more logging to measure each iteration",
+        "Moving the function into a separate file",
+        "Converting the function to use recursion"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Copilot can identify inefficient loops and redundant calculations and propose better algorithms, data structures (for example, hash maps instead of arrays), caching or parallelization; the recipe replaces trial division with a sieve. Logging, recursion or moving the code to another file doesn't reduce the amount of work the algorithm does.",
+      "docs": [
+        {
+          "title": "Cookbook: Refactor for performance optimization",
+          "url": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/refactor-for-optimization"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-035",
+      "domain": "d5",
+      "type": "yesno",
+      "stem": "For each statement about using Copilot to boost productivity, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "Asking Copilot Chat in the IDE to explain unfamiliar code can reduce the need to leave the editor to search for answers.",
+          "answer": true
+        },
+        {
+          "text": "When Copilot translates a script to another language, you should verify that the new version produces the same output as the original.",
+          "answer": true
+        },
+        {
+          "text": "Unit tests generated by Copilot do not need human review because they are derived from the code under test.",
+          "answer": false
+        }
+      ],
+      "explanation": "Explaining and commenting code is one of the tasks GitHub lists as a Copilot strength, which keeps developers in their editor. The translate-code recipe asks for identical output and shows how to run the result so you can compare it. Generated tests — including their inputs, expected outputs and assertions — still require review.",
+      "docs": [
+        {
+          "title": "Best practices for using GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/get-started/best-practices"
+        },
+        {
+          "title": "Cookbook: Translate code to a different programming language",
+          "url": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/translate-code"
+        },
+        {
+          "title": "Responsible use of GitHub Copilot inline suggestions",
+          "url": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-036",
+      "domain": "d5",
+      "type": "single",
+      "stem": "A script that calls a third-party API intermittently fails with HTTP 429 and 5xx errors under load. You ask Copilot how to make it resilient. Which approach matches GitHub's rate-limit recipe?",
+      "options": [
+        "Disable TLS certificate validation to reduce latency",
+        "Cache the error responses and return them to callers",
+        "Immediately retry each failed request in a tight loop until it succeeds",
+        "Retry failed requests with exponential backoff for specific status codes"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "The recipe has Copilot add a retry strategy with exponential backoff (a backoff factor and a list of retryable status codes), which spaces out retries and respects the provider's limits. Tight retry loops make rate limiting worse, and disabling TLS validation is a security regression.",
+      "docs": [
+        {
+          "title": "Cookbook: Handle API rate limits",
+          "url": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/debug-errors/handle-api-rate-limits"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-037",
+      "domain": "d6",
+      "type": "single",
+      "stem": "Your organization uses Copilot Business. A user with the Maintain role on a repository wants to exclude the repository's /deploy/keys folder from Copilot, but the content exclusion settings are read-only for them. Who can configure content exclusion for this repository?",
+      "options": [
+        "Only GitHub Support",
+        "Any user with a Copilot seat who has write access",
+        "A repository administrator (or an organization or enterprise owner at their level)",
+        "Any user with the Maintain role, after enabling Copilot in their personal settings"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Repository administrators, organization owners and enterprise owners can configure content exclusion. Users with the Maintain role can view the repository's exclusion settings but cannot edit them. Note that content exclusion is available only with Copilot Business and Copilot Enterprise.",
+      "docs": [
+        {
+          "title": "Content exclusion for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion"
+        },
+        {
+          "title": "Excluding content from GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-038",
+      "domain": "d6",
+      "type": "dropdown",
+      "stem": "A repository administrator must exclude every file named secrets.json anywhere in the repository and everything inside the scripts folder at the repository root. Complete the repository content exclusion setting.",
+      "exhibit": {
+        "lang": "yaml",
+        "code": "- \"[[1]]\"\n- \"[[2]]\""
+      },
+      "blanks": [
+        {
+          "options": [
+            "/secrets.json",
+            "secrets.json",
+            "./secrets.json"
+          ],
+          "answer": 1
+        },
+        {
+          "options": [
+            "scripts",
+            "*.scripts",
+            "/scripts/**"
+          ],
+          "answer": 2
+        }
+      ],
+      "explanation": "A bare file name such as \"secrets.json\" matches that file in any directory, whereas a leading slash (\"/secrets.json\") anchors the path to the repository root only. \"/scripts/**\" matches everything in and below the root-level scripts folder. Patterns use fnmatch syntax and are case-insensitive.",
+      "docs": [
+        {
+          "title": "Excluding content from GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-039",
+      "domain": "d6",
+      "type": "single",
+      "stem": "An organization owner adds a content exclusion rule. Ten minutes later, a developer who already had VS Code open still sees inline suggestions in an excluded file. What should the developer do to apply the new rule immediately?",
+      "options": [
+        "Sign out of GitHub.com in the browser",
+        "Delete and re-clone the repository",
+        "Add the file path to .gitignore",
+        "Run Developer: Reload Window from the Command Palette"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Exclusion changes can take up to 30 minutes to reach IDEs that have already loaded the settings. In VS Code, reloading the window fetches them immediately (JetBrains IDEs and Visual Studio need a restart). .gitignore doesn't control Copilot content exclusion, and re-cloning is unnecessary.",
+      "docs": [
+        {
+          "title": "Excluding content from GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-040",
+      "domain": "d6",
+      "type": "yesno",
+      "stem": "For each statement about the limitations of Copilot content exclusion, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "Content exclusion is a filesystem security boundary that prevents any process from reading the excluded files.",
+          "answer": false
+        },
+        {
+          "text": "Copilot might still use semantic information from an excluded file when the IDE provides it indirectly, such as type information.",
+          "answer": true
+        },
+        {
+          "text": "Content exclusions do not currently apply to symbolic links.",
+          "answer": true
+        },
+        {
+          "text": "Files excluded from Copilot are not reviewed by Copilot code review.",
+          "answer": true
+        }
+      ],
+      "explanation": "GitHub describes content exclusion as a guardrail for GitHub-controlled tools, not a substitute for operating-system permissions; third-party MCP servers or clients may not respect it. IDE-provided semantic information (types, hover definitions, build configuration) can still reach Copilot, and symlinks and repositories on remote filesystems aren't covered. Excluded files are skipped in Copilot code review.",
+      "docs": [
+        {
+          "title": "Content exclusion for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-041",
+      "domain": "d6",
+      "type": "single",
+      "stem": "A developer with a personal Copilot Pro subscription wants Copilot to stop showing suggestions that match public code. Where should they make the change?",
+      "options": [
+        "Ask an organization owner to change the organization policy",
+        "In their Copilot settings on GitHub.com, set \"Suggestions matching public code\" to Block",
+        "In the repository's content exclusion settings",
+        "In VS Code, set github.copilot.enable to false for all languages"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Individual subscribers (Free, Pro, Pro+ and Max) set \"Suggestions matching public code\" to Allow or Block in their personal Copilot settings. Users who get Copilot through an organization inherit this setting from the organization or enterprise policy instead, which is why asking an org owner is the wrong path for a personal subscriber. github.copilot.enable turns suggestions off entirely.",
+      "docs": [
+        {
+          "title": "Managing Copilot policies as an individual subscriber",
+          "url": "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-042",
+      "domain": "d6",
+      "type": "single",
+      "stem": "Your Copilot settings allow suggestions matching public code. A developer in VS Code accepted a suggestion and wants to see the license of any matching public code. Where should they look?",
+      "options": [
+        "The organization audit log",
+        "The repository's security overview",
+        "The Output panel, with \"GitHub Copilot Log (Code References)\" selected",
+        "The Problems panel in VS Code"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "When matching suggestions are allowed, code referencing logs matches — including the license (or \"unknown\") and the source URL — to the GitHub Copilot Log (Code References) output channel. In Chat, a \"Similar code found with n license types\" notice links to the matches. The audit log doesn't record suggestion content.",
+      "docs": [
+        {
+          "title": "Finding public code that matches Copilot suggestions",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/find-matching-code"
+        },
+        {
+          "title": "GitHub Copilot in IDEs (code referencing)",
+          "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides"
+        }
+      ]
+    },
+    {
+      "id": "gh300-q-043",
+      "domain": "d6",
+      "type": "single",
+      "stem": "A developer wants Copilot inline suggestions in every language except YAML in VS Code. Which setting should they configure?",
+      "options": [
+        "github.copilot.enable with \"*\": true and \"yaml\": false",
+        "editor.inlineSuggest.enabled set to false",
+        "telemetry.telemetryLevel set to off",
+        "A content exclusion rule for **/*.yaml"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "github.copilot.enable accepts per-language keys, with \"*\" as the default for all languages. editor.inlineSuggest.enabled would turn inline suggestions off for every language, telemetry settings don't affect suggestions, and content exclusion is an organization or repository control that also hides those files from Chat — far broader than a personal editor preference.",
+      "docs": [
+        {
+          "title": "Configuring GitHub Copilot in your environment",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/configure-in-ide"
+        },
+        {
+          "title": "VS Code: AI settings reference",
+          "url": "https://code.visualstudio.com/docs/agents/reference/ai-settings"
+        }
+      ]
+    }
+  ]
+}

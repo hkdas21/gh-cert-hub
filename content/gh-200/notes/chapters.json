@@ -1,0 +1,244 @@
+{
+  "chapters": [
+    {
+      "id": "d1",
+      "domain": "d1",
+      "title": "Author and manage workflows",
+      "file": "01-author-and-manage-workflows.md",
+      "summary": "Triggers and inputs, permissions, jobs/steps/conditions, services, matrices, YAML anchors, contexts and expressions, caching, artifacts, outputs, job summaries and concurrency.",
+      "docs": [
+        {
+          "title": "Workflow syntax for GitHub Actions",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+          "note": "on, permissions, concurrency, needs, if, strategy, services, outputs"
+        },
+        {
+          "title": "Events that trigger workflows",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+          "note": "schedule, workflow_dispatch, repository_dispatch, workflow_run, pull_request"
+        },
+        {
+          "title": "Contexts reference",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts",
+          "note": "github, vars, secrets, inputs, matrix, needs, steps and context availability"
+        },
+        {
+          "title": "Evaluate expressions in workflows and actions",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions",
+          "note": "Operators, functions and status check functions"
+        },
+        {
+          "title": "Workflow commands for GitHub Actions",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands",
+          "note": "GITHUB_OUTPUT, GITHUB_ENV, GITHUB_STEP_SUMMARY, add-mask"
+        },
+        {
+          "title": "Reusing workflow configurations",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations#yaml-anchors-and-aliases",
+          "note": "Reusable workflow limits and YAML anchors and aliases"
+        },
+        {
+          "title": "Dependency caching reference",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching",
+          "note": "Keys, restore-keys, scope, eviction and cache-mode"
+        },
+        {
+          "title": "Store and share data with workflow artifacts",
+          "url": "https://docs.github.com/en/actions/tutorials/store-and-share-data",
+          "note": "upload/download-artifact, retention-days, v4 immutability"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "domain": "d2",
+      "title": "Consume and troubleshoot workflows",
+      "file": "02-consume-and-troubleshoot-workflows.md",
+      "summary": "Reading triggers and logs, diagnosing failed and skipped runs, expanding anchors and matrices, re-running jobs, finding logs and artifacts in the UI, CLI and REST, and using templates and reusable workflows.",
+      "docs": [
+        {
+          "title": "Using workflow run logs",
+          "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs",
+          "note": "View, search, download and delete logs"
+        },
+        {
+          "title": "Enabling debug logging",
+          "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/enable-debug-logging",
+          "note": "ACTIONS_STEP_DEBUG and ACTIONS_RUNNER_DEBUG"
+        },
+        {
+          "title": "Re-running workflows and jobs",
+          "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs",
+          "note": "Re-run all, failed or a single job; 30-day window"
+        },
+        {
+          "title": "Downloading workflow artifacts",
+          "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts",
+          "note": "UI and gh run download"
+        },
+        {
+          "title": "REST API endpoints for GitHub Actions artifacts",
+          "url": "https://docs.github.com/en/rest/actions/artifacts",
+          "note": "List, download and delete artifacts"
+        },
+        {
+          "title": "Creating workflow templates for your organization",
+          "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates",
+          "note": ".github/workflow-templates and .properties.json"
+        },
+        {
+          "title": "Reuse workflows",
+          "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
+          "note": "Calling, inputs/secrets, nesting and outputs"
+        },
+        {
+          "title": "Disabling and enabling a workflow",
+          "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows",
+          "note": "Disable vs delete; auto-disabled schedules"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "domain": "d3",
+      "title": "Author and maintain actions",
+      "file": "03-author-and-maintain-actions.md",
+      "summary": "JavaScript, Docker and composite actions, action.yml metadata, workflow commands from the toolkit, troubleshooting, distribution, Marketplace publishing, versioning and immutable releases.",
+      "docs": [
+        {
+          "title": "About custom actions",
+          "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/custom-actions",
+          "note": "Action types and OS support"
+        },
+        {
+          "title": "Metadata syntax reference",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax",
+          "note": "inputs, outputs, runs, pre/post, branding"
+        },
+        {
+          "title": "Creating a composite action",
+          "url": "https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action",
+          "note": "shell on run steps, github.action_path, outputs value"
+        },
+        {
+          "title": "Creating a JavaScript action",
+          "url": "https://docs.github.com/en/actions/tutorials/create-actions/create-a-javascript-action",
+          "note": "@actions/core, bundling dist/, node24"
+        },
+        {
+          "title": "Managing custom actions",
+          "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/manage-custom-actions",
+          "note": "Location, release management with tags and SHAs"
+        },
+        {
+          "title": "Using immutable releases and tags to manage your action's releases",
+          "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/using-immutable-releases-and-tags-to-manage-your-actions-releases",
+          "note": "Immutable release tags vs movable major tags"
+        },
+        {
+          "title": "Publishing actions in GitHub Marketplace",
+          "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace",
+          "note": "Requirements, publishing via release, verified creator badge"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "domain": "d4",
+      "title": "Manage GitHub Actions for the enterprise",
+      "file": "04-manage-github-actions-for-the-enterprise.md",
+      "summary": "Sharing and governing actions and workflows, allowed-actions and SHA-pinning policies, GitHub-hosted, larger and self-hosted runners, runner groups, networking, preinstalled software, and scoping secrets and variables.",
+      "docs": [
+        {
+          "title": "Disabling or limiting GitHub Actions for your organization",
+          "url": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization",
+          "note": "Allowed actions, SHA pinning, fork PRs, token defaults"
+        },
+        {
+          "title": "Enforcing policies for GitHub Actions in your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise",
+          "note": "Enterprise-level policies, retention and cache limits"
+        },
+        {
+          "title": "Self-hosted runners reference",
+          "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners",
+          "note": "Requirements, routing, ephemeral runners, updates, network domains"
+        },
+        {
+          "title": "Monitoring and troubleshooting self-hosted runners",
+          "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot",
+          "note": "Status, _diag logs, --check"
+        },
+        {
+          "title": "Managing access to self-hosted runners using groups",
+          "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access",
+          "note": "Runner groups and access policies"
+        },
+        {
+          "title": "GitHub-hosted runners reference",
+          "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+          "note": "Labels, admin privileges, IP addresses, required domains"
+        },
+        {
+          "title": "Customizing GitHub-hosted runners",
+          "url": "https://docs.github.com/en/actions/how-tos/manage-runners/github-hosted-runners/customize-runners",
+          "note": "Installing software with apt, brew and choco"
+        },
+        {
+          "title": "Secrets reference",
+          "url": "https://docs.github.com/en/actions/reference/security/secrets",
+          "note": "Naming, precedence and limits"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "domain": "d5",
+      "title": "Secure and optimize automation",
+      "file": "05-secure-and-optimize-automation.md",
+      "summary": "Environment approval gates, trustworthy actions, script-injection defenses, GITHUB_TOKEN scopes, OIDC, SHA pinning and policies, artifact attestations, plus caching, retention and scaling for performance and cost.",
+      "docs": [
+        {
+          "title": "Secure use reference",
+          "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+          "note": "Secrets, injection, SHA pinning, untrusted checkout, runners"
+        },
+        {
+          "title": "Deployments and environments",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments",
+          "note": "Required reviewers, wait timer, branch rules, environment secrets"
+        },
+        {
+          "title": "Script injections",
+          "url": "https://docs.github.com/en/actions/concepts/security/script-injections",
+          "note": "Untrusted contexts and how injection works"
+        },
+        {
+          "title": "GITHUB_TOKEN",
+          "url": "https://docs.github.com/en/actions/concepts/security/github_token",
+          "note": "Lifecycle and which events it can trigger"
+        },
+        {
+          "title": "OpenID Connect",
+          "url": "https://docs.github.com/en/actions/concepts/security/openid-connect",
+          "note": "Short-lived cloud credentials, claims, id-token"
+        },
+        {
+          "title": "Artifact attestations",
+          "url": "https://docs.github.com/en/actions/concepts/security/artifact-attestations",
+          "note": "Provenance, SLSA levels, Sigstore"
+        },
+        {
+          "title": "Using artifact attestations to establish provenance for builds",
+          "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations",
+          "note": "actions/attest and gh attestation verify"
+        },
+        {
+          "title": "Dependency caching reference",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#usage-limits-and-eviction-policy",
+          "note": "Eviction, size limits and cache-mode for optimization"
+        }
+      ]
+    }
+  ]
+}

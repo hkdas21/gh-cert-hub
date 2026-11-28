@@ -1,0 +1,564 @@
+{
+  "cards": [
+    {
+      "id": "gh300-fc-001",
+      "domain": "d1",
+      "front": "What is a *hallucination* in the context of Copilot?",
+      "back": "Output that sounds plausible but is factually wrong, unsupported by context or invented — a key reason human review of AI output is required.",
+      "docs": {
+        "title": "Application card: GitHub Copilot inline suggestions",
+        "url": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions"
+      }
+    },
+    {
+      "id": "gh300-fc-002",
+      "domain": "d1",
+      "front": "Name Microsoft and GitHub's six responsible AI principles.",
+      "back": "Fairness, reliability and safety, privacy and security, inclusiveness, transparency, and accountability.",
+      "docs": {
+        "title": "Responsible AI with GitHub Copilot (Learn)",
+        "url": "https://learn.microsoft.com/en-us/training/modules/responsible-ai-with-github-copilot/"
+      }
+    },
+    {
+      "id": "gh300-fc-003",
+      "domain": "d1",
+      "front": "Fairness vs inclusiveness — what's the difference?",
+      "back": "**Fairness**: AI output treats people equitably (no biased outcomes). **Inclusiveness**: AI is accessible to and empowers people of all abilities and backgrounds.",
+      "docs": {
+        "title": "Responsible AI with GitHub Copilot (Learn)",
+        "url": "https://learn.microsoft.com/en-us/training/modules/responsible-ai-with-github-copilot/"
+      }
+    },
+    {
+      "id": "gh300-fc-004",
+      "domain": "d1",
+      "front": "What is *overreliance* on AI?",
+      "back": "Accepting incorrect or incomplete AI output because mistakes are hard to spot. Mitigate by treating Copilot as a tool, reviewing and testing everything.",
+      "docs": {
+        "title": "Application card: GitHub Copilot inline suggestions",
+        "url": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions"
+      }
+    },
+    {
+      "id": "gh300-fc-005",
+      "domain": "d1",
+      "front": "Who is responsible for validating Copilot output under GitHub's terms?",
+      "back": "You are. Output is provided as-is, may be inaccurate or resemble third-party code, and you must review, test and validate it before use.",
+      "docs": {
+        "title": "GitHub Terms of Service, Section J",
+        "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#j-ai-features-training-and-your-data"
+      }
+    },
+    {
+      "id": "gh300-fc-006",
+      "domain": "d1",
+      "front": "Why are some programming languages harder for Copilot?",
+      "back": "Suggestion quality depends on how much diverse training data exists for a language — well-represented languages such as JavaScript do best; obscure ones are weaker.",
+      "docs": {
+        "title": "Application card: inline suggestions — limitations",
+        "url": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions#7-limitations"
+      }
+    },
+    {
+      "id": "gh300-fc-007",
+      "domain": "d1",
+      "front": "What risk does `--allow-all-tools` introduce in Copilot CLI?",
+      "back": "Copilot gets the same file and shell access you have and runs commands without asking. Use it only in a sandbox, VM or container.",
+      "docs": {
+        "title": "GitHub Copilot CLI: security considerations",
+        "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli#security-considerations"
+      }
+    },
+    {
+      "id": "gh300-fc-008",
+      "domain": "d1",
+      "front": "Why shouldn't you launch Copilot CLI from your home directory?",
+      "back": "Copilot may read, modify and execute files in and below the trusted launch folder; sensitive files there could be exposed or changed.",
+      "docs": {
+        "title": "GitHub Copilot CLI: security considerations",
+        "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli#security-considerations"
+      }
+    },
+    {
+      "id": "gh300-fc-009",
+      "domain": "d1",
+      "front": "Does Copilot code review replace human review?",
+      "back": "No. Copilot is not guaranteed to spot every problem and can make mistakes — always supplement it with a human review.",
+      "docs": {
+        "title": "GitHub Copilot code review",
+        "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review"
+      }
+    },
+    {
+      "id": "gh300-fc-010",
+      "domain": "d2",
+      "front": "Which Copilot plans exist in late 2026?",
+      "back": "Free (2,000 inline completions/month, Auto model only), Student, Pro ($10), Pro+ ($39) and Max ($100) for individuals; Business ($19/seat) and Enterprise ($39/seat) for organizations.",
+      "docs": {
+        "title": "Plans for GitHub Copilot",
+        "url": "https://docs.github.com/en/copilot/get-started/plans"
+      }
+    },
+    {
+      "id": "gh300-fc-011",
+      "domain": "d2",
+      "front": "Four ways to install Copilot CLI?",
+      "back": "`npm install -g @github/copilot` (Node 22+), `winget install GitHub.Copilot`, `brew install --cask copilot-cli`, or the `gh.io/copilot-install` script.",
+      "docs": {
+        "title": "Installing GitHub Copilot CLI",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli"
+      }
+    },
+    {
+      "id": "gh300-fc-012",
+      "domain": "d2",
+      "front": "Which env vars does Copilot CLI read for a token, in order?",
+      "back": "`COPILOT_GITHUB_TOKEN`, then `GH_TOKEN`, then `GITHUB_TOKEN`. Use a fine-grained PAT with the *Copilot Requests* permission; classic PATs aren't supported.",
+      "docs": {
+        "title": "Installing GitHub Copilot CLI",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli"
+      }
+    },
+    {
+      "id": "gh300-fc-013",
+      "domain": "d2",
+      "front": "How do you run Copilot CLI non-interactively?",
+      "back": "`copilot -p \"prompt\"` (or `--prompt`); add approval flags such as `--allow-tool='shell(git)'` so it can act without prompts.",
+      "docs": {
+        "title": "GitHub Copilot CLI",
+        "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli"
+      }
+    },
+    {
+      "id": "gh300-fc-014",
+      "domain": "d2",
+      "front": "If you pass both `--allow-all-tools` and `--deny-tool='shell(rm)'`, can Copilot run `rm`?",
+      "back": "No — `--deny-tool` takes precedence over `--allow-all-tools` and `--allow-tool`.",
+      "docs": {
+        "title": "Copilot CLI: allowing tools without manual approval",
+        "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli#allowing-tools-to-be-used-without-manual-approval"
+      }
+    },
+    {
+      "id": "gh300-fc-015",
+      "domain": "d2",
+      "front": "What does a subagent provide?",
+      "back": "A separate agent with its own context window that handles a self-contained task and returns the result to the main chat, keeping the main context uncluttered.",
+      "docs": {
+        "title": "Using subagents in your IDE",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-subagents"
+      }
+    },
+    {
+      "id": "gh300-fc-016",
+      "domain": "d2",
+      "front": "What happens when you assign an issue to Copilot cloud agent?",
+      "back": "It always creates a pull request. Copilot sees the issue title, description and existing comments at assignment time — post later info on the PR.",
+      "docs": {
+        "title": "Kick off a task with Copilot agents on GitHub",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/kick-off-a-task"
+      }
+    },
+    {
+      "id": "gh300-fc-017",
+      "domain": "d2",
+      "front": "How do you make Copilot review every PR in a repository automatically?",
+      "back": "Create a branch ruleset with *Automatically request Copilot code review* (optionally *Review new pushes* and *Review draft pull requests*).",
+      "docs": {
+        "title": "Configuring code review by GitHub Copilot",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review"
+      }
+    },
+    {
+      "id": "gh300-fc-018",
+      "domain": "d2",
+      "front": "Who can use Copilot Spaces?",
+      "back": "Anyone with a Copilot license, including Copilot Free. Org spaces share via admin/editor/viewer roles; personal spaces can be private, shared with users or public.",
+      "docs": {
+        "title": "About GitHub Copilot Spaces",
+        "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/spaces"
+      }
+    },
+    {
+      "id": "gh300-fc-019",
+      "domain": "d2",
+      "front": "What is the status of GitHub Spark?",
+      "back": "Being retired: no new users or apps from Aug 4, 2026; existing users can export until Aug 31, 2026; deployed apps keep working.",
+      "docs": {
+        "title": "Changelog: Upcoming deprecation of GitHub Spark",
+        "url": "https://github.blog/changelog/2026-08-04-upcoming-deprecation-of-github-spark-on-github-com/"
+      }
+    },
+    {
+      "id": "gh300-fc-020",
+      "domain": "d3",
+      "front": "Is Copilot Business/Enterprise data used to train AI models?",
+      "back": "No. Business and Enterprise customer data is protected by GitHub's Data Protection Agreement and is not used for training.",
+      "docs": {
+        "title": "Model training and improvements",
+        "url": "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies#model-training-and-improvements"
+      }
+    },
+    {
+      "id": "gh300-fc-021",
+      "domain": "d3",
+      "front": "How can a Copilot Pro user stop their data being used for model training?",
+      "back": "*Copilot settings → \"Allow GitHub to use my data for AI model training\" → Disabled* (training use for Free/Pro/Pro+/Max began April 24, 2026).",
+      "docs": {
+        "title": "Model training and improvements",
+        "url": "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies#model-training-and-improvements"
+      }
+    },
+    {
+      "id": "gh300-fc-022",
+      "domain": "d3",
+      "front": "Does choosing a third-party model (e.g. Claude or Gemini) bypass GitHub's filters?",
+      "back": "No. Inputs and outputs still pass through GitHub Copilot's content filters, including public-code matching when applied.",
+      "docs": {
+        "title": "Hosting of models for GitHub Copilot",
+        "url": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting"
+      }
+    },
+    {
+      "id": "gh300-fc-023",
+      "domain": "d3",
+      "front": "What context does an inline suggestion use?",
+      "back": "Code around the cursor plus contextual snippets such as code from open editor tabs, pre-processed into a prompt for the model.",
+      "docs": {
+        "title": "Application card: inline suggestions — performance",
+        "url": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions#6-performance"
+      }
+    },
+    {
+      "id": "gh300-fc-024",
+      "domain": "d3",
+      "front": "How much code does the public-code check compare?",
+      "back": "The suggestion plus about 150 characters of surrounding code, against an index of public GitHub code.",
+      "docs": {
+        "title": "References to matching public code",
+        "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides#references-to-matching-public-code"
+      }
+    },
+    {
+      "id": "gh300-fc-025",
+      "domain": "d3",
+      "front": "Which inline suggestions does code referencing record?",
+      "back": "Only accepted, unchanged suggestions that match public code — logging matching file URLs and any detected licenses.",
+      "docs": {
+        "title": "References to matching public code",
+        "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides#references-to-matching-public-code"
+      }
+    },
+    {
+      "id": "gh300-fc-026",
+      "domain": "d3",
+      "front": "What does the IDE send to GitHub to apply content exclusion?",
+      "back": "Only the current repository URL, so the server can return the right policy. These URLs are not logged.",
+      "docs": {
+        "title": "Content exclusion: data sent to GitHub",
+        "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion#data-sent-to-github"
+      }
+    },
+    {
+      "id": "gh300-fc-027",
+      "domain": "d3",
+      "front": "Name the four stages of the inline-suggestion pipeline.",
+      "back": "Input processing → language model analysis → response generation → output formatting (shown as distinct ghost text, applied only on accept).",
+      "docs": {
+        "title": "Application card: inline suggestions — performance",
+        "url": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions#6-performance"
+      }
+    },
+    {
+      "id": "gh300-fc-028",
+      "domain": "d3",
+      "front": "Where do outbound filters run in the Copilot flow?",
+      "back": "After the LLM responds: a content/toxicity filter removes harmful output and final checks (quality, security, public-code matching) run before the suggestion reaches the editor.",
+      "docs": {
+        "title": "Introduction to prompt engineering with GitHub Copilot (Learn)",
+        "url": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/"
+      }
+    },
+    {
+      "id": "gh300-fc-029",
+      "domain": "d4",
+      "front": "What are the 4 Ss of prompt engineering?",
+      "back": "**Single** (one task), **Specific** (explicit), **Short** (concise), **Surround** (descriptive file names, related files open).",
+      "docs": {
+        "title": "Introduction to prompt engineering with GitHub Copilot (Learn)",
+        "url": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/"
+      }
+    },
+    {
+      "id": "gh300-fc-030",
+      "domain": "d4",
+      "front": "Zero-shot vs few-shot prompting?",
+      "back": "Zero-shot: instructions only, no examples. Few-shot: include several input→output examples to show the pattern — more consistent, but longer prompts.",
+      "docs": {
+        "title": "Zero-shot and few-shot learning",
+        "url": "https://learn.microsoft.com/en-us/dotnet/ai/conceptual/zero-shot-learning"
+      }
+    },
+    {
+      "id": "gh300-fc-031",
+      "domain": "d4",
+      "front": "Where in a prompt does Copilot give extra weight?",
+      "back": "The beginning and the end — put the most important requirements first.",
+      "docs": {
+        "title": "Prompt engineering: start general, then get specific",
+        "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering#start-general-then-get-specific"
+      }
+    },
+    {
+      "id": "gh300-fc-032",
+      "domain": "d4",
+      "front": "How can unit tests act as prompt examples?",
+      "back": "Generate tests first, then ask Copilot to write the function those tests describe.",
+      "docs": {
+        "title": "Prompt engineering: give examples",
+        "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering#give-examples"
+      }
+    },
+    {
+      "id": "gh300-fc-033",
+      "domain": "d4",
+      "front": "How do you give inline suggestions better context?",
+      "back": "Open the relevant files and close irrelevant ones; use descriptive names and comments near the cursor.",
+      "docs": {
+        "title": "Prompt engineering: provide relevant context",
+        "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering#provide-relevant-context"
+      }
+    },
+    {
+      "id": "gh300-fc-034",
+      "domain": "d4",
+      "front": "Why start a new chat for a new task?",
+      "back": "Conversation history is sent as context; unrelated earlier turns can steer answers in the wrong direction.",
+      "docs": {
+        "title": "Prompt engineering: keep history relevant",
+        "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering#keep-history-relevant"
+      }
+    },
+    {
+      "id": "gh300-fc-035",
+      "domain": "d4",
+      "front": "Precedence of instructions in Copilot Chat on GitHub.com?",
+      "back": "Personal → path-specific `*.instructions.md` → `.github/copilot-instructions.md` → agent instructions (`AGENTS.md`) → organization (lowest).",
+      "docs": {
+        "title": "Custom instructions: precedence",
+        "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions#precedence-of-custom-instructions"
+      }
+    },
+    {
+      "id": "gh300-fc-036",
+      "domain": "d4",
+      "front": "Custom instructions vs prompt files?",
+      "back": "Custom instructions are added automatically within their scope; prompt files (`.prompt.md`) are reusable templates you invoke for a specific interaction.",
+      "docs": {
+        "title": "Prompt files for GitHub Copilot",
+        "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-files"
+      }
+    },
+    {
+      "id": "gh300-fc-037",
+      "domain": "d4",
+      "front": "How do you scope instructions to TypeScript files only?",
+      "back": "Create `.github/instructions/NAME.instructions.md` with front matter `applyTo: \"**/*.ts,**/*.tsx\"`.",
+      "docs": {
+        "title": "Adding repository custom instructions in your IDE",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/configure-custom-instructions/add-repository-instructions-in-your-ide"
+      }
+    },
+    {
+      "id": "gh300-fc-038",
+      "domain": "d5",
+      "front": "Which VS Code slash command generates unit tests for selected code?",
+      "back": "`/tests`. Use `/fixTestFailure` to find and fix a failing test.",
+      "docs": {
+        "title": "GitHub Copilot Chat cheat sheet",
+        "url": "https://docs.github.com/en/copilot/reference/chat-cheat-sheet"
+      }
+    },
+    {
+      "id": "gh300-fc-039",
+      "domain": "d5",
+      "front": "Which Visual Studio slash commands document and optimize code?",
+      "back": "`/doc` adds a documentation comment; `/optimize` analyzes and improves the running time of selected code.",
+      "docs": {
+        "title": "GitHub Copilot Chat cheat sheet",
+        "url": "https://docs.github.com/en/copilot/reference/chat-cheat-sheet"
+      }
+    },
+    {
+      "id": "gh300-fc-040",
+      "domain": "d5",
+      "front": "What should a strong test-generation prompt ask for?",
+      "back": "A comprehensive suite covering edge cases, exception handling and data validation — be explicit about scope and scenarios.",
+      "docs": {
+        "title": "Writing tests with GitHub Copilot",
+        "url": "https://docs.github.com/en/copilot/tutorials/write-tests"
+      }
+    },
+    {
+      "id": "gh300-fc-041",
+      "domain": "d5",
+      "front": "Why review generated assertions carefully?",
+      "back": "Generated tests may not cover every scenario and can encode the current (possibly buggy) behaviour as \"expected\".",
+      "docs": {
+        "title": "Application card: GitHub Copilot inline suggestions",
+        "url": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions"
+      }
+    },
+    {
+      "id": "gh300-fc-042",
+      "domain": "d5",
+      "front": "Good first steps when modernizing legacy code with Copilot?",
+      "back": "Have Copilot explain the code, map data flow (`@workspace`), and draft a test plan before translating and generating tests.",
+      "docs": {
+        "title": "Translating code to a different programming language",
+        "url": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/translate-code"
+      }
+    },
+    {
+      "id": "gh300-fc-043",
+      "domain": "d5",
+      "front": "How can you generate code from natural language in the editor?",
+      "back": "Write a descriptive comment (e.g. \"find all images without alt text and give them a red border\") and accept the inline suggestion with Tab.",
+      "docs": {
+        "title": "Getting code suggestions in your IDE",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/get-ide-code-suggestions"
+      }
+    },
+    {
+      "id": "gh300-fc-044",
+      "domain": "d5",
+      "front": "Name Copilot Cookbook recipes for security and performance.",
+      "back": "*Finding existing vulnerabilities in code*, *Securing your repository*, *Managing dependency updates* and *Refactoring for performance optimization*.",
+      "docs": {
+        "title": "GitHub Copilot Cookbook",
+        "url": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook"
+      }
+    },
+    {
+      "id": "gh300-fc-045",
+      "domain": "d5",
+      "front": "How can Copilot help build a test project end to end?",
+      "back": "Use plan and agent modes to plan, scaffold and run tests, then fix failures; extend tests with ghost-text suggestions.",
+      "docs": {
+        "title": "Develop unit tests using GitHub Copilot tools (Learn)",
+        "url": "https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/"
+      }
+    },
+    {
+      "id": "gh300-fc-046",
+      "domain": "d5",
+      "front": "What are *next edit suggestions*?",
+      "back": "Inline suggestions that predict where your next edit is and what it should be; press Tab to jump to and accept them.",
+      "docs": {
+        "title": "Getting code suggestions in your IDE",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/get-ide-code-suggestions"
+      }
+    },
+    {
+      "id": "gh300-fc-047",
+      "domain": "d6",
+      "front": "Which plans support content exclusion?",
+      "back": "Copilot Business and Copilot Enterprise only.",
+      "docs": {
+        "title": "Content exclusion for GitHub Copilot",
+        "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion"
+      }
+    },
+    {
+      "id": "gh300-fc-048",
+      "domain": "d6",
+      "front": "Three effects of excluding a file?",
+      "back": "No inline suggestions in it; its content doesn't inform suggestions elsewhere or Chat responses; it isn't reviewed by Copilot code review.",
+      "docs": {
+        "title": "Content exclusion for GitHub Copilot",
+        "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion"
+      }
+    },
+    {
+      "id": "gh300-fc-049",
+      "domain": "d6",
+      "front": "Repo-level vs org-level exclusion — who is affected?",
+      "back": "Repo rules apply to any Copilot user working in that repository; org rules apply to users who receive a Copilot seat from that organization.",
+      "docs": {
+        "title": "Excluding content from GitHub Copilot",
+        "url": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot"
+      }
+    },
+    {
+      "id": "gh300-fc-050",
+      "domain": "d6",
+      "front": "Exclude every `.env` file everywhere at org level?",
+      "back": "Add `\"*\": [\"**/.env\"]` in the organization's content exclusion settings — `\"*\"` matches all repositories and paths outside Git.",
+      "docs": {
+        "title": "Excluding content from GitHub Copilot",
+        "url": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot"
+      }
+    },
+    {
+      "id": "gh300-fc-051",
+      "domain": "d6",
+      "front": "How long can exclusion changes take to reach an IDE, and how do you force it in VS Code?",
+      "back": "Up to 30 minutes. Run *Developer: Reload Window* from the Command Palette.",
+      "docs": {
+        "title": "Testing changes to content exclusions",
+        "url": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot#testing-changes-to-content-exclusions"
+      }
+    },
+    {
+      "id": "gh300-fc-052",
+      "domain": "d6",
+      "front": "Name limitations of content exclusion.",
+      "back": "Not a security boundary; IDE may pass semantic info (types, hovers); third-party MCP/clients may ignore it; agents may miss indirect access; no symlinks or remote filesystems.",
+      "docs": {
+        "title": "Content exclusion: limitations",
+        "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion#limitations-of-content-exclusion"
+      }
+    },
+    {
+      "id": "gh300-fc-053",
+      "domain": "d6",
+      "front": "What does *Block* for suggestions matching public code do?",
+      "back": "Copilot checks suggestions plus ~150 surrounding characters against public GitHub code; matches or near matches are not shown.",
+      "docs": {
+        "title": "Enabling or disabling suggestions matching public code",
+        "url": "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies#enabling-or-disabling-suggestions-matching-public-code"
+      }
+    },
+    {
+      "id": "gh300-fc-054",
+      "domain": "d6",
+      "front": "Where are code references logged in VS Code?",
+      "back": "*View → Output → GitHub Copilot Log (Code References)*: license (or unknown) and the URL of the matching file.",
+      "docs": {
+        "title": "Finding public code that matches Copilot suggestions",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/find-matching-code"
+      }
+    },
+    {
+      "id": "gh300-fc-055",
+      "domain": "d6",
+      "front": "Who owns Copilot output?",
+      "back": "GitHub does not claim ownership of your Input or Output; you must handle any third-party license obligations and validate the output.",
+      "docs": {
+        "title": "GitHub Terms of Service, Section J",
+        "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#j-ai-features-training-and-your-data"
+      }
+    },
+    {
+      "id": "gh300-fc-056",
+      "domain": "d6",
+      "front": "A file shows no suggestions and the Copilot icon has a diagonal line. Why?",
+      "back": "The file is excluded by content exclusion; hover the icon to see which settings applied the restriction.",
+      "docs": {
+        "title": "Troubleshooting common issues with GitHub Copilot",
+        "url": "https://docs.github.com/en/copilot/how-tos/troubleshoot-copilot/troubleshoot-common-issues"
+      }
+    }
+  ]
+}

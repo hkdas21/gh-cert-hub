@@ -1,0 +1,1944 @@
+{
+  "caseStudies": [
+    {
+      "id": "cs1",
+      "title": "Woodgrove Bank",
+      "sections": [
+        {
+          "heading": "Overview",
+          "body": "Woodgrove Bank is a regulated financial services company with 6,000 engineers. The bank is moving all source control and CI/CD from on-premises tools to GitHub Enterprise Cloud on GitHub.com, using an enterprise with managed users (Enterprise Managed Users). A central platform team administers the enterprise; the security operations center (SOC) monitors all activity."
+        },
+        {
+          "heading": "Existing environment",
+          "bullets": [
+            "Microsoft Entra ID is the only identity provider. Entra Conditional Access policies restrict sign-ins to managed devices and corporate network locations.",
+            "The enterprise contains three organizations: wgb-retail, wgb-markets, and wgb-platform.",
+            "The SOC uses Microsoft Sentinel, which ingests security data from Azure Event Hubs.",
+            "An on-premises Artifactory server is reachable only from the bank's Azure hub virtual network (VNet), which is connected to the data center through ExpressRoute.",
+            "Network rules for GitHub are currently maintained in two places: Entra Conditional Access and a draft GitHub IP allow list."
+          ]
+        },
+        {
+          "heading": "Requirements",
+          "bullets": [
+            "Entra Conditional Access policies must be evaluated when users access the enterprise on the web and when the API is called with user tokens.",
+            "Network location rules must be maintained only in Entra ID, not in a separate GitHub allow list.",
+            "All enterprise audit events and Git events must reach Sentinel through Azure Event Hubs with no data loss, including during a planned three-day Event Hubs maintenance window.",
+            "CI jobs must download packages from Artifactory privately, without opening inbound ports from the internet, and must run on GitHub-managed runner infrastructure.",
+            "External auditors from Litware must review two repositories in wgb-markets. They must not see internal repositories in any organization."
+          ]
+        },
+        {
+          "heading": "Problem statements",
+          "bullets": [
+            "The SOC worries that pausing ingestion during the Event Hubs maintenance window will create a gap in the audit trail.",
+            "A pilot that used standard GitHub-hosted runners could not reach Artifactory."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs2",
+      "title": "Tailspin Toys",
+      "sections": [
+        {
+          "heading": "Overview",
+          "body": "Tailspin Toys is a game studio group with three studios and about 1,800 developers. Many developers maintain open source game engine plugins on GitHub.com, so the company uses GitHub Enterprise Cloud with personal accounts. Console SDK code that is covered by platform NDAs is kept on a GitHub Enterprise Server instance in the company's data center."
+        },
+        {
+          "heading": "Existing environment",
+          "bullets": [
+            "SAML SSO is configured at the enterprise level with Microsoft Entra ID. SCIM is not configured.",
+            "Each studio has its own organization in the enterprise; teams in each organization are maintained by hand.",
+            "About 400 developers use both GitHub Enterprise Cloud and the GitHub Enterprise Server instance.",
+            "The enterprise uses usage-based billing for GitHub Enterprise licenses, GitHub Actions, and GitHub Copilot Business.",
+            "Studios run heavy GitHub Actions workloads on GitHub-hosted runners in private repositories."
+          ]
+        },
+        {
+          "heading": "Requirements",
+          "bullets": [
+            "Membership of organization teams must follow Entra ID group membership automatically.",
+            "Each developer who uses both platforms must consume only one GitHub Enterprise license.",
+            "Finance must see GitHub Actions and Copilot spending per studio, and each studio's Actions spending must stop at a monthly limit.",
+            "GitHub Support has asked for logs covering a GitHub Enterprise Server performance problem that started six days ago. The appliance can reach enterprise-bundles.github.com over HTTPS."
+          ]
+        },
+        {
+          "heading": "Problem statements",
+          "bullets": [
+            "Developers who left the company and were disabled in Entra ID still appear as members of the studio organizations.",
+            "After the GitHub Enterprise Server rollout, the consumed license count is higher than the number of developers."
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "gh100-x-001",
+      "domain": "d1",
+      "type": "single",
+      "stem": "Fabrikam's developers maintain popular open source libraries with their existing GitHub.com accounts and must keep doing so. Fabrikam needs every developer to authenticate through Microsoft Entra ID before accessing any of the company's organizations. You need to recommend an identity configuration. What should you recommend?",
+      "options": [
+        "An enterprise with managed users that uses SAML with Entra ID",
+        "An enterprise with managed users that uses OIDC with Entra ID",
+        "An enterprise with personal accounts and an IP allow list that contains Entra ID IP ranges",
+        "An enterprise with personal accounts and SAML SSO configured at the enterprise level"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "With personal accounts plus enterprise SAML, people keep using their own GitHub.com accounts (and can contribute to open source) but must also authenticate with the IdP to reach enterprise resources. Managed user accounts cannot contribute outside the enterprise, which breaks the open source requirement. An IP allow list restricts network locations; it doesn't add IdP authentication.",
+      "docs": [
+        {
+          "title": "Identity and access management fundamentals",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/identity-and-access-management-fundamentals"
+        },
+        {
+          "title": "Configuring SAML single sign-on for your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/using-saml-for-enterprise-iam/configuring-saml-single-sign-on-for-your-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-002",
+      "domain": "d1",
+      "type": "sequence",
+      "stem": "You are an enterprise owner of an enterprise with personal accounts. You need to configure SAML SSO for the enterprise. Which five actions should you perform in sequence? Move the appropriate actions to the answer area and arrange them in the correct order.",
+      "items": [
+        "In the enterprise settings, open Authentication security and select Require SAML authentication.",
+        "Enter the IdP Sign on URL and, optionally, the Issuer.",
+        "Paste the IdP public certificate and select the signature and digest methods used by the IdP.",
+        "Click Test SAML configuration and complete a successful SP-initiated sign-in.",
+        "Save the settings and download the enterprise SSO recovery codes."
+      ],
+      "distractors": [
+        "Configure SCIM provisioning on the enterprise account.",
+        "Enable team synchronization for each organization individually."
+      ],
+      "explanation": "After choosing Require SAML authentication, you provide the Sign on URL (and optional Issuer), the IdP certificate plus signature/digest methods, then the test — which uses SP-initiated authentication and must succeed before you can save. Save and keep the recovery codes for IdP outages. SCIM can't be configured on an enterprise account unless it uses managed users.",
+      "docs": [
+        {
+          "title": "Configuring SAML single sign-on for your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/using-saml-for-enterprise-iam/configuring-saml-single-sign-on-for-your-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-003",
+      "domain": "d1",
+      "type": "single",
+      "stem": "Your enterprise uses personal accounts with SAML SSO configured at the enterprise level. Auditors find that people removed from the IdP remain organization members. You must automatically remove organization membership when users are deprovisioned in the IdP. What should you do?",
+      "options": [
+        "Enable SCIM on the enterprise account.",
+        "Enable team synchronization for the enterprise.",
+        "Shorten the SAML session lifetime in the IdP.",
+        "Configure SAML SSO at the organization level instead and implement SCIM for each organization."
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "For enterprises with personal accounts, SCIM is not available at the enterprise level; to use SCIM provisioning you must configure SAML at the organization level and add SCIM there. Team synchronization manages team membership only and does not provision or deprovision. Without SCIM, expired sessions don't remove members and authorized tokens keep working.",
+      "docs": [
+        {
+          "title": "Configuring SAML single sign-on for your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/using-saml-for-enterprise-iam/configuring-saml-single-sign-on-for-your-enterprise"
+        },
+        {
+          "title": "About SCIM for organizations",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-saml-single-sign-on-for-your-organization/about-scim-for-organizations"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-004",
+      "domain": "d1",
+      "type": "match",
+      "stem": "Match each requirement to the least privileged organization-level role that meets it. Each role may be used once, more than once, or not at all.",
+      "targets": [
+        {
+          "text": "View security alerts and manage security feature settings across the organization, with read access to every repository",
+          "answer": "Security manager"
+        },
+        {
+          "text": "Manage the settings of GitHub App registrations owned by the organization",
+          "answer": "GitHub App manager"
+        },
+        {
+          "text": "Block non-member contributors, set interaction limits, and hide comments in public repositories",
+          "answer": "Moderator"
+        },
+        {
+          "text": "Manage payment information and other billing settings",
+          "answer": "Billing manager"
+        }
+      ],
+      "values": [
+        "GitHub App manager",
+        "Security manager",
+        "Billing manager",
+        "Moderator",
+        "Organization owner",
+        "Outside collaborator"
+      ],
+      "explanation": "Each predefined role targets one duty: security managers handle alerts and security settings plus read access everywhere; GitHub App managers edit app registrations (but can't install apps); moderators handle community moderation; billing managers handle billing. Organization owner would also work but grants complete administrative access, so it is not least privilege.",
+      "docs": [
+        {
+          "title": "Roles in an organization",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-005",
+      "domain": "d1",
+      "type": "yesno",
+      "stem": "Your enterprise uses Enterprise Managed Users. You add a managed user as a repository collaborator on a repository in an organization where the user is not a member. For each statement, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "The repository collaborator must be a managed user account provisioned from your IdP.",
+          "answer": true
+        },
+        {
+          "text": "The organization can enforce two-factor authentication for the repository collaborator.",
+          "answer": false
+        },
+        {
+          "text": "The repository collaborator is subject to the organization's IP allow list.",
+          "answer": false
+        },
+        {
+          "text": "The repository collaborator is subject to the enterprise IP allow list and the IdP's conditional access policy.",
+          "answer": true
+        }
+      ],
+      "explanation": "In EMU enterprises outside collaborators are called repository collaborators and must be enterprise managed users. 2FA can't be enforced because it isn't available with EMU (authentication happens at the IdP). They follow the enterprise IP allow list and IdP CAP, but not an organization-level IP allow list.",
+      "docs": [
+        {
+          "title": "Roles in an organization",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-006",
+      "domain": "d1",
+      "type": "single",
+      "stem": "Your enterprise uses Enterprise Managed Users. A vendor's engineers need access to a few repositories. When added to an organization, they must not automatically see internal repositories from other organizations in the enterprise. What should you do?",
+      "options": [
+        "Add them as outside collaborators with personal GitHub.com accounts.",
+        "Create a custom enterprise role that removes internal repository access.",
+        "Assign them the guest collaborator role through the IdP.",
+        "Provision them as regular members and make them unaffiliated users."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Guest collaborators are provisioned by the IdP and can be added to organizations or repositories, but they cannot access internal repositories except in organizations where they are members. A regular user added to one organization can access all internal repositories in the enterprise. Unaffiliated users cannot access private or internal repositories at all, and personal accounts cannot collaborate in an EMU enterprise.",
+      "docs": [
+        {
+          "title": "Abilities of roles in an enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-accounts-and-repositories/managing-roles-in-your-enterprise/abilities-of-roles"
+        },
+        {
+          "title": "Abilities and restrictions of managed user accounts",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/understanding-iam-for-enterprises/abilities-and-restrictions-of-managed-user-accounts"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-007",
+      "domain": "d1",
+      "type": "multiple",
+      "stem": "You plan to replace several duplicated organization teams with enterprise teams. Which two capabilities do enterprise teams support? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Being named as owners in a CODEOWNERS file",
+        "Receiving bypass access on rulesets",
+        "Receiving Copilot Business licenses directly from the enterprise",
+        "Being nested under another enterprise team",
+        "Having designated team maintainers"
+      ],
+      "answer": [
+        1,
+        2
+      ],
+      "explanation": "Enterprise teams can receive Copilot Business licenses, enterprise roles, organization assignments, ruleset bypass access, and be mentioned or requested for review. They currently don't support nesting, CODEOWNER status, secret visibility, team maintainers, or project boards — keep organization teams for those needs.",
+      "docs": [
+        {
+          "title": "Teams in an enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-fundamentals/teams-in-an-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-008",
+      "domain": "d1",
+      "type": "single",
+      "stem": "Your security engineers need every permission of the Maintain role plus the ability to delete code scanning alerts, but only in 30 specific repositories. The solution must follow least privilege. What should you do?",
+      "options": [
+        "Create a custom organization role with the code scanning permission.",
+        "Assign the security manager role to the security engineers team.",
+        "Create a custom repository role that inherits Maintain and adds Delete code scanning alerts, then assign it on the 30 repositories.",
+        "Assign the Admin role on the 30 repositories."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Custom repository roles inherit a base role and add individual permissions, scoped to the repositories where you assign them. Custom organization roles apply to all current and future repositories, and the security manager role spans the whole organization — both exceed the scope. Admin grants destructive settings the engineers don't need.",
+      "docs": [
+        {
+          "title": "About custom repository roles",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/about-custom-repository-roles"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-009",
+      "domain": "d1",
+      "type": "single",
+      "stem": "An organization enforces SAML SSO. A developer's script uses a personal access token (classic) with the repo scope and receives errors when accessing the organization's private repositories, although the same token works for the developer's personal repositories. What should the developer do?",
+      "options": [
+        "Add the admin:org scope to the token.",
+        "Ask an enterprise owner to add the developer's IP address to the IdP allow list.",
+        "Ask an organization owner to approve the token in the pending requests list.",
+        "Authorize the token for use with the organization's SAML single sign-on."
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "With SAML SSO, API and Git access to an organization's protected resources requires a token or SSH key that the member has authorized for that organization. Approval requests apply only to fine-grained tokens, and a token can never exceed the owner's own access, so adding scopes doesn't help.",
+      "docs": [
+        {
+          "title": "Configuring SAML single sign-on for your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/using-saml-for-enterprise-iam/configuring-saml-single-sign-on-for-your-enterprise"
+        },
+        {
+          "title": "Managing your personal access tokens",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-010",
+      "domain": "d1",
+      "type": "dropdown",
+      "stem": "An enterprise team named **Platform SRE** is assigned to the octo-org organization. In a pull request in an octo-org repository, you want to request a review from that team. Complete the mention.",
+      "exhibit": {
+        "lang": "text",
+        "code": "@[[1]]/[[2]]platform-sre"
+      },
+      "blanks": [
+        {
+          "options": [
+            "enterprises",
+            "octo-org",
+            "ent"
+          ],
+          "answer": 1
+        },
+        {
+          "options": [
+            "enterprise/",
+            "ent:",
+            "team:"
+          ],
+          "answer": 1
+        }
+      ],
+      "explanation": "GitHub builds an enterprise team's slug from its name and adds the ent: prefix (ent:platform-sre). From an organization the team is assigned to, mention it as @ORG/ent:TEAM-SLUG, for example @octo-org/ent:platform-sre.",
+      "docs": [
+        {
+          "title": "Teams in an enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-fundamentals/teams-in-an-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-011",
+      "domain": "d1",
+      "type": "single",
+      "stem": "Internal auditors must review the organization audit log every quarter. They must not receive organization owner permissions or repository write access. What should you do?",
+      "options": [
+        "Assign the auditors the security manager role.",
+        "Add the auditors as billing managers.",
+        "Create a custom organization role with the View organization audit log permission and assign it to the auditors team.",
+        "Set the organization base permission to Read."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Only owners can open the organization audit log by default, but custom organization roles let you grant subsets of administration such as View organization audit log without full owner access. Security manager is about security alerts and settings, and base permissions or billing roles don't expose the audit log.",
+      "docs": [
+        {
+          "title": "Roles in an organization",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization"
+        },
+        {
+          "title": "Reviewing the audit log for your organization",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-012",
+      "domain": "d2",
+      "type": "single",
+      "stem": "Your administrators are deciding which issues to escalate to GitHub Support. Which issue should the administrators resolve themselves by using cloud provider resources rather than opening a GitHub Support ticket?",
+      "options": [
+        "A suspected compromise of an enterprise owner's account",
+        "Repeated 500 errors on a GitHub Enterprise Server instance that runs a supported release",
+        "Needing GitHub to temporarily access a private repository to troubleshoot repository corruption",
+        "Designing Azure virtual network and network security group rules for the subnet used by GitHub-hosted runners"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Cloud provider configurations such as virtual network setup, custom firewalls, or proxy rules are listed as outside GitHub Support's scope. Security incidents (handled in writing), errors on supported GHES releases, and repository problems that need temporary, owner-approved access are in scope.",
+      "docs": [
+        {
+          "title": "About GitHub Support",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/support/learning-about-github-support/about-github-support"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-013",
+      "domain": "d2",
+      "type": "single",
+      "stem": "To resolve your ticket, GitHub Support requests temporary access to one of your private repositories. Which statement describes what happens?",
+      "options": [
+        "The repository is temporarily made internal so that Support staff can read it.",
+        "Support gains read access immediately and notifies the repository owner afterwards.",
+        "An enterprise owner must add a Support engineer as an outside collaborator.",
+        "The repository owner must accept the request; if accepted, Support can access the repository for up to five days, and all access generates audit log events."
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "The owner receives an email to accept or decline (the request expires after 20 days). If accepted, Support has access for five days, unlocking the repository for up to two hours at a time; all staff access is audited and the repository's visibility never changes. Support never accesses private repositories without explicit consent.",
+      "docs": [
+        {
+          "title": "About GitHub Support",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/support/learning-about-github-support/about-github-support"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-014",
+      "domain": "d2",
+      "type": "match",
+      "stem": "Match each customer requirement to the GitHub Enterprise deployment option that meets it. Each option may be used once, more than once, or not at all.",
+      "targets": [
+        {
+          "text": "Store code and data in the EU on a managed cloud service, with accounts controlled by the company's IdP",
+          "answer": "GitHub Enterprise Cloud with data residency (GHE.com)"
+        },
+        {
+          "text": "Let developers keep using their own GitHub.com accounts, including for open source contributions",
+          "answer": "GitHub Enterprise Cloud with personal accounts"
+        },
+        {
+          "text": "Host the platform in the company's own data center and manage upgrades yourself",
+          "answer": "GitHub Enterprise Server"
+        },
+        {
+          "text": "Provision isolated accounts from the IdP on GitHub.com, with no contributions outside the enterprise",
+          "answer": "GitHub Enterprise Cloud with Enterprise Managed Users"
+        }
+      ],
+      "values": [
+        "GitHub Enterprise Cloud with Enterprise Managed Users",
+        "GitHub Enterprise Cloud with data residency (GHE.com)",
+        "GitHub Team",
+        "GitHub Enterprise Server",
+        "GitHub Enterprise Cloud with personal accounts"
+      ],
+      "explanation": "GHE.com lets you choose the region (EU, Australia, US, Japan) and always uses managed users. Personal-account enterprises keep users' own accounts. GHES is self-hosted in your data center or a supported cloud. EMU on GitHub.com isolates IdP-provisioned accounts from the public community. GitHub Team has no enterprise account.",
+      "docs": [
+        {
+          "title": "About GitHub Enterprise Cloud with data residency",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/about-github-enterprise-cloud-with-data-residency"
+        },
+        {
+          "title": "Combined GitHub Enterprise cloud and server use",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/enterprise-billing/combined-enterprise-use"
+        },
+        {
+          "title": "About Enterprise Managed Users",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/enterprise-managed-users"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-015",
+      "domain": "d2",
+      "type": "single",
+      "stem": "A developer is a member of three organizations in your GitHub Enterprise Cloud enterprise and also uses two GitHub Enterprise Server instances. License usage is synchronized between the environments, and the developer's accounts use the same email address. How many GitHub Enterprise licenses does the developer consume?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "5"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "GitHub Enterprise uses unique-user licensing: each person consumes one license regardless of how many organizations or GHES instances they use. After license usage is synced, GitHub deduplicates users by the email addresses on their accounts.",
+      "docs": [
+        {
+          "title": "Combined GitHub Enterprise cloud and server use",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/enterprise-billing/combined-enterprise-use"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-016",
+      "domain": "d2",
+      "type": "single",
+      "stem": "Your enterprise pays for GitHub Enterprise with usage-based (metered) billing and you are deploying a new GitHub Enterprise Server instance. How is the GitHub Enterprise Server license handled?",
+      "options": [
+        "No license file is needed because GitHub Connect licenses the instance automatically.",
+        "You generate a Server license whose seat count is based on the consumed Cloud licenses at generation time; it is valid for one year.",
+        "GitHub Sales issues a Server license that covers all purchased users for the length of the volume agreement.",
+        "You purchase Server seats separately; Cloud users do not receive a Server use right."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Usage-based licensing is cloud-first: users are assigned on GitHub Enterprise Cloud and receive a Server use right; administrators generate a Server license sized to consumed Cloud licenses at that time, valid for 12 months (GHES 3.13+ with GitHub Connect). A license covering all purchased users for the agreement term describes the volume (unified) model instead.",
+      "docs": [
+        {
+          "title": "Combined GitHub Enterprise cloud and server use",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/enterprise-billing/combined-enterprise-use"
+        },
+        {
+          "title": "Usage-based billing for enterprise licenses",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/enterprise-billing/usage-based-licenses"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-017",
+      "domain": "d2",
+      "type": "yesno",
+      "stem": "You are preparing data for GitHub Support from a GitHub Enterprise Server deployment. For each statement, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "A support bundle includes logs from the past two days by default.",
+          "answer": true
+        },
+        {
+          "text": "You can download an extended support bundle from the Management Console.",
+          "answer": false
+        },
+        {
+          "text": "For a cluster or geo-replication configuration, you should use ghe-cluster-support-bundle.",
+          "answer": true
+        },
+        {
+          "text": "A diagnostic file is a plaintext file that includes license information and network settings.",
+          "answer": true
+        }
+      ],
+      "explanation": "Standard bundles cover two days; extended bundles (eight days) require SSH and the -x flag. Clustered and geo-replicated deployments use ghe-cluster-support-bundle. The diagnostics file is plaintext and summarizes settings such as license details, versions, network settings, and authentication method.",
+      "docs": [
+        {
+          "title": "Providing data to GitHub Support (GitHub Enterprise Server)",
+          "url": "https://docs.github.com/en/enterprise-server@latest/support/contacting-github-support/providing-data-to-github-support"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-018",
+      "domain": "d2",
+      "type": "single",
+      "stem": "You are standardizing code review across all repositories in an organization. On each default branch, changes must arrive through pull requests, code owners must approve changes to files they own, and the final push must be approved by someone other than the person who pushed it. The solution must minimize administrative effort. What should you do?",
+      "options": [
+        "Create branch protection rules in each repository that require one approving review.",
+        "Add a CODEOWNERS file to each repository.",
+        "Create an organization ruleset that targets the default branch of all repositories and requires a pull request with code owner review and approval of the most recent reviewable push.",
+        "Create a ruleset that requires status checks to pass before merging."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "One organization ruleset can target many repositories and enforce 'Require a pull request before merging' with code owner reviews and approval by someone other than the last pusher. Per-repository branch protection works but doesn't minimize effort, and a CODEOWNERS file alone only assigns reviewers — it doesn't require their approval.",
+      "docs": [
+        {
+          "title": "Available rules for rulesets",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets"
+        },
+        {
+          "title": "About rulesets",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-019",
+      "domain": "d2",
+      "type": "multiple",
+      "stem": "You are building an organization-wide ruleset for release branches. Which two rules are NOT available in rulesets created at the organization level and must be configured in repository-level rulesets? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Require linear history",
+        "Require signed commits",
+        "Require deployments to succeed before merging",
+        "Require merge queue",
+        "Block force pushes"
+      ],
+      "answer": [
+        2,
+        3
+      ],
+      "explanation": "Merge queue and required deployments depend on repository-specific configuration, so they are only available at repository level. Signed commits, linear history, and blocking force pushes can be enforced from organization rulesets.",
+      "docs": [
+        {
+          "title": "Available rules for rulesets",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-020",
+      "domain": "d3",
+      "type": "single",
+      "stem": "You set the enterprise policy for personal access tokens (classic) to **Restrict access via personal access tokens (classic)**. Which statement describes the result?",
+      "options": [
+        "Each organization can choose to re-allow classic tokens for its own resources.",
+        "Classic tokens must now be approved by an organization owner before use.",
+        "Classic tokens cannot access the enterprise's organizations, but they can still access public resources, and organizations cannot override the setting.",
+        "Classic tokens are revoked immediately for all enterprise members."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The restrict option blocks classic tokens from organizations owned by the enterprise and organizations can't override it; public resources remain accessible regardless of policy, and SSH keys created by those tokens keep working. Tokens are not revoked, and the approval flow exists only for fine-grained tokens. 'Allow organizations to configure access requirements' is the default that leaves the choice to organizations.",
+      "docs": [
+        {
+          "title": "Enforcing policies for personal access tokens in your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-personal-access-tokens-in-your-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-021",
+      "domain": "d3",
+      "type": "single",
+      "stem": "Your enterprise uses Enterprise Managed Users. The SCIM provisioning integration authenticates with a personal access token (classic) owned by the setup user, an enterprise administrator. You plan to set a 90-day maximum lifetime for classic tokens. You must avoid interrupting provisioning. What should you do when you set the policy?",
+      "options": [
+        "Set the policy only for fine-grained tokens.",
+        "Select Exempt administrators.",
+        "Restrict access via personal access tokens (classic).",
+        "Configure an approval policy for classic tokens."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "GitHub recommends exempting administrators from the maximum lifetime policy if you use SCIM for provisioning or have automation not yet migrated to GitHub Apps; with EMU you are otherwise asked to accept the risk of service interruption. Classic tokens can't be put through approval, and restricting classic tokens would break the integration outright.",
+      "docs": [
+        {
+          "title": "Enforcing policies for personal access tokens in your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-personal-access-tokens-in-your-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-022",
+      "domain": "d3",
+      "type": "match",
+      "stem": "Match each scenario to the most appropriate credential. Each credential may be used once, more than once, or not at all.",
+      "targets": [
+        {
+          "text": "A long-lived integration that acts across many repositories independently of any user and must keep working when its creator leaves",
+          "answer": "GitHub App"
+        },
+        {
+          "text": "A short-lived script that reads the contents of two repositories in one organization on behalf of a member",
+          "answer": "Fine-grained personal access token"
+        },
+        {
+          "text": "An outside collaborator automating API access to the organization repository they collaborate on",
+          "answer": "Personal access token (classic)"
+        },
+        {
+          "text": "A workflow step that calls the API for the repository in which the workflow runs",
+          "answer": "GITHUB_TOKEN"
+        }
+      ],
+      "values": [
+        "Deploy key",
+        "Fine-grained personal access token",
+        "GITHUB_TOKEN",
+        "Personal access token (classic)",
+        "GitHub App"
+      ],
+      "explanation": "GitHub Apps are recommended for long-lived integrations: they aren't tied to a user, don't consume a license, and stay installed when people leave. Fine-grained tokens suit scoped, short-lived scripts. Outside collaborators can only use classic tokens for repositories they collaborate on. Inside workflows, prefer the built-in GITHUB_TOKEN.",
+      "docs": [
+        {
+          "title": "Deciding when to build a GitHub App",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/apps/creating-github-apps/about-creating-github-apps/deciding-when-to-build-a-github-app"
+        },
+        {
+          "title": "Managing your personal access tokens",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-023",
+      "domain": "d3",
+      "type": "single",
+      "stem": "A SIEM connector polls the enterprise audit log REST API endpoint and receives rate limit errors after about 1,750 calls per hour, well below the token's 5,000 requests per hour. You need reliable, near-real-time delivery of audit events to the SIEM. What should you do?",
+      "options": [
+        "Run several copies of the connector from the same IP address with the same token.",
+        "Configure audit log streaming to the SIEM's supported destination.",
+        "Use the GraphQL API to retrieve Git events.",
+        "Switch the connector to an OAuth app owned by the organization."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The enterprise audit log API endpoint has its own limit of 1,750 queries per hour per user and IP address, so polling harder or with parallel copies won't help. Streaming pushes audit and Git events continuously to destinations such as Splunk, Azure Event Hubs, or S3. GraphQL cannot return Git events.",
+      "docs": [
+        {
+          "title": "Rate limits for the REST API",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/rest/using-the-rest-api/rate-limits-for-the-rest-api"
+        },
+        {
+          "title": "Streaming the audit log for your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-024",
+      "domain": "d3",
+      "type": "multiple",
+      "stem": "A team proposes building a new integration as an OAuth app. You recommend a GitHub App instead. Which two advantages of GitHub Apps support your recommendation? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "The installer chooses which repositories the app can access.",
+        "The app's user tokens never expire, so there is no rotation overhead.",
+        "Webhooks must be configured individually on each repository.",
+        "The app uses short-lived tokens, which limits damage if a token leaks.",
+        "The app can act only on behalf of a signed-in user."
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explanation": "GitHub Apps use fine-grained permissions, let the installer select repositories, and issue short-lived tokens. They can act on behalf of a user or independently, and they have centralized webhooks. OAuth app tokens don't expire until revoked and can reach every repository the authorizing user can access.",
+      "docs": [
+        {
+          "title": "Deciding when to build a GitHub App",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/apps/creating-github-apps/about-creating-github-apps/deciding-when-to-build-a-github-app"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-025",
+      "domain": "d3",
+      "type": "single",
+      "stem": "Repository administrators in your organization have installed several GitHub Apps on their repositories without review. Going forward, only organization owners may install GitHub Apps, and repository administrators must use the request flow. What should you do?",
+      "options": [
+        "Remove the GitHub App manager role from all members.",
+        "Restrict personal access tokens (classic) at the enterprise level.",
+        "Enable OAuth app access restrictions.",
+        "In Member privileges, clear Allow repository admins to install GitHub Apps for their repositories."
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "By default, repository admins can install GitHub Apps that don't request organization or repository administration permissions. Clearing that Member privileges setting restricts installation to organization owners, and admins must request installations. OAuth app access restrictions apply only to OAuth apps, and the GitHub App manager role manages app registrations, not installations.",
+      "docs": [
+        {
+          "title": "Limiting OAuth app and GitHub App access requests and installations",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-programmatic-access-to-your-organization/limiting-oauth-app-and-github-app-access-requests-and-installations"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-026",
+      "domain": "d3",
+      "type": "single",
+      "stem": "After you enable the enterprise IP allow list, workflow jobs that run on standard GitHub-hosted runners fail when they call the GitHub API with GITHUB_TOKEN. You need these workflows to keep working while the allow list stays enabled. What should you do?",
+      "options": [
+        "Add 0.0.0.0/0 to the allow list for the Actions service.",
+        "Enable IP allow list configuration for installed GitHub Apps.",
+        "Run the jobs on GitHub-hosted larger runners with static IP address ranges (or self-hosted runners) and add those ranges to the IP allow list.",
+        "Exclude the GITHUB_TOKEN from IP allow list enforcement."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The allow list applies to GitHub App tokens including GITHUB_TOKEN. To use Actions with an IP allow list, run on self-hosted runners or larger runners with static IP ranges and allow those ranges. There's no per-token exemption, a range covering the whole address space can't be added, and inheriting app IP ranges covers app installations, not runners.",
+      "docs": [
+        {
+          "title": "Restricting network traffic to your enterprise with an IP allow list",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/configuring-settings/hardening-security-for-your-enterprise/restricting-network-traffic-to-your-enterprise-with-an-ip-allow-list"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-027",
+      "domain": "d3",
+      "type": "yesno",
+      "stem": "You are configuring the GitHub IP allow list for your enterprise. For each statement, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "The allow list also applies to enterprise owners and organization owners.",
+          "answer": true
+        },
+        {
+          "text": "The allow list blocks anonymous access to public repositories.",
+          "answer": false
+        },
+        {
+          "text": "You must add your current IP address, or a range that contains it, before you enable the list.",
+          "answer": true
+        },
+        {
+          "text": "Organization owners can delete entries that are inherited from the enterprise allow list.",
+          "answer": false
+        }
+      ],
+      "explanation": "The list applies to users with any role. Anonymous access to public resources isn't restricted. You must add your current IP before enabling the list to avoid locking yourself out. Enterprise entries flow down to organizations; organization owners can add their own entries but cannot manage inherited ones.",
+      "docs": [
+        {
+          "title": "Restricting network traffic to your enterprise with an IP allow list",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/configuring-settings/hardening-security-for-your-enterprise/restricting-network-traffic-to-your-enterprise-with-an-ip-allow-list"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-028",
+      "domain": "d3",
+      "type": "sequence",
+      "stem": "You need to enable secret scanning push protection across many repositories in an organization, and only the security team may bypass blocked pushes. Which five actions should you perform in sequence?",
+      "items": [
+        "In organization settings, open Advanced Security > Configurations and create a new custom configuration.",
+        "Enable Secret Protection in the configuration.",
+        "Set Push protection to Enabled.",
+        "Under Bypass privileges, select Specific actors and add the security team.",
+        "Save the configuration and apply it to the target repositories."
+      ],
+      "distractors": [
+        "Enable Dependabot security updates for each repository.",
+        "Add the security team to the IP allow list."
+      ],
+      "explanation": "Security configurations group enablement settings so you can apply them at scale. Push protection requires Secret Protection; setting bypass privileges to specific actors enables delegated bypass, so everyone else must request approval. A configuration does nothing until you apply it to repositories (or set it as the default for new ones).",
+      "docs": [
+        {
+          "title": "Creating a custom security configuration",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/code-security/how-tos/secure-at-scale/configure-organization-security/establish-complete-coverage/create-custom-configuration"
+        },
+        {
+          "title": "Push protection",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/code-security/concepts/secret-security/push-protection"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-029",
+      "domain": "d3",
+      "type": "single",
+      "stem": "You applied a custom security configuration that enables secret scanning and push protection. Repository administrators keep disabling push protection on their repositories. You must prevent this without removing their admin role. What should you do?",
+      "options": [
+        "Assign the security manager role to the repository administrators.",
+        "Edit the configuration policy and set it to Enforce.",
+        "Set the configuration as the default for newly created repositories.",
+        "Create a push ruleset that restricts file extensions."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Enforce configuration blocks repository owners from changing features that the configuration enables or disables (features left unset are not enforced). Making it the default only affects new repositories, and push rulesets block file paths/extensions/sizes rather than controlling secret scanning settings.",
+      "docs": [
+        {
+          "title": "Creating a custom security configuration",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/code-security/how-tos/secure-at-scale/configure-organization-security/establish-complete-coverage/create-custom-configuration"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-030",
+      "domain": "d3",
+      "type": "single",
+      "stem": "You are creating a security configuration that turns on CodeQL default setup across an organization. Some repositories already run advanced setup workflows with custom queries that must keep running. Which code scanning setting should you choose?",
+      "options": [
+        "Disabled",
+        "Enabled with advanced setup allowed",
+        "Enabled",
+        "Not set"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "'Enabled with advanced setup allowed' enables default setup only where CodeQL analysis is not already actively running, so existing advanced setups are untouched. Switching a repository to default setup otherwise disables its existing CodeQL workflow and blocks CodeQL analysis uploads through the API.",
+      "docs": [
+        {
+          "title": "Creating a custom security configuration",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/code-security/how-tos/secure-at-scale/configure-organization-security/establish-complete-coverage/create-custom-configuration"
+        },
+        {
+          "title": "Configuring default setup for code scanning",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-031",
+      "domain": "d3",
+      "type": "single",
+      "stem": "A security researcher privately reports a vulnerability in one of your public repositories. Maintainers must discuss and fix it privately, then disclose it publicly with a CVE so that downstream users get Dependabot alerts. What should you do?",
+      "options": [
+        "Dismiss the related Dependabot alert and add a SECURITY.md file.",
+        "Open a public issue labeled security and link the fix pull request.",
+        "Create a push ruleset that blocks the vulnerable file path.",
+        "Create a draft repository security advisory, fix the issue in a temporary private fork, request a CVE, and publish the advisory."
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Repository security advisories let maintainers of public repositories discuss privately, collaborate in a temporary private fork, request a CVE (GitHub is a CNA), and publish. Published advisories are reviewed into the GitHub Advisory Database and can trigger Dependabot alerts for affected repositories. A public issue would disclose the vulnerability before a fix exists.",
+      "docs": [
+        {
+          "title": "Repository security advisories",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/code-security/concepts/vulnerability-reporting-and-management/repository-security-advisories"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-032",
+      "domain": "d3",
+      "type": "yesno",
+      "stem": "For each statement about Dependabot, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "Dependabot security updates require the dependency graph and Dependabot alerts to be enabled.",
+          "answer": true
+        },
+        {
+          "text": "A Dependabot security update raises a pull request that upgrades the dependency to its latest available version.",
+          "answer": false
+        },
+        {
+          "text": "Dependabot version updates are configured in a dependabot.yml file.",
+          "answer": true
+        },
+        {
+          "text": "Settings in dependabot.yml change which Dependabot alerts are raised for a repository.",
+          "answer": false
+        }
+      ],
+      "explanation": "Security updates build on the dependency graph and alerts and upgrade to the minimum version that includes the patch, not the latest. Version updates (keeping dependencies current) are configured in dependabot.yml. That file doesn't influence which alerts are raised; alerts are only closed when related security update pull requests are merged.",
+      "docs": [
+        {
+          "title": "Dependabot security updates",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/code-security/concepts/supply-chain-security/dependabot-security-updates"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-033",
+      "domain": "d3",
+      "type": "dragcode",
+      "stem": "You need to find every team created by the user **mona** during March 2026 in the organization audit log. Complete the search query by dragging the correct values to the blanks.",
+      "exhibit": {
+        "lang": "text",
+        "code": "action:[[1]] actor:[[2]] created:[[3]]"
+      },
+      "values": [
+        "team:create",
+        "team.create",
+        "2026-03-01..2026-03-31",
+        "@mona",
+        "mona",
+        "2026-03-01-2026-03-31"
+      ],
+      "blanks": [
+        "team.create",
+        "mona",
+        "2026-03-01..2026-03-31"
+      ],
+      "explanation": "Audit log actions are named category.operation (team.create). The actor qualifier takes the GitHub username without @, and created accepts ISO 8601 dates with .. for a range.",
+      "docs": [
+        {
+          "title": "Reviewing the audit log for your organization",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-034",
+      "domain": "d3",
+      "type": "yesno",
+      "stem": "You plan to add an SSH certificate authority (CA) to your enterprise with personal accounts and require SSH certificates. For each statement, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "The same CA can also be uploaded to another organization or enterprise account on GitHub.",
+          "answer": false
+        },
+        {
+          "text": "When SSH certificates are required, members cannot access the organizations' repositories over HTTPS.",
+          "answer": true
+        },
+        {
+          "text": "The SSH certificate requirement also applies to deploy keys and GitHub Actions.",
+          "answer": false
+        },
+        {
+          "text": "Members can use the certificates to access their personally owned repositories.",
+          "answer": false
+        }
+      ],
+      "explanation": "Each CA can be uploaded to only one account. Requiring certificates blocks HTTPS and unsigned SSH keys for the organizations' repositories, but not authorized GitHub Apps, deploy keys, Actions, or Codespaces. Access to user-owned repositories with a certificate is possible only for enterprises with managed users.",
+      "docs": [
+        {
+          "title": "Enforcing policies for security settings in your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-security-settings-in-your-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-035",
+      "domain": "d3",
+      "type": "single",
+      "stem": "Enterprise owners enable the policy that requires two-factor authentication and **Only allow secure two-factor methods** for all organizations. Which member will be prevented from accessing organization resources?",
+      "options": [
+        "A member who uses an authenticator app only",
+        "A member who uses a passkey only",
+        "A member who uses a hardware security key and GitHub Mobile",
+        "A member who uses an authenticator app and also has SMS configured as a backup method"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Secure methods are passkeys, security keys, authenticator apps, and GitHub Mobile. Users without a secure method, or who have any insecure method such as SMS configured, are blocked — so the member must remove SMS. Note that this policy isn't available for enterprises with managed users, which authenticate through the IdP.",
+      "docs": [
+        {
+          "title": "Enforcing policies for security settings in your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-security-settings-in-your-enterprise"
+        },
+        {
+          "title": "Requiring two-factor authentication in your organization",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-036",
+      "domain": "d3",
+      "type": "single",
+      "stem": "Your security response plan requires you to track every time a contributor bypasses push protection in a repository with default bypass settings. What does GitHub record when a bypass occurs?",
+      "options": [
+        "Nothing, unless delegated bypass is configured",
+        "Only an entry in the dormant users report",
+        "An alert in the Security and quality tab for the repository, organization, and enterprise; an audit log event; and an email to owners, security managers, and admins who watch the repository",
+        "Only a comment on the commit that contains the secret"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Every bypass creates an alert (open or closed depending on the reason), adds a bypass event to the audit log, and emails relevant owners, security managers, and watching admins. Delegated bypass adds an approval step but isn't needed for bypasses to be recorded.",
+      "docs": [
+        {
+          "title": "Push protection",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/code-security/concepts/secret-security/push-protection"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-037",
+      "domain": "d4",
+      "type": "single",
+      "stem": "After a supply-chain incident, your enterprise requires that every action used in workflows is referenced by an immutable commit. Reusable workflows may still be referenced by tag. You need to enforce this across all organizations. What should you do?",
+      "options": [
+        "Add a CODEOWNERS entry for .github/workflows in every repository.",
+        "Select Allow enterprise actions and reusable workflows.",
+        "Enable the Require actions to be pinned to a full-length commit SHA policy in the enterprise Actions policies.",
+        "Disable GitHub Actions for all organizations until each workflow is reviewed."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The SHA pinning policy requires all actions — including enterprise and GitHub-authored ones — to be pinned to a full-length commit SHA, while reusable workflows can still use tags. Restricting to enterprise actions controls where actions come from, not how they're referenced, and it blocks actions/checkout.",
+      "docs": [
+        {
+          "title": "Enforcing policies for GitHub Actions in your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-038",
+      "domain": "d4",
+      "type": "dropdown",
+      "stem": "You selected **Allow enterprise, and select non-enterprise, actions and reusable workflows**. You must allow every action and reusable workflow from the octo-org organization except the deprecated octo-org/legacy-deploy action. Complete the allow list.",
+      "exhibit": {
+        "lang": "text",
+        "code": "octo-org/[[1]], [[2]]octo-org/legacy-deploy@*"
+      },
+      "blanks": [
+        {
+          "options": [
+            "*",
+            "@*",
+            "**"
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "-",
+            "~",
+            "!"
+          ],
+          "answer": 2
+        }
+      ],
+      "explanation": "Use OWNER/* to allow everything from an organization and prefix a pattern with ! to block it, for example space-org/*, !space-org/action@*. Patterns are comma-separated, and by default only listed actions and reusable workflows are allowed.",
+      "docs": [
+        {
+          "title": "Enforcing policies for GitHub Actions in your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-039",
+      "domain": "d4",
+      "type": "single",
+      "stem": "Security is concerned that repository admins register self-hosted runners on their own machines. Workflows must still be able to use the runners that the platform team registers at the enterprise and organization levels. What should you do?",
+      "options": [
+        "Disable standard GitHub-hosted runners for all organizations.",
+        "In the enterprise Actions policies Runners section, disable repository-level self-hosted runners for all organizations.",
+        "Remove the default runner group from every organization.",
+        "Require approval for fork pull request workflows from outside collaborators."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Disabling repository-level self-hosted runners prevents runners from being created at the repository level, while workflows can still use enterprise- and organization-level runners. Disabling standard hosted runners solves a different problem (forcing runner groups), and fork approval settings don't control runner registration.",
+      "docs": [
+        {
+          "title": "Enforcing policies for GitHub Actions in your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-040",
+      "domain": "d4",
+      "type": "dragcode",
+      "stem": "An organization and the enterprise both have a runner group named **linux-build**, so workflows that reference it fail. Jobs must use the enterprise group and runners with the self-hosted and linux labels. Complete the job definition by dragging the correct values to the blanks.",
+      "exhibit": {
+        "lang": "yaml",
+        "code": "jobs:\n  build:\n    runs-on:\n      [[1]]: [[2]]/linux-build\n      [[3]]: [ self-hosted, linux ]"
+      },
+      "values": [
+        "labels",
+        "ent",
+        "tags",
+        "org",
+        "runner-group",
+        "group"
+      ],
+      "blanks": [
+        "group",
+        "ent",
+        "labels"
+      ],
+      "explanation": "runs-on accepts group and labels keys. When an organization and the enterprise have groups with the same name, prefix the group with ent/ (or enterprise/) for the enterprise group, or org/ (or organization/) for the organization group. Duplicate names without a prefix cause the workflow to fail.",
+      "docs": [
+        {
+          "title": "Managing access to self-hosted runners using groups",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/manage-runners/self-hosted-runners/manage-access"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-041",
+      "domain": "d4",
+      "type": "sequence",
+      "stem": "You need GitHub-hosted runners for the enterprise that connect privately to resources in an Azure Virtual Network. Which six actions should you perform in sequence?",
+      "items": [
+        "Retrieve the enterprise databaseId by using the GraphQL API.",
+        "In Azure, register the GitHub.Network resource provider and create the network security group, virtual network, and subnet.",
+        "Delegate the subnet to GitHub.Network/networkSettings and create a network settings resource that references the subnet and the databaseId.",
+        "In the enterprise settings under Hosted compute networking, create an Azure private network configuration by using the network settings resource ID (GitHubId).",
+        "Create an enterprise runner group and select the new network configuration.",
+        "Add a GitHub-hosted larger runner to the runner group."
+      ],
+      "distractors": [
+        "Assign a static public IP address range to the larger runner.",
+        "Register a self-hosted runner with config.sh --runnergroup."
+      ],
+      "explanation": "Azure resources come first: the databaseId identifies the enterprise to the network settings resource, which is created after the subnet is delegated to GitHub.Network/networkSettings. The returned GitHubId is used to create the network configuration in GitHub, which you attach to a runner group before adding larger runners. Private networking doesn't support static IPs.",
+      "docs": [
+        {
+          "title": "Configuring private networking for GitHub-hosted runners in your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/configuring-settings/configuring-private-networking-for-hosted-compute-products/configuring-private-networking-for-github-hosted-runners-in-your-enterprise"
+        },
+        {
+          "title": "About Azure private networking for GitHub-hosted runners in your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/configuring-settings/configuring-private-networking-for-hosted-compute-products/about-azure-private-networking-for-github-hosted-runners-in-your-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-042",
+      "domain": "d4",
+      "type": "single",
+      "stem": "Your larger runners use Azure private networking and your enterprise also enforces an IP allow list. Jobs fail when they call the GitHub API. You need to fix the issue while keeping the allow list small and stable. What should you do?",
+      "options": [
+        "Enable static IP addresses on the larger runners and add them to the allow list.",
+        "Route the subnet's outbound traffic through a load balancer that provides a single egress IP range, and add that range to the IP allow list.",
+        "Disable the IP allow list for GitHub Actions only.",
+        "Rely on Azure default outbound access and add the current runner IPs to the allow list."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "With Azure private networking, the IPs from your Azure subnet's outbound path must be allowed; GitHub recommends a load balancer that provides a single IP range. Static IPs aren't supported with private networking, and Azure default outbound IPs aren't predictable, so they can't be reliably allow-listed.",
+      "docs": [
+        {
+          "title": "Restricting network traffic to your enterprise with an IP allow list",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/configuring-settings/hardening-security-for-your-enterprise/restricting-network-traffic-to-your-enterprise-with-an-ip-allow-list"
+        },
+        {
+          "title": "About Azure private networking for GitHub-hosted runners in your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/configuring-settings/configuring-private-networking-for-hosted-compute-products/about-azure-private-networking-for-github-hosted-runners-in-your-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-043",
+      "domain": "d4",
+      "type": "dragcode",
+      "stem": "You are scripting the Azure side of private networking for GitHub-hosted runners. Complete the Azure CLI commands by dragging the correct values to the blanks.",
+      "exhibit": {
+        "lang": "bash",
+        "code": "az provider register --namespace [[1]]\n\naz network vnet subnet update --resource-group rg-gh --vnet-name vnet-gh \\\n  --name snet-runners --network-security-group nsg-actions \\\n  --delegations [[2]]"
+      },
+      "values": [
+        "GitHub.Network/networkSettings",
+        "Microsoft.Web/serverFarms",
+        "Microsoft.Network",
+        "GitHub.Network"
+      ],
+      "blanks": [
+        "GitHub.Network",
+        "GitHub.Network/networkSettings"
+      ],
+      "explanation": "The script registers the GitHub.Network resource provider in the subscription, then delegates the subnet to GitHub.Network/networkSettings so the Actions service can place runner NICs in it. Microsoft.Network is the standard Azure networking provider and isn't the delegation target.",
+      "docs": [
+        {
+          "title": "Configuring private networking for GitHub-hosted runners in your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/configuring-settings/configuring-private-networking-for-hosted-compute-products/configuring-private-networking-for-github-hosted-runners-in-your-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-044",
+      "domain": "d4",
+      "type": "yesno",
+      "stem": "You are troubleshooting self-hosted runners. For each statement, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "Files whose names start with Runner_ in the _diag directory log the runner application itself.",
+          "answer": true
+        },
+        {
+          "text": "Files whose names start with Worker_ in the _diag directory contain detailed logs for individual jobs.",
+          "answer": true
+        },
+        {
+          "text": "Logs of ephemeral runners are kept by GitHub for 90 days, so you don't need to forward them.",
+          "answer": false
+        },
+        {
+          "text": "The runner application's automatic update also updates the operating system and installed tools.",
+          "answer": false
+        }
+      ],
+      "explanation": "Runner_ logs are created each time the runner application starts; Worker_ logs are created per job. Ephemeral runner logs must be forwarded and preserved externally. Auto-update only updates the runner application — you must manage OS and software updates yourself.",
+      "docs": [
+        {
+          "title": "Monitoring and troubleshooting self-hosted runners",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-045",
+      "domain": "d4",
+      "type": "match",
+      "stem": "Match each troubleshooting task on a Linux self-hosted runner to the tool or file you should use. Each value may be used once, more than once, or not at all.",
+      "targets": [
+        {
+          "text": "Verify that the runner can reach all required GitHub services",
+          "answer": "./config.sh --check"
+        },
+        {
+          "text": "Watch the runner service's activity in real time",
+          "answer": "journalctl -u actions.runner.<org>-<repo>.<runner>.service -f"
+        },
+        {
+          "text": "Review the detailed log of one job processed by the runner",
+          "answer": "Worker_ log file in _diag"
+        },
+        {
+          "text": "Investigate whether the runner application updated itself",
+          "answer": "SelfUpdate log files in _diag"
+        }
+      ],
+      "values": [
+        "Worker_ log file in _diag",
+        "journalctl -u actions.runner.<org>-<repo>.<runner>.service -f",
+        "SelfUpdate log files in _diag",
+        "GITHUB_ACTIONS_RUNNER_TLS_NO_VERIFY=1",
+        "./config.sh --check"
+      ],
+      "explanation": "config.sh --check tests network access to GitHub services. journalctl follows the systemd service in real time. Worker_ files hold per-job logs, and update activity is recorded in Runner_ and SelfUpdate logs. Disabling TLS verification is only a temporary, not-recommended network test.",
+      "docs": [
+        {
+          "title": "Monitoring and troubleshooting self-hosted runners",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-046",
+      "domain": "d4",
+      "type": "single",
+      "stem": "A production runner group must be usable from any organization in the enterprise, but only by jobs defined in the reusable workflow octo-platform/deploy/.github/workflows/deploy.yml at tag v3. What should you do?",
+      "options": [
+        "Create an organization runner group in octo-platform and restrict it to the workflow path.",
+        "Create an enterprise runner group with repository access limited to private repositories.",
+        "Create an enterprise runner group, set Workflow access to Selected workflows, and enter octo-platform/deploy/.github/workflows/deploy.yml@refs/tags/v3.",
+        "Add the label production to the runners and reference it in the workflow."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Runner groups can be restricted to selected workflows by full path, with reusable workflows pinned to a branch, tag, or SHA (fully qualified refs are best practice). Organization-owned groups cannot access workflows from a different organization, so an enterprise group is required. Labels route jobs but don't restrict which workflows can use the runners.",
+      "docs": [
+        {
+          "title": "Managing access to self-hosted runners using groups",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/manage-runners/self-hosted-runners/manage-access"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-047",
+      "domain": "d4",
+      "type": "multiple",
+      "stem": "A deployment credential is shared by three repositories in an organization. The production credential must not be available to a job until a designated approver approves the deployment. Which two actions should you take? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Store the production credential as an environment secret in an environment with required reviewers.",
+        "Create an organization secret with repository access set to the three selected repositories.",
+        "Store the credential as a repository secret named GITHUB_DEPLOY_TOKEN.",
+        "Enable Send secrets to workflows from pull requests.",
+        "Create an organization secret available to all repositories and rely on workflow naming conventions."
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Organization secrets can be limited to selected repositories to avoid duplication. Environment secrets protected by required reviewers aren't available to a job until approval. Secret names can't start with GITHUB_, and sending secrets to pull request workflows widens exposure.",
+      "docs": [
+        {
+          "title": "Secrets (GitHub Actions concepts)",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/concepts/security/secrets"
+        },
+        {
+          "title": "Secrets reference",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/reference/security/secrets"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-048",
+      "domain": "d4",
+      "type": "single",
+      "stem": "You configure HashiCorp Vault to trust GitHub's OIDC provider for workflows. Only workflows from the octo-org/payments repository may obtain the myproject-production role. What should you configure in Vault?",
+      "options": [
+        "A static Vault token stored as an organization secret limited to the payments repository",
+        "A Vault policy with read capability on secret/data/production/* and no role conditions",
+        "An AppRole whose secret ID is stored as a repository secret",
+        "A JWT auth role whose bound_claims include repository: octo-org/payments, with bound_issuer and oidc_discovery_url set to https://token.actions.githubusercontent.com"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "With OIDC you enable the JWT auth method, point bound_issuer and oidc_discovery_url at GitHub's issuer, and create a role with at least one bound claim (such as repository) so untrusted repositories can't get tokens. Stored Vault tokens or AppRole secrets are exactly the long-lived secrets OIDC removes, and a policy alone doesn't restrict who can authenticate.",
+      "docs": [
+        {
+          "title": "Configuring OpenID Connect in HashiCorp Vault",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-hashicorp-vault"
+        },
+        {
+          "title": "OpenID Connect",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/concepts/security/openid-connect"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-049",
+      "domain": "d4",
+      "type": "dropdown",
+      "stem": "A job signs in to a cloud provider by using OIDC and then checks out the repository. Following least privilege, complete the job's permissions.",
+      "exhibit": {
+        "lang": "yaml",
+        "code": "permissions:\n  id-token: [[1]]\n  contents: [[2]]"
+      },
+      "blanks": [
+        {
+          "options": [
+            "none",
+            "write",
+            "read"
+          ],
+          "answer": 1
+        },
+        {
+          "options": [
+            "write",
+            "none",
+            "read"
+          ],
+          "answer": 2
+        }
+      ],
+      "explanation": "id-token: write lets the job request an OIDC JWT (it doesn't grant write access to resources). When you set permissions, unspecified scopes become none except metadata, so add contents: read for checkout. contents: write would be more than the job needs.",
+      "docs": [
+        {
+          "title": "Configuring OpenID Connect in HashiCorp Vault",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-hashicorp-vault"
+        },
+        {
+          "title": "OpenID Connect",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/concepts/security/openid-connect"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-050",
+      "domain": "d4",
+      "type": "single",
+      "stem": "A workflow uses GITHUB_TOKEN with `pull-requests: write` to open a pull request, but the step fails with a permissions error. The enterprise was created in 2024 and uses default Actions workflow permission settings. What should you change?",
+      "options": [
+        "Change the default GITHUB_TOKEN permissions to read and write for all scopes.",
+        "Enable Allow GitHub Actions to create and approve pull requests in the workflow permissions policy.",
+        "Store a personal access token (classic) as a secret and use it instead.",
+        "Add the workflow to the runner group's selected workflows list."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Allow GitHub Actions to create and approve pull requests is disabled by default; without it the GITHUB_TOKEN can't create pull requests even when the workflow requests pull-requests: write. Enterprises created after February 2, 2023 default to read-only tokens, but the workflow already raises its own permissions, so broadening the default isn't the fix. A PAT adds an unnecessary long-lived secret.",
+      "docs": [
+        {
+          "title": "Enforcing policies for GitHub Actions in your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-051",
+      "domain": "d5",
+      "type": "single",
+      "stem": "Before your GitHub Enterprise renewal, you need a list of enterprise members and outside collaborators who have had no qualifying activity on the enterprise for the past 30 days so that you can reclaim licenses. What should you do?",
+      "options": [
+        "Use the Total consumed licenses count on the People > Members page.",
+        "Generate and download the Dormant Users report from the enterprise Compliance page.",
+        "Review the Actions usage metrics Runner type tab.",
+        "Export the enterprise audit log and filter for users without Git events."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The Dormant Users report (Compliance > Reports) lists accounts with no qualifying activity in 30 days, covering members and outside collaborators. Git events are retained only seven days and private-repository Git operations don't count as activity, so an audit export isn't a reliable dormancy test.",
+      "docs": [
+        {
+          "title": "Managing dormant users",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-accounts-and-repositories/managing-users-in-your-enterprise/managing-dormant-users"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-052",
+      "domain": "d5",
+      "type": "sequence",
+      "stem": "You need to stream your enterprise audit log to Azure Blob Storage. Which six actions should you perform in sequence?",
+      "items": [
+        "In Azure, create a storage account and a container.",
+        "For the container, generate a shared access signature (SAS) token and URL with only Create and Write permissions.",
+        "In the enterprise settings, open Audit log > Log streaming.",
+        "Select Configure stream, then Azure Blob Storage.",
+        "Paste the Blob SAS URL and click Check endpoint.",
+        "After the endpoint is verified, click Save."
+      ],
+      "distractors": [
+        "Copy the connection string from an Event Hubs shared access policy.",
+        "Enable API Request Events in the audit log settings."
+      ],
+      "explanation": "Azure Blob streaming authenticates with a container SAS URL limited to Create and Write; GitHub fills in the container from the URL. Always use Check endpoint before saving. An Event Hubs connection string is used for Azure Event Hubs streams, and API request events are an optional separate setting.",
+      "docs": [
+        {
+          "title": "Streaming the audit log for your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-053",
+      "domain": "d5",
+      "type": "match",
+      "stem": "Match each audit log streaming destination to the information you provide in GitHub when you configure the stream. Each value may be used once, more than once, or not at all.",
+      "targets": [
+        {
+          "text": "Azure Blob Storage",
+          "answer": "Blob SAS URL"
+        },
+        {
+          "text": "Azure Event Hubs",
+          "answer": "Event hub instance name and connection string"
+        },
+        {
+          "text": "Splunk",
+          "answer": "HTTP Event Collector domain, port, and token"
+        },
+        {
+          "text": "Google Cloud Storage",
+          "answer": "Bucket name and service account JSON key"
+        }
+      ],
+      "values": [
+        "HTTP Event Collector domain, port, and token",
+        "Blob SAS URL",
+        "Client token or API key and site",
+        "Event hub instance name and connection string",
+        "Bucket name and service account JSON key"
+      ],
+      "explanation": "Each provider uses its own credential: a SAS URL for Blob Storage, an instance name and connection string for Event Hubs, an HEC domain/port/token for Splunk, and a bucket plus JSON key for Google Cloud Storage. A client token or API key with a site is what Datadog needs.",
+      "docs": [
+        {
+          "title": "Streaming the audit log for your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-054",
+      "domain": "d5",
+      "type": "yesno",
+      "stem": "For each statement about audit log streaming, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "If you pause a stream, GitHub buffers events for seven days so there is no data loss during the first week.",
+          "answer": true
+        },
+        {
+          "text": "If a stream is paused for three weeks or more, it resumes from a point one week before the current time.",
+          "answer": false
+        },
+        {
+          "text": "Because delivery is at-least-once, your SIEM might receive duplicate events.",
+          "answer": true
+        },
+        {
+          "text": "After you enable API request events, every REST API request is included in the stream.",
+          "answer": false
+        }
+      ],
+      "explanation": "Paused streams keep a seven-day buffer; after more than seven days they resume from one week prior, and after three weeks or more they start fresh from the current time. Delivery is at-least-once, so deduplicate downstream. API request streaming is limited to security-relevant endpoints.",
+      "docs": [
+        {
+          "title": "Streaming the audit log for your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-055",
+      "domain": "d5",
+      "type": "single",
+      "stem": "On June 15 you created a budget for GitHub Actions with Stop usage when budget limit is reached enabled. On June 28, the June invoice preview shows Actions spending above the budget amount. What is the most likely explanation?",
+      "options": [
+        "Budgets for GitHub Actions only send alerts and can't stop usage.",
+        "The budget counts only metered usage from the date it was created, so usage before June 15 was not included.",
+        "Budgets apply only to prepaid volume licenses.",
+        "Self-hosted runner minutes are always billed above the budget."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A new budget only considers usage from its creation date onward, so you can exceed it in the first billing cycle even with stop usage enabled. Metered products like Actions can be stopped by a budget, self-hosted runners don't draw from included compute usage, and budgets aren't available for prepaid volume licenses.",
+      "docs": [
+        {
+          "title": "Budgets and alerts",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/budgets-and-alerts"
+        },
+        {
+          "title": "GitHub Actions billing",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/product-billing/github-actions"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-056",
+      "domain": "d5",
+      "type": "multiple",
+      "stem": "Your enterprise is on usage-based licensing and uses both GitHub Enterprise Cloud and GitHub Enterprise Server. You need to reduce license spending without removing access for active developers. Which two actions should you take? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Cancel pending organization invitations, because each invitation consumes a license.",
+        "Sync license usage from GitHub Enterprise Server to GitHub Enterprise Cloud so that people who use both are deduplicated.",
+        "Review the dormant users report and remove inactive users from organizations.",
+        "Create cost centers so that licenses are charged at a lower rate.",
+        "Add Visual Studio subscribers to GitHub Enterprise Server before adding them to GitHub Enterprise Cloud."
+      ],
+      "answer": [
+        1,
+        2
+      ],
+      "explanation": "Removing dormant users and syncing license usage (deduplicated by email) both reduce consumed licenses. Pending invitations don't consume a license. Visual Studio users should be added to GitHub Enterprise Cloud first to avoid being billed as Server-only users, and cost centers allocate spending rather than reduce it.",
+      "docs": [
+        {
+          "title": "Managing dormant users",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-accounts-and-repositories/managing-users-in-your-enterprise/managing-dormant-users"
+        },
+        {
+          "title": "Combined GitHub Enterprise cloud and server use",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/enterprise-billing/combined-enterprise-use"
+        },
+        {
+          "title": "Usage-based billing for enterprise licenses",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/enterprise-billing/usage-based-licenses"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-057",
+      "domain": "d5",
+      "type": "dropdown",
+      "stem": "A script must check its REST API quota before a large batch job and handle throttling correctly. Complete the comments in the script.",
+      "exhibit": {
+        "lang": "bash",
+        "code": "# GET /rate_limit does not count against the [[1]] rate limit\ngh api /rate_limit\n\n# On a 403 or 429 response that includes the [[2]] header,\n# wait that many seconds before retrying"
+      },
+      "blanks": [
+        {
+          "options": [
+            "primary",
+            "secondary",
+            "GraphQL"
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "x-github-request-id",
+            "x-ratelimit-used",
+            "retry-after"
+          ],
+          "answer": 2
+        }
+      ],
+      "explanation": "Calling GET /rate_limit doesn't count against the primary limit but can count against the secondary limit. When a 403/429 includes retry-after, wait that many seconds; if x-ratelimit-remaining is 0, wait until x-ratelimit-reset; otherwise wait at least a minute and back off exponentially.",
+      "docs": [
+        {
+          "title": "Rate limits for the REST API",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/rest/using-the-rest-api/rate-limits-for-the-rest-api"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-058",
+      "domain": "d5",
+      "type": "single",
+      "stem": "Leadership asks which workflows and repositories consume the most GitHub Actions minutes and how usage splits between self-hosted and GitHub-hosted runners, so that you can target optimization work. What should you use?",
+      "options": [
+        "The organization audit log filtered by action:workflows",
+        "GitHub Actions performance metrics in the organization's Insights",
+        "GitHub Actions usage metrics in the organization's Insights",
+        "API insights for the organization"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Usage metrics break down minutes by workflow, job, repository, runtime OS, and runner type and can be downloaded as CSV. Performance metrics focus on run times, queue times, and failure rates — useful for bottlenecks, not consumption. API insights covers REST API activity.",
+      "docs": [
+        {
+          "title": "About GitHub Actions metrics",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/concepts/metrics"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-059",
+      "domain": "d1",
+      "type": "single",
+      "caseStudy": "cs1",
+      "stem": "You need to meet the Conditional Access requirement for web sessions and user-token API calls. What should you configure?",
+      "options": [
+        "OIDC single sign-on with Microsoft Entra ID for the enterprise with managed users",
+        "Team synchronization with Microsoft Entra ID for each organization",
+        "SAML single sign-on with Microsoft Entra ID and an enterprise IP allow list",
+        "Okta for authentication and Microsoft Entra ID for SCIM provisioning"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "When an enterprise with managed users uses OIDC with Entra ID, GitHub validates access with the IdP's Conditional Access Policy, and the OIDC CAP applies to web requests and to API requests made with user tokens. With SAML, Conditional Access is evaluated only by the IdP at sign-in, and an IP allow list is a separate GitHub-side control. The Okta-plus-Entra combination for SSO and SCIM is explicitly not supported.",
+      "docs": [
+        {
+          "title": "About Enterprise Managed Users",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/enterprise-managed-users"
+        },
+        {
+          "title": "Restricting network traffic to your enterprise with an IP allow list",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/configuring-settings/hardening-security-for-your-enterprise/restricting-network-traffic-to-your-enterprise-with-an-ip-allow-list"
+        },
+        {
+          "title": "Identity and access management fundamentals",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/identity-and-access-management-fundamentals"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-060",
+      "domain": "d3",
+      "type": "single",
+      "caseStudy": "cs1",
+      "stem": "An audit log stream to Azure Event Hubs is configured. You need to meet the requirement for the three-day Event Hubs maintenance window. What should you do?",
+      "options": [
+        "Do nothing; GitHub retries failed deliveries indefinitely.",
+        "Pause the stream before the maintenance window and resume it afterwards.",
+        "Export the audit log to CSV every day during the window and import the files into Sentinel.",
+        "Delete the stream before the maintenance window and recreate it afterwards."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A paused stream keeps a seven-day buffer, so a three-day pause loses no audit or Git events. A new stream only exports activity from the time it's enabled onwards, so deleting and recreating creates a gap. A misconfigured or failing stream must be fixed within six days to avoid dropped events, and CSV exports omit Git events (JSON only) and are subject to export limits.",
+      "docs": [
+        {
+          "title": "Streaming the audit log for your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise"
+        },
+        {
+          "title": "Reviewing the audit log for your organization",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-061",
+      "domain": "d4",
+      "type": "single",
+      "caseStudy": "cs1",
+      "stem": "You need to meet the Artifactory requirement for CI jobs. What should you do?",
+      "options": [
+        "Configure Azure private networking for GitHub-hosted larger runners in a subnet of a VNet that can route to the hub, and assign the runners to a runner group that uses the network configuration.",
+        "Register self-hosted runners on virtual machines in the hub VNet.",
+        "Keep standard GitHub-hosted runners and allow GitHub's published Actions IP ranges through the data center firewall.",
+        "Use larger runners with static IP address ranges and add those ranges to the Artifactory firewall."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "With Azure private networking, the runner's NIC is placed in your VNet, so jobs reach on-premises resources through existing ExpressRoute paths without opening inbound internet ports, while GitHub still manages the runners. It works only with larger runners. Allowing public runner IPs opens inbound access, and self-hosted runners aren't GitHub-managed infrastructure.",
+      "docs": [
+        {
+          "title": "About Azure private networking for GitHub-hosted runners in your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/configuring-settings/configuring-private-networking-for-hosted-compute-products/about-azure-private-networking-for-github-hosted-runners-in-your-enterprise"
+        },
+        {
+          "title": "Configuring private networking for GitHub-hosted runners in your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/configuring-settings/configuring-private-networking-for-hosted-compute-products/configuring-private-networking-for-github-hosted-runners-in-your-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-062",
+      "domain": "d3",
+      "type": "single",
+      "caseStudy": "cs1",
+      "stem": "You need to meet the requirement for maintaining network location rules. What should you configure in the enterprise Authentication security settings?",
+      "options": [
+        "Enable IP allow list configuration for installed GitHub Apps.",
+        "Set the IP allow list configuration to Identity Provider so that Entra Conditional Access enforces the IP conditions.",
+        "Enable the GitHub IP allow list and import the Entra named locations.",
+        "Enable IP allow list user-level enforcement."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Enterprises with managed users that use Entra ID and OIDC can use the IdP's allow list instead of GitHub's; doing so deactivates the GitHub IP allow list for all organizations. Note that the OIDC CAP doesn't apply to GitHub App installation tokens, so copy installed apps' IP ranges into the IdP policy. The other options all keep rules in GitHub.",
+      "docs": [
+        {
+          "title": "Restricting network traffic to your enterprise with an IP allow list",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/configuring-settings/hardening-security-for-your-enterprise/restricting-network-traffic-to-your-enterprise-with-an-ip-allow-list"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-063",
+      "domain": "d1",
+      "type": "multiple",
+      "caseStudy": "cs1",
+      "stem": "You need to grant access to the Litware auditors. Which two actions should you perform? Each correct answer presents part of the solution. Choose two.",
+      "options": [
+        "Invite the auditors' personal GitHub.com accounts as outside collaborators.",
+        "Add the auditors as members of the wgb-markets organization.",
+        "Assign the auditors the guest collaborator role in the Entra ID application.",
+        "Leave the auditors as unaffiliated users in the enterprise.",
+        "Add the auditors as repository collaborators on the two wgb-markets repositories."
+      ],
+      "answer": [
+        2,
+        4
+      ],
+      "explanation": "Guest collaborators are provisioned by the IdP and can't access internal repositories except in organizations where they are members, so adding them only as repository collaborators on the two repositories meets the requirement. Making them wgb-markets members would expose that organization's internal repositories; unaffiliated users can't access private or internal repositories; and personal accounts can't collaborate in an EMU enterprise.",
+      "docs": [
+        {
+          "title": "Abilities of roles in an enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-accounts-and-repositories/managing-roles-in-your-enterprise/abilities-of-roles"
+        },
+        {
+          "title": "Roles in an organization",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-064",
+      "domain": "d1",
+      "type": "single",
+      "caseStudy": "cs2",
+      "stem": "You need to meet the requirement for organization team membership. What should you do?",
+      "options": [
+        "Enable team synchronization for the enterprise, then connect existing organization teams to Entra ID groups.",
+        "Configure SCIM provisioning on the enterprise account.",
+        "Create enterprise teams and link them to Entra ID groups.",
+        "Enable team synchronization separately in each studio organization."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Because SAML is configured at the enterprise level, team synchronization can't be enabled on individual organizations and must be configured for the whole enterprise. Teams must already exist and users must already be organization members. SCIM isn't available on an enterprise with personal accounts, and team sync with personal accounts works only with organization teams.",
+      "docs": [
+        {
+          "title": "Managing team synchronization for your organization",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-saml-single-sign-on-for-your-organization/managing-team-synchronization-for-your-organization"
+        },
+        {
+          "title": "Teams in an enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-fundamentals/teams-in-an-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-065",
+      "domain": "d2",
+      "type": "single",
+      "caseStudy": "cs2",
+      "stem": "You need to resolve the license count problem and meet the single-license requirement. What should you do?",
+      "options": [
+        "Remove the developers from GitHub Enterprise Cloud organizations and keep them only on GitHub Enterprise Server.",
+        "Sync license usage from GitHub Enterprise Server to GitHub Enterprise Cloud and make sure each developer's accounts use the same email address.",
+        "Convert the GitHub Enterprise Server users to outside collaborators.",
+        "Purchase a separate GitHub Enterprise Server volume license."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "GitHub Enterprise uses unique-user licensing, but deduplication happens only after license usage is synced, matching users by the email addresses on their accounts. With usage-based billing, users who exist only on GitHub Enterprise Server are billed as metered GitHub Enterprise licenses, so removing them from Cloud doesn't help.",
+      "docs": [
+        {
+          "title": "Combined GitHub Enterprise cloud and server use",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/enterprise-billing/combined-enterprise-use"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-066",
+      "domain": "d5",
+      "type": "single",
+      "caseStudy": "cs2",
+      "stem": "You need to meet the finance requirement. What should you do?",
+      "options": [
+        "Create one enterprise-level Actions budget and rely on usage reports filtered by organization.",
+        "Assign a billing manager to each studio organization.",
+        "Create a cost center for each studio that contains the studio's organization and its developers, and attach an Actions budget that stops usage to each cost center.",
+        "Ask each studio's organization owner to set a budget for GitHub Copilot Business that stops usage."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Cost centers attribute metered spending to business units: Actions by the organizations or repositories they contain and Copilot by the users they contain. Budgets attached to a cost center can stop metered Actions usage at the limit. A single enterprise budget can't cap each studio, and license-based budgets such as Copilot seats alert but don't stop usage.",
+      "docs": [
+        {
+          "title": "Cost centers",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/cost-centers"
+        },
+        {
+          "title": "Budgets and alerts",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/budgets-and-alerts"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-067",
+      "domain": "d1",
+      "type": "single",
+      "caseStudy": "cs2",
+      "stem": "What is the cause of the problem with developers who left the company?",
+      "options": [
+        "Members are removed only after a 30-day dormancy period.",
+        "Disabled Entra ID users keep access until their personal access tokens expire, after which they are removed.",
+        "SAML SSO without SCIM does not automatically remove organization members when their access is removed in the IdP; owners must remove them manually.",
+        "Team synchronization should have removed them, but it was disabled."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Without SCIM there's no automatic deprovisioning: when sessions expire the members aren't removed, and SSO-authorized tokens still work. An owner must remove access in the IdP and remove the member from the organization (or adopt organization-level SAML with SCIM). Dormancy reports don't remove anyone, and team sync never adds or removes organization membership.",
+      "docs": [
+        {
+          "title": "About SCIM for organizations",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-saml-single-sign-on-for-your-organization/about-scim-for-organizations"
+        },
+        {
+          "title": "Managing team synchronization for your organization",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-saml-single-sign-on-for-your-organization/managing-team-synchronization-for-your-organization"
+        }
+      ]
+    },
+    {
+      "id": "gh100-x-068",
+      "domain": "d2",
+      "type": "single",
+      "caseStudy": "cs2",
+      "stem": "You need to provide the data that GitHub Support requested with the least effort. Which command should you run over administrative SSH on the appliance?",
+      "options": [
+        "ghe-diagnostics > diagnostics.txt",
+        "ghe-support-bundle -o > support-bundle.tgz",
+        "ghe-support-bundle -u -x",
+        "ghe-cluster-support-bundle"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The problem began six days ago, so you need an extended bundle (-x, eight days of logs) rather than the default two-day bundle. Because the appliance can reach the bundle server over HTTPS, -u uploads it directly. Diagnostics files contain no logs, and the cluster command is for clustered or geo-replicated deployments.",
+      "docs": [
+        {
+          "title": "Providing data to GitHub Support (GitHub Enterprise Server)",
+          "url": "https://docs.github.com/en/enterprise-server@latest/support/contacting-github-support/providing-data-to-github-support"
+        }
+      ]
+    }
+  ]
+}

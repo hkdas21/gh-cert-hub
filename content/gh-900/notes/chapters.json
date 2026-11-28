@@ -1,0 +1,347 @@
+{
+  "chapters": [
+    {
+      "id": "d1",
+      "domain": "d1",
+      "title": "Understand Git and GitHub basics",
+      "file": "01-understand-git-and-github-basics.md",
+      "summary": "Version control, Git versus GitHub, core Git vocabulary, account types and plans, GitHub flow, Markdown, and when to use GitHub Desktop or GitHub Mobile.",
+      "docs": [
+        {
+          "title": "About Git",
+          "url": "https://docs.github.com/en/get-started/using-git/about-git",
+          "note": "VCS, DVCS, repositories, commits, branches, basic commands"
+        },
+        {
+          "title": "GitHub flow",
+          "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+          "note": "branch → commit → pull request → review → merge → delete"
+        },
+        {
+          "title": "Branches",
+          "url": "https://docs.github.com/en/pull-requests/reference/branches",
+          "note": "default branch, feature branches, comparing branches"
+        },
+        {
+          "title": "Types of GitHub accounts",
+          "url": "https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts",
+          "note": "personal, managed user, organization, enterprise"
+        },
+        {
+          "title": "GitHub's plans",
+          "url": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
+          "note": "Free, Pro, Team, Enterprise Cloud and Server"
+        },
+        {
+          "title": "Basic writing and formatting syntax",
+          "url": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax",
+          "note": "Markdown: headings, lists, task lists, mentions, alerts"
+        },
+        {
+          "title": "About GitHub Desktop",
+          "url": "https://docs.github.com/en/desktop/overview/about-github-desktop",
+          "note": "GUI Git client for Windows and macOS"
+        },
+        {
+          "title": "GitHub Mobile",
+          "url": "https://docs.github.com/en/get-started/using-github/github-mobile",
+          "note": "triage notifications, review, 2FA on iOS and Android"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "domain": "d2",
+      "title": "Work with GitHub repositories",
+      "file": "02-work-with-github-repositories.md",
+      "summary": "Key repository files, templates and branches, adding files, insights, stars, feature preview, dependency data and repository maintenance best practices.",
+      "docs": [
+        {
+          "title": "About the repository README file",
+          "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
+          "note": "README content, locations and precedence"
+        },
+        {
+          "title": "Licensing a repository",
+          "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository",
+          "note": "why a LICENSE matters; no license = default copyright"
+        },
+        {
+          "title": "About code owners",
+          "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners",
+          "note": "CODEOWNERS location, syntax, review requests"
+        },
+        {
+          "title": "Creating a default community health file",
+          "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file",
+          "note": "CONTRIBUTING, SECURITY, CODE_OF_CONDUCT and the .github repository"
+        },
+        {
+          "title": "Creating a repository from a template",
+          "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template",
+          "note": "template vs fork, include all branches"
+        },
+        {
+          "title": "Adding a file to a repository",
+          "url": "https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+          "note": "web upload limits, command line, protected branches"
+        },
+        {
+          "title": "About repository graphs",
+          "url": "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/about-repository-graphs",
+          "note": "Insights tab graphs and plan availability"
+        },
+        {
+          "title": "Best practices for repositories",
+          "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/best-practices-for-repositories",
+          "note": "README, security features, branching over forking, Git LFS"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "domain": "d3",
+      "title": "Collaborate using GitHub",
+      "file": "03-collaborate-using-github.md",
+      "summary": "Issues, pull requests and discussions; linking pull requests to issues; templates, filters and assignees; notifications; and Gists, wikis and GitHub Pages.",
+      "docs": [
+        {
+          "title": "About issues",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues",
+          "note": "sub-issues, issue types, dependencies, issues vs discussions"
+        },
+        {
+          "title": "Pull requests",
+          "url": "https://docs.github.com/en/pull-requests/reference/pull-requests",
+          "note": "PR tabs, draft pull requests, fork-and-pull vs shared repository"
+        },
+        {
+          "title": "Linking a pull request to an issue",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue",
+          "note": "closing keywords and the Development sidebar"
+        },
+        {
+          "title": "About issue and pull request templates",
+          "url": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates",
+          "note": "ISSUE_TEMPLATE folder, issue forms, PR templates"
+        },
+        {
+          "title": "Configuring notifications",
+          "url": "https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications",
+          "note": "inbox vs email, watching vs participating, custom watch"
+        },
+        {
+          "title": "Creating gists",
+          "url": "https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/creating-gists",
+          "note": "public vs secret gists; every gist is a Git repository"
+        },
+        {
+          "title": "About wikis",
+          "url": "https://docs.github.com/en/communities/documenting-your-project-with-wikis/about-wikis",
+          "note": "long-form docs, edit permissions, indexing"
+        },
+        {
+          "title": "What is GitHub Pages?",
+          "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages",
+          "note": "static site hosting, user/org vs project sites"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "domain": "d4",
+      "title": "Apply modern development practices",
+      "file": "04-apply-modern-development-practices.md",
+      "summary": "GitHub Actions basics, GitHub Copilot capabilities (agents, agent mode, multiple models) and plans, GitHub Codespaces with dev containers, and the github.dev web editor.",
+      "docs": [
+        {
+          "title": "Understanding GitHub Actions",
+          "url": "https://docs.github.com/en/actions/get-started/understand-github-actions",
+          "note": "workflows, events, jobs, steps, actions, runners"
+        },
+        {
+          "title": "About GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/get-started/about-github-copilot",
+          "note": "assistive vs agentic capabilities, getting access"
+        },
+        {
+          "title": "Plans for GitHub Copilot",
+          "url": "https://docs.github.com/copilot/get-started/plans",
+          "note": "Free, Student, Pro, Pro+, Max, Business, Enterprise"
+        },
+        {
+          "title": "Get started with Copilot agents on GitHub",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/overview",
+          "note": "assign an issue to Copilot cloud agent, review its pull request"
+        },
+        {
+          "title": "Supported AI models in GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+          "note": "multi-model support, auto model selection, per-plan availability"
+        },
+        {
+          "title": "What are GitHub Codespaces?",
+          "url": "https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces",
+          "note": "cloud dev environments, machine types, billing"
+        },
+        {
+          "title": "Introduction to dev containers",
+          "url": "https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers",
+          "note": "devcontainer.json, Dockerfile, features, rebuild"
+        },
+        {
+          "title": "Using VS Code for the Web from GitHub",
+          "url": "https://docs.github.com/en/codespaces/the-githubdev-web-based-editor",
+          "note": "github.dev vs Codespaces"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "domain": "d5",
+      "title": "Manage projects with GitHub",
+      "file": "05-manage-projects-with-github.md",
+      "summary": "GitHub Projects and its table, board and roadmap layouts; fields, labels, milestones and built-in workflows; saved replies and assignees; and project insights.",
+      "docs": [
+        {
+          "title": "About Projects",
+          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects",
+          "note": "views, custom fields, automation, templates, status updates"
+        },
+        {
+          "title": "Changing the layout of a view",
+          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/changing-the-layout-of-a-view",
+          "note": "table, board, roadmap"
+        },
+        {
+          "title": "About iteration fields",
+          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-iteration-fields",
+          "note": "sprints, breaks, @current"
+        },
+        {
+          "title": "Managing labels",
+          "url": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels",
+          "note": "default labels and who can create or apply them"
+        },
+        {
+          "title": "About milestones",
+          "url": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones",
+          "note": "due date, completion percentage"
+        },
+        {
+          "title": "Using the built-in automations",
+          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations",
+          "note": "default Done workflows, auto-add, auto-archive"
+        },
+        {
+          "title": "About saved replies",
+          "url": "https://docs.github.com/en/get-started/writing-on-github/working-with-saved-replies/about-saved-replies",
+          "note": "reusable responses tied to your account"
+        },
+        {
+          "title": "About insights for Projects",
+          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/about-insights-for-projects",
+          "note": "current and historical charts, burn up"
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "domain": "d6",
+      "title": "Understand privacy, security, and administration",
+      "file": "06-privacy-security-and-administration.md",
+      "summary": "2FA and passkeys, repository and organization roles, Enterprise Managed Users, Copilot policies, repository visibility, branch protection and rulesets, and teams.",
+      "docs": [
+        {
+          "title": "About two-factor authentication",
+          "url": "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/about-two-factor-authentication",
+          "note": "TOTP, SMS, security keys, GitHub Mobile, recovery codes"
+        },
+        {
+          "title": "About passkeys",
+          "url": "https://docs.github.com/en/authentication/authenticating-with-a-passkey/about-passkeys",
+          "note": "phishing-resistant sign-in that satisfies password and 2FA"
+        },
+        {
+          "title": "Repository roles for an organization",
+          "url": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization",
+          "note": "Read, Triage, Moderate, Write, Maintain, Admin"
+        },
+        {
+          "title": "Roles in an organization",
+          "url": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization",
+          "note": "owners, members, moderators, billing and security managers, outside collaborators"
+        },
+        {
+          "title": "About Enterprise Managed Users",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/enterprise-managed-users",
+          "note": "IdP-managed accounts and their restrictions"
+        },
+        {
+          "title": "Managing policies and features for GitHub Copilot in your organization",
+          "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies",
+          "note": "Copilot feature and model policies"
+        },
+        {
+          "title": "About repositories: repository visibility",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/repositories/creating-and-managing-repositories/about-repositories#about-repository-visibility",
+          "note": "public, private and internal"
+        },
+        {
+          "title": "About protected branches",
+          "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+          "note": "branch protection settings; see also rulesets"
+        }
+      ]
+    },
+    {
+      "id": "d7",
+      "domain": "d7",
+      "title": "Explore the GitHub community",
+      "file": "07-explore-the-github-community.md",
+      "summary": "Open source and GitHub Sponsors, how GitHub supports open source, following people and organizations, GitHub Marketplace, InnerSource, and choosing forks, templates and discoverable repositories.",
+      "docs": [
+        {
+          "title": "About GitHub Sponsors",
+          "url": "https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors",
+          "note": "funding maintainers, fees, eligibility"
+        },
+        {
+          "title": "Finding ways to contribute to open source on GitHub",
+          "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/finding-ways-to-contribute-to-open-source-on-github",
+          "note": "topics, good first issue, ways to contribute"
+        },
+        {
+          "title": "Following people",
+          "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/following-people",
+          "note": "public activity on your dashboard"
+        },
+        {
+          "title": "Following organizations",
+          "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/following-organizations",
+          "note": "public preview"
+        },
+        {
+          "title": "About GitHub Marketplace for apps",
+          "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/about-github-marketplace-for-apps",
+          "note": "Actions and apps, verified creators, paid plans"
+        },
+        {
+          "title": "An introduction to innersource",
+          "url": "https://github.com/resources/articles/innersource",
+          "note": "open source practices inside an organization"
+        },
+        {
+          "title": "Forks",
+          "url": "https://docs.github.com/en/pull-requests/reference/forks",
+          "note": "forks vs branches, visibility and permissions"
+        },
+        {
+          "title": "Classifying your repository with topics",
+          "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics",
+          "note": "make repositories discoverable"
+        }
+      ]
+    }
+  ]
+}

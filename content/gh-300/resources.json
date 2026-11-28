@@ -1,0 +1,151 @@
+{
+  "official": [
+    {
+      "title": "GitHub Copilot certification (GH-300)",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/",
+      "kind": "certification",
+      "description": "Official certification page: audience, 100-minute proctored exam, languages, price, scheduling and retake policy."
+    },
+    {
+      "title": "Study guide for Exam GH-300: GitHub Copilot",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
+      "kind": "study-guide",
+      "description": "Skills measured as of August 7, 2026, domain weights, change log and recommended documentation."
+    },
+    {
+      "title": "Course GH-300T00-A: GitHub Copilot",
+      "url": "https://learn.microsoft.com/en-us/training/courses/gh-300t00",
+      "kind": "course",
+      "description": "One-day instructor-led course built on the two GitHub Copilot Fundamentals learning paths."
+    },
+    {
+      "title": "GH-300 free practice assessment",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/practice/assessment?assessment-type=practice&assessmentId=218035372&practice-assessment-type=certification",
+      "kind": "practice",
+      "description": "Free Microsoft Learn practice questions that mirror the style, wording and difficulty of the exam."
+    },
+    {
+      "title": "Practice Assessments for Microsoft Certifications",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications",
+      "kind": "practice",
+      "description": "Catalog of free practice assessments (GH-300 included) and the newer AI Skills Navigator experience."
+    },
+    {
+      "title": "Exam sandbox",
+      "url": "https://aka.ms/examdemo",
+      "kind": "sandbox",
+      "description": "Try the exam user interface and question types before test day."
+    }
+  ],
+  "learningPaths": [
+    {
+      "title": "GitHub Copilot Fundamentals Part 1 of 2",
+      "url": "https://learn.microsoft.com/en-us/training/paths/copilot/",
+      "description": "9 modules: responsible AI, prompt engineering, Spaces, Copilot across environments, management and content exclusions, use cases and unit tests."
+    },
+    {
+      "title": "GitHub Copilot Fundamentals Part 2 of 2",
+      "url": "https://learn.microsoft.com/en-us/training/paths/gh-copilot-2/",
+      "description": "6 modules: agent mode, Copilot in the cloud (cloud agent), MCP server, code review and language-specific exercises."
+    },
+    {
+      "title": "Module: Responsible AI with GitHub Copilot",
+      "url": "https://learn.microsoft.com/en-us/training/modules/responsible-ai-with-github-copilot/",
+      "description": "Mitigating AI risks and Microsoft and GitHub's six responsible AI principles."
+    },
+    {
+      "title": "Module: Introduction to prompt engineering with GitHub Copilot",
+      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/",
+      "description": "Prompt best practices, the user prompt process flow, Copilot data handling and LLM basics."
+    },
+    {
+      "title": "Module: Develop unit tests using GitHub Copilot tools",
+      "url": "https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/",
+      "description": "Generate unit and edge-case tests with Chat, plan and agent modes in VS Code."
+    },
+    {
+      "title": "Module: Accelerate development with Copilot in the cloud",
+      "url": "https://learn.microsoft.com/en-us/training/modules/github-copilot-code-agent/",
+      "description": "Assign issues to the cloud agent, steer with @copilot, configure MCP and validate its pull requests."
+    }
+  ],
+  "handsOn": [
+    {
+      "title": "GitHub Skills: Getting Started with GitHub Copilot",
+      "url": "https://github.com/skills/getting-started-with-github-copilot",
+      "description": "Under an hour in a Codespace: explain, plan and build with Copilot, then summarize and review a pull request."
+    },
+    {
+      "title": "GitHub Skills: Build applications with Copilot agent mode",
+      "url": "https://github.com/skills/build-applications-w-copilot-agent-mode",
+      "description": "Use agent mode with failing tests and explicit contracts to build and review a multi-tier app."
+    },
+    {
+      "title": "GitHub Skills: Integrate MCP with GitHub Copilot",
+      "url": "https://github.com/skills/integrate-mcp-with-copilot",
+      "description": "Connect the GitHub MCP server to agent mode and manage issues from idea to pull request."
+    },
+    {
+      "title": "GitHub Skills: Expand your team with Copilot cloud agent",
+      "url": "https://github.com/skills/expand-your-team-with-copilot",
+      "description": "Assign issues to Copilot, review and steer its pull requests, and run tasks in parallel (paid plan required)."
+    },
+    {
+      "title": "GitHub Skills: GitHub Copilot code review",
+      "url": "https://github.com/skills/copilot-code-review",
+      "description": "Request reviews, customize review rules with instructions and set up automatic reviews with rulesets."
+    }
+  ],
+  "docs": [
+    {
+      "title": "Plans for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/get-started/plans",
+      "description": "Free, Student, Pro, Pro+, Max, Business, Enterprise and Copilot access: pricing, AI credits and feature matrix."
+    },
+    {
+      "title": "GitHub Copilot CLI",
+      "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli",
+      "description": "Interactive vs programmatic use, plan mode, tool approval flags, trusted directories and security."
+    },
+    {
+      "title": "GitHub Copilot code review",
+      "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review",
+      "description": "Availability, automatic reviews, review effort levels, excluded files and billing."
+    },
+    {
+      "title": "Custom instructions for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions",
+      "description": "Personal, repository (repo-wide, path-specific, AGENTS.md) and organization instructions and their precedence."
+    },
+    {
+      "title": "Prompt engineering for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering",
+      "description": "Start general then specific, give examples, break tasks down, provide context and keep history relevant."
+    },
+    {
+      "title": "Content exclusion for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion",
+      "description": "What exclusion does, who configures it, per-tool support and its limitations."
+    },
+    {
+      "title": "Managing Copilot policies as an individual subscriber",
+      "url": "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies",
+      "description": "Block or allow suggestions matching public code, cloud agent access, web search and the model-training opt-out."
+    },
+    {
+      "title": "Application card: GitHub Copilot inline suggestions",
+      "url": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions",
+      "description": "Responsible-use card: pipeline, limitations, evaluations, safety components and best practices."
+    },
+    {
+      "title": "Hosting of models for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting",
+      "description": "Where each model family runs, provider data commitments and the content filters every request passes through."
+    },
+    {
+      "title": "GitHub Copilot policies for enterprises and organizations",
+      "url": "https://docs.github.com/en/copilot/concepts/enterprise/policies",
+      "description": "How enterprise and organization policies combine, defaults and which surfaces they apply to."
+    }
+  ]
+}

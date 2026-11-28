@@ -1,0 +1,179 @@
+{
+  "code": "GH-300",
+  "slug": "gh-300",
+  "title": "GitHub Copilot",
+  "level": "Intermediate",
+  "accent": "#bf3989",
+  "tagline": "Responsible AI, Copilot features and CLI, data flow, prompt engineering, productivity and safeguards.",
+  "audience": "Developers and teams who use GitHub Copilot to improve productivity, quality and security.",
+  "skillsAsOf": "August 7, 2026",
+  "passingScore": 700,
+  "maxScore": 1000,
+  "simulation": {
+    "questions": 50,
+    "minutes": 100,
+    "caseStudies": 1
+  },
+  "studyGuide": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
+  "domains": [
+    {
+      "id": "d1",
+      "title": "Use GitHub Copilot responsibly",
+      "weight": "15–20%",
+      "weightMid": 17.5,
+      "objectives": [
+        {
+          "group": "Understand responsible AI principles",
+          "items": [
+            "Describe risks and limitations of generative AI tools",
+            "Describe ethical and responsible AI usage",
+            "Identify potential harms and mitigation strategies of AI usage"
+          ]
+        },
+        {
+          "group": "Validate and operate AI tools",
+          "items": [
+            "Explain the need to validate AI output",
+            "Identify how to operate GitHub Copilot responsibly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "title": "Use GitHub Copilot features",
+      "weight": "25–30%",
+      "weightMid": 27.5,
+      "objectives": [
+        {
+          "group": "Use GitHub Copilot in the IDE",
+          "items": [
+            "Enable Copilot in the IDE",
+            "Trigger Copilot through inline suggestions, chat, CLI, and agent mode",
+            "Configure content exclusions for specific files or repositories"
+          ]
+        },
+        {
+          "group": "Use GitHub Copilot CLI",
+          "items": [
+            "Define GitHub Copilot CLI and how it benefits developers",
+            "Identify the steps for installing GitHub Copilot CLI",
+            "Describe key GitHub Copilot CLI features and commands",
+            "Use GitHub Copilot CLI interactively and in sessions",
+            "Generate scripts and manage files with GitHub Copilot CLI"
+          ]
+        },
+        {
+          "group": "Use GitHub Copilot features and capabilities",
+          "items": [
+            "Use agent mode, Copilot Edits, and MCP; manage agent sessions and delegate tasks to subagents",
+            "Use Copilot for code review and coding assistance",
+            "Use Copilot Spaces, Spark, pull request summaries, and review standards via instructions files",
+            "Understand the limits, options, feedback, and commands of Copilot Chat; reuse prompt files"
+          ]
+        },
+        {
+          "group": "Manage organization-wide settings and policies",
+          "items": [
+            "Configure organization-wide policy management and Copilot code review policies",
+            "Utilize audit log events",
+            "Manage subscriptions using the REST API"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "title": "Understand GitHub Copilot data and architecture",
+      "weight": "10–15%",
+      "weightMid": 12.5,
+      "objectives": [
+        {
+          "group": "Describe data handling and flow",
+          "items": [
+            "Explain data usage, flow, and sharing",
+            "Describe input processing and prompt building",
+            "Explain proxy filtering and post-processing"
+          ]
+        },
+        {
+          "group": "Understand lifecycle and limitations",
+          "items": [
+            "Visualize the code suggestion lifecycle",
+            "Describe limitations of LLMs and Copilot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "title": "Apply prompt engineering and context crafting",
+      "weight": "10–15%",
+      "weightMid": 12.5,
+      "objectives": [
+        {
+          "group": "Craft effective prompts",
+          "items": [
+            "Describe prompt structure and context",
+            "Understand how context is determined",
+            "Use zero-shot and few-shot prompting",
+            "Apply best practices for prompt crafting"
+          ]
+        },
+        {
+          "group": "Engineer prompts for performance",
+          "items": [
+            "Explain prompt engineering principles",
+            "Describe prompt process flow and chat history usage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "title": "Improve developer productivity with GitHub Copilot",
+      "weight": "10–15%",
+      "weightMid": 12.5,
+      "objectives": [
+        {
+          "group": "Enhance productivity and code quality",
+          "items": [
+            "Use Copilot for code generation, refactoring, and documentation",
+            "Accelerate learning and reduce context switching",
+            "Generate sample data and modernize legacy code"
+          ]
+        },
+        {
+          "group": "Support testing and security",
+          "items": [
+            "Generate unit and integration tests",
+            "Identify edge cases and write assertions",
+            "Suggest security improvements and performance optimizations"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "title": "Configure privacy, content exclusions, and safeguards",
+      "weight": "10–15%",
+      "weightMid": 12.5,
+      "objectives": [
+        {
+          "group": "Manage privacy settings and exclusions",
+          "items": [
+            "Configure content exclusions and editor settings",
+            "Describe ownership and limitations of outputs"
+          ]
+        },
+        {
+          "group": "Apply safeguards and troubleshoot",
+          "items": [
+            "Enable filtering of suggestions matching public code",
+            "Resolve issues with suggestions and content exclusions"
+          ]
+        }
+      ]
+    }
+  ]
+}

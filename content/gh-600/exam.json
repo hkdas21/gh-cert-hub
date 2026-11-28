@@ -1,0 +1,228 @@
+{
+  "code": "GH-600",
+  "slug": "gh-600",
+  "title": "Developing in Agentic AI Systems",
+  "level": "Advanced",
+  "accent": "#bc4c00",
+  "tagline": "Agent architecture, tools and MCP, memory and state, evaluation, multi-agent orchestration and guardrails.",
+  "audience": "Engineers who operate, integrate, supervise and govern AI agents inside production SDLC workflows, using GitHub as the system of record and control plane.",
+  "skillsAsOf": "May 2026",
+  "passingScore": 700,
+  "maxScore": 1000,
+  "simulation": {
+    "questions": 50,
+    "minutes": 100,
+    "caseStudies": 1
+  },
+  "studyGuide": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-600",
+  "domains": [
+    {
+      "id": "d1",
+      "title": "Prepare agent architecture and SDLC processes",
+      "weight": "15–20%",
+      "weightMid": 17.5,
+      "objectives": [
+        {
+          "group": "Integrate agents into the software development lifecycle (SDLC)",
+          "items": [
+            "Identify steps for agents to perform",
+            "Identify and mitigate common anti-patterns in agents",
+            "Define inputs, outputs, and success criteria for agents"
+          ]
+        },
+        {
+          "group": "Define boundaries between planning, reasoning, and action",
+          "items": [
+            "Configure agent planning to be distinct from agent execution",
+            "Configure an agent to output a structured plan",
+            "Validate agent plans",
+            "Prevent agent action until the plan is checked and approved"
+          ]
+        },
+        {
+          "group": "Configure observability and control for autonomous agents",
+          "items": [
+            "Plan and implement the degree of agent autonomy, including guardrails",
+            "Configure agents to produce inspectable artifacts within standard development tooling",
+            "Configure human intervention for autonomous agents without slowing delivery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "title": "Implement tool use and environment interaction",
+      "weight": "20–25%",
+      "weightMid": 22.5,
+      "objectives": [
+        {
+          "group": "Select and configure agent tools",
+          "items": [
+            "Identify required tools",
+            "Configure agent tools",
+            "Configure agent tool permissions"
+          ]
+        },
+        {
+          "group": "Configure MCP servers",
+          "items": [
+            "Add an MCP server as a tool to an agent",
+            "Configure a GitHub remote MCP server",
+            "Configure the MCP registries",
+            "Configure MCP allow lists"
+          ]
+        },
+        {
+          "group": "Integrate agents within development environments",
+          "items": [
+            "Evaluate the execution context for an agent",
+            "Configure an agent's scope to a specific repository",
+            "Configure an agent to be invoked in a CI workflow",
+            "Configure an agent to use branch-based scope",
+            "Enable an agent to perform autonomous actions, including creating branches and pull requests",
+            "Configure an agent to handle environment-specific constraints"
+          ]
+        },
+        {
+          "group": "Operate agents with safe execution paths and robust error handling",
+          "items": [
+            "Implement error handling",
+            "Implement retries",
+            "Implement rollbacks",
+            "Implement escalation paths",
+            "Implement traceability and accountability for agent actions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "title": "Manage memory, state, and execution",
+      "weight": "10–15%",
+      "weightMid": 12.5,
+      "objectives": [
+        {
+          "group": "Implement agent memory strategies",
+          "items": [
+            "Choose between short-term, long-term, and external memory",
+            "Scope agent memory to task-relevant information",
+            "Define memory expiration, pruning, and reset rules"
+          ]
+        },
+        {
+          "group": "Persist agent state and manage context drift",
+          "items": [
+            "Capture task progress and decisions as durable artifacts",
+            "Resume agent work without repeating steps or diverging from prior decisions",
+            "Detect and correct drift during extended agent execution"
+          ]
+        },
+        {
+          "group": "Ensure continuity of agent memory and state across tools and environments",
+          "items": [
+            "Share agent state",
+            "Prevent conflicting context",
+            "Prevent stale context"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "title": "Perform evaluation, error analysis, and tuning",
+      "weight": "15–20%",
+      "weightMid": 17.5,
+      "objectives": [
+        {
+          "group": "Define success criteria and evaluation signals for agent tasks",
+          "items": [
+            "Specify expected outcomes and operational constraints",
+            "Identify qualitative and quantitative evaluation signals",
+            "Align evaluation criteria with development intent",
+            "Generate evaluation signals by using automated scanning tools"
+          ]
+        },
+        {
+          "group": "Analyze agent failures and identify root causes",
+          "items": [
+            "Identify failures by using logs, plans, traces, outputs, and workflow artifacts",
+            "Classify root causes, including reasoning errors, tool misuse, and context or environment issues"
+          ]
+        },
+        {
+          "group": "Tune agent behavior based on evaluation results",
+          "items": [
+            "Revise instructions, workflows, or constraints",
+            "Refine memory usage",
+            "Refine tool usage and tool access"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "title": "Orchestrate multi-agent coordination",
+      "weight": "15–20%",
+      "weightMid": 17.5,
+      "objectives": [
+        {
+          "group": "Operate and manage multi-agent workflows",
+          "items": [
+            "Apply an orchestration pattern to coordinate multiple agents",
+            "Configure agent isolation for parallel execution",
+            "Detect and resolve agent conflicts (overlapping changes, duplicated effort, contradictory outputs)"
+          ]
+        },
+        {
+          "group": "Configure observability for multi-agent behavior",
+          "items": [
+            "Produce artifacts suitable for review and audit",
+            "Document key decisions, handoffs, and outcomes across agents",
+            "Perform post-hoc analysis of multi-agent behavior"
+          ]
+        },
+        {
+          "group": "Detect and respond to multi-agent failures and degraded behavior",
+          "items": [
+            "Identify failed, partial, or stalled agent executions",
+            "Respond to degraded behavior or coordination across agents",
+            "Implement recovery patterns, including rollback and human-in-the-loop"
+          ]
+        },
+        {
+          "group": "Manage the lifecycle of agents within multi-agent workflows",
+          "items": [
+            "Add agents to existing multi-agent workflows",
+            "Update, reconfigure, or replace agents without disrupting active workflows",
+            "Retire agents while preserving auditability and workflow continuity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "title": "Implement guardrails and accountability",
+      "weight": "10–15%",
+      "weightMid": 12.5,
+      "objectives": [
+        {
+          "group": "Define autonomy levels",
+          "items": [
+            "Classify agent actions by operational, security, and compliance risk",
+            "Assign autonomy levels that maximize delivery speed while staying compliant with security and Responsible AI standards"
+          ]
+        },
+        {
+          "group": "Implement guardrails and human-in-the-loop workflows",
+          "items": [
+            "Identify the subset of actions that require human judgment",
+            "Block actions that violate security, compliance, or Responsible AI policies",
+            "Scope permissions and execution contexts to enforce least privilege",
+            "Require explicit authorization or controlled paths for irreversible or compliance-sensitive changes",
+            "Preserve execution velocity by minimizing approvals that do not materially reduce risk"
+          ]
+        }
+      ]
+    }
+  ]
+}

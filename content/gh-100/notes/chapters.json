@@ -1,0 +1,249 @@
+{
+  "chapters": [
+    {
+      "id": "d1",
+      "domain": "d1",
+      "title": "Manage GitHub identities and access",
+      "file": "01-manage-github-identities-and-access.md",
+      "summary": "EMU vs personal accounts, SAML/OIDC and 2FA, SCIM vs team sync, enterprise/org/repository roles, enterprise teams and access audits.",
+      "docs": [
+        {
+          "title": "About Enterprise Managed Users",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/enterprise-managed-users",
+          "note": "IdP-managed lifecycle, partner IdPs, restrictions"
+        },
+        {
+          "title": "About SAML for enterprise IAM",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/understanding-iam-for-enterprises/about-saml-for-enterprise-iam",
+          "note": "Enterprise vs org SAML, SCIM limits, supported IdPs"
+        },
+        {
+          "title": "About support for your IdP's Conditional Access Policy",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/configuring-authentication-for-enterprise-managed-users/about-support-for-your-idps-conditional-access-policy",
+          "note": "OIDC with Entra ID, CAP IP conditions"
+        },
+        {
+          "title": "Enforcing policies for security settings in your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-security-settings-in-your-enterprise",
+          "note": "Require 2FA / secure 2FA, SSH certificate authorities"
+        },
+        {
+          "title": "About SCIM for organizations",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-saml-single-sign-on-for-your-organization/about-scim-for-organizations",
+          "note": "Org-level provisioning for personal accounts"
+        },
+        {
+          "title": "Managing team synchronization for your organization",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-saml-single-sign-on-for-your-organization/managing-team-synchronization-for-your-organization",
+          "note": "Entra ID/Okta group sync, limits"
+        },
+        {
+          "title": "Roles in an organization",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization",
+          "note": "Owner, security manager, App manager, collaborators"
+        },
+        {
+          "title": "Teams in an enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-fundamentals/teams-in-an-enterprise",
+          "note": "Enterprise teams capabilities and limits"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "domain": "d2",
+      "title": "Administer GitHub Enterprise environment",
+      "file": "02-administer-github-enterprise-environment.md",
+      "summary": "Admin vs GitHub Support, GHES diagnostics and support bundles, standards for branches/reviews/releases, deployment options and licensing models.",
+      "docs": [
+        {
+          "title": "About GitHub Support",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/support/learning-about-github-support/about-github-support",
+          "note": "Scope of support, entitlements, Premium Support"
+        },
+        {
+          "title": "Providing data to GitHub Support",
+          "url": "https://docs.github.com/en/enterprise-server@latest/support/contacting-github-support/providing-data-to-github-support",
+          "note": "ghe-diagnostics, ghe-support-bundle, extended bundles"
+        },
+        {
+          "title": "About GitHub Enterprise Cloud with data residency",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/about-github-enterprise-cloud-with-data-residency",
+          "note": "GHE.com regions, EMU requirement"
+        },
+        {
+          "title": "About GitHub Enterprise Server",
+          "url": "https://docs.github.com/en/enterprise-server@latest/admin/overview/about-github-enterprise-server",
+          "note": "Self-hosted appliance, platforms, backups"
+        },
+        {
+          "title": "Billing for GitHub Enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/enterprise-billing/billing-for-enterprises",
+          "note": "Usage-based vs volume licensing"
+        },
+        {
+          "title": "Combined GitHub Enterprise cloud and server use",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/enterprise-billing/combined-enterprise-use",
+          "note": "Unique-user licensing and license sync"
+        },
+        {
+          "title": "People who consume a license in an organization",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/reference/github-license-users",
+          "note": "Who is billed and who is not"
+        },
+        {
+          "title": "About code owners",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners",
+          "note": "CODEOWNERS location, syntax, required reviews"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "domain": "d3",
+      "title": "Implement secure software development and compliance",
+      "file": "03-implement-secure-software-development-and-compliance.md",
+      "summary": "Enterprise/org policies, rulesets, IP allow lists and audit logs, secret scanning, CodeQL and Dependabot, response plans, PATs, rate limits and app governance.",
+      "docs": [
+        {
+          "title": "Enterprise policies",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/security-and-compliance/enterprise-policies",
+          "note": "Enforced vs delegated policies"
+        },
+        {
+          "title": "About rulesets",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets",
+          "note": "Layering, statuses, bypass, push rulesets"
+        },
+        {
+          "title": "Audit log for an enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/security-and-compliance/audit-log-for-an-enterprise",
+          "note": "Retention, event naming, access"
+        },
+        {
+          "title": "Push protection",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/code-security/concepts/secret-security/push-protection",
+          "note": "Blocking secrets, bypass reasons"
+        },
+        {
+          "title": "Code scanning setup types",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/code-security/concepts/code-scanning/setup-types",
+          "note": "CodeQL default vs advanced setup"
+        },
+        {
+          "title": "Dependabot alerts",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/code-security/concepts/supply-chain-security/dependabot-alerts",
+          "note": "When alerts are raised, who can enable"
+        },
+        {
+          "title": "Enforcing policies for personal access tokens in your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-personal-access-tokens-in-your-enterprise",
+          "note": "Restrict tokens, approval, max lifetime"
+        },
+        {
+          "title": "Differences between GitHub Apps and OAuth apps",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
+          "note": "Permissions, tokens, webhooks"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "domain": "d4",
+      "title": "Manage GitHub Actions",
+      "file": "04-manage-github-actions.md",
+      "summary": "Sharing and governing actions and reusable workflows, runner types and groups, IP allow lists and Azure private networking, runner troubleshooting, secrets and OIDC.",
+      "docs": [
+        {
+          "title": "Enforcing policies for GitHub Actions in your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise",
+          "note": "Allowed actions, retention, fork PRs, GITHUB_TOKEN"
+        },
+        {
+          "title": "Reuse workflows",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/reuse-automations/reuse-workflows",
+          "note": "workflow_call, calling syntax, limits"
+        },
+        {
+          "title": "Larger runners",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/concepts/runners/larger-runners",
+          "note": "Static IPs, groups, autoscaling, private networking"
+        },
+        {
+          "title": "Managing access to self-hosted runners using groups",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/manage-runners/self-hosted-runners/manage-access",
+          "note": "Enterprise and org runner groups"
+        },
+        {
+          "title": "About Azure private networking for GitHub-hosted runners in your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/configuring-settings/configuring-private-networking-for-hosted-compute-products/about-azure-private-networking-for-github-hosted-runners-in-your-enterprise",
+          "note": "VNet injection for larger runners"
+        },
+        {
+          "title": "Monitoring and troubleshooting self-hosted runners",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot",
+          "note": "Status, config.sh --check, _diag logs"
+        },
+        {
+          "title": "Secrets (concepts)",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/concepts/security/secrets",
+          "note": "Org, repo and environment secrets"
+        },
+        {
+          "title": "OpenID Connect",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/concepts/security/openid-connect",
+          "note": "Short-lived cloud/vault credentials"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "domain": "d5",
+      "title": "Monitor and optimize GitHub usage",
+      "file": "05-monitor-and-optimize-github-usage.md",
+      "summary": "Audit log and API analysis, admin vs Support duties, adoption and dormancy reports, metered usage reports, budgets and cost centers.",
+      "docs": [
+        {
+          "title": "Streaming the audit log for your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise",
+          "note": "SIEM destinations, API request events"
+        },
+        {
+          "title": "Using the audit log API for your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/using-the-audit-log-api-for-your-enterprise",
+          "note": "read:audit_log, rate limit, Git events"
+        },
+        {
+          "title": "Managing dormant users",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-accounts-and-repositories/managing-users-in-your-enterprise/managing-dormant-users",
+          "note": "30-day rule, counted activities, report"
+        },
+        {
+          "title": "Gathering insights on your spending",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/tutorials/gather-insights",
+          "note": "Metered usage and license usage reports"
+        },
+        {
+          "title": "GitHub Actions billing",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/product-billing/github-actions",
+          "note": "Included compute usage, storage, rates"
+        },
+        {
+          "title": "Setting up budgets to control spending on metered products",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/how-tos/set-up-budgets",
+          "note": "Budget types, scopes, alerts, stop usage"
+        },
+        {
+          "title": "Using cost centers to allocate costs to business units",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/billing/how-tos/products/use-cost-centers",
+          "note": "Attribute spend to business units"
+        },
+        {
+          "title": "Viewing GitHub Actions metrics for your organization",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/collaborating-with-groups-in-organizations/viewing-github-actions-metrics-for-your-organization",
+          "note": "Usage and performance metrics"
+        }
+      ]
+    }
+  ]
+}

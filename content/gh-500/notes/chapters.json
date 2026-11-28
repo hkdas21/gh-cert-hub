@@ -1,0 +1,288 @@
+{
+  "chapters": [
+    {
+      "id": "d1",
+      "domain": "d1",
+      "title": "Describe GitHub Security suites, features, and ecosystem",
+      "file": "01-github-security-suites-features-and-ecosystem.md",
+      "summary": "Secret Protection vs. Code Security vs. free supply chain features, security overview, secure SDLC strategies, alert types and who owns them.",
+      "docs": [
+        {
+          "title": "About GitHub Advanced Security",
+          "url": "https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security",
+          "note": "Secret Protection and Code Security feature lists, public-repo availability"
+        },
+        {
+          "title": "GitHub security features",
+          "url": "https://docs.github.com/en/code-security/getting-started/github-security-features",
+          "note": "Free vs. Secret Protection vs. Code Security, feature by feature"
+        },
+        {
+          "title": "Security overview",
+          "url": "https://docs.github.com/en/code-security/concepts/security-at-scale/security-overview",
+          "note": "Overview, Risk, Coverage, Campaigns and other views; who sees what"
+        },
+        {
+          "title": "About secret scanning alerts",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/about-alerts",
+          "note": "User, push protection and partner alerts"
+        },
+        {
+          "title": "Code scanning alerts",
+          "url": "https://docs.github.com/en/code-security/concepts/code-scanning/code-scanning-alerts",
+          "note": "Alert details, severity and security severity"
+        },
+        {
+          "title": "About security campaigns",
+          "url": "https://docs.github.com/en/code-security/concepts/security-at-scale/about-security-campaigns",
+          "note": "Remediating security debt with developers"
+        },
+        {
+          "title": "Managing security managers in your organization",
+          "url": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization",
+          "note": "Security manager permissions"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "domain": "d2",
+      "title": "Configure and use Secret Protection",
+      "file": "02-configure-and-use-secret-protection.md",
+      "summary": "Enabling secret scanning, push protection and validity checks, the alert lifecycle and remediation, delegated bypass, alert recipients, exclusions and custom patterns.",
+      "docs": [
+        {
+          "title": "Secret scanning",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning",
+          "note": "What is scanned and availability by repository type"
+        },
+        {
+          "title": "Push protection",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection",
+          "note": "Repositories vs. users, bypass reasons and resulting alerts"
+        },
+        {
+          "title": "Validity checks",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/validity-checks",
+          "note": "Active/inactive/unknown and extended metadata"
+        },
+        {
+          "title": "Delegated bypass for push protection",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/delegated-bypass",
+          "note": "Bypass list, exemptions, 7-day requests"
+        },
+        {
+          "title": "Resolving alerts from secret scanning",
+          "url": "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-secret-scanning-alerts/resolving-alerts",
+          "note": "Remediation steps and closing alerts"
+        },
+        {
+          "title": "Monitoring alerts from secret scanning",
+          "url": "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-secret-scanning-alerts/monitoring-alerts",
+          "note": "Who is notified for incremental and historical scans"
+        },
+        {
+          "title": "Custom patterns reference",
+          "url": "https://docs.github.com/en/code-security/reference/secret-security/custom-patterns",
+          "note": "Hyperscan syntax, before/after secret, limits"
+        },
+        {
+          "title": "Excluding folders and files from secret scanning",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/code-security/how-tos/secure-your-secrets/customize-leak-detection/exclude-folders-and-files",
+          "note": "secret_scanning.yml paths-ignore"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "domain": "d3",
+      "title": "Configure and use supply chain security",
+      "file": "03-configure-and-use-supply-chain-security.md",
+      "summary": "Dependency graph and SBOMs, Dependabot alerts and EPSS-based prioritization, security and version updates, auto-triage rules, dependency review and dependabot.yml rules.",
+      "docs": [
+        {
+          "title": "Dependency graph",
+          "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-graph",
+          "note": "How the graph is built; dependents; SBOM"
+        },
+        {
+          "title": "Dependabot alerts",
+          "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-alerts",
+          "note": "When alerts fire, prioritization signals, notifications"
+        },
+        {
+          "title": "Dependabot security updates",
+          "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates",
+          "note": "Prerequisites, grouped security updates"
+        },
+        {
+          "title": "Dependabot auto-triage rules",
+          "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-auto-triage-rules",
+          "note": "GitHub presets vs. custom rules, auto-dismiss"
+        },
+        {
+          "title": "Dependency review",
+          "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review",
+          "note": "Pre-merge review and the dependency review action"
+        },
+        {
+          "title": "Configuring the dependency review action",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-dependency-review-action",
+          "note": "fail-on-severity, licenses, scopes, allow-ghsas"
+        },
+        {
+          "title": "Dependabot options reference",
+          "url": "https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference",
+          "note": "groups, ignore, allow, cooldown, target-branch"
+        },
+        {
+          "title": "Exporting a software bill of materials",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/establish-provenance-and-integrity/export-dependencies-as-sbom",
+          "note": "SPDX export via UI, REST and Actions"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "domain": "d4",
+      "title": "Configure and use Code Security",
+      "file": "04-configure-and-use-code-security.md",
+      "summary": "CodeQL default vs. advanced setup, third-party SARIF, workflow triggers and language matrices, data-flow alerts, Copilot Autofix, dismissal, customization and troubleshooting.",
+      "docs": [
+        {
+          "title": "About setup types for code scanning",
+          "url": "https://docs.github.com/en/code-security/concepts/code-scanning/setup-types",
+          "note": "Default vs. advanced setup, external CI"
+        },
+        {
+          "title": "Workflow configuration options for code scanning",
+          "url": "https://docs.github.com/en/code-security/reference/code-scanning/workflow-configuration-options",
+          "note": "Triggers, matrix, category, queries, config file"
+        },
+        {
+          "title": "CodeQL code scanning for compiled languages",
+          "url": "https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/manage-your-configuration/codeql-for-compiled-languages",
+          "note": "Build modes none, autobuild, manual"
+        },
+        {
+          "title": "About SARIF files for code scanning",
+          "url": "https://docs.github.com/en/code-security/concepts/code-scanning/sarif-files",
+          "note": "SARIF 2.1.0 and upload methods"
+        },
+        {
+          "title": "Uploading a SARIF file to GitHub",
+          "url": "https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file",
+          "note": "upload-sarif, category, multiple files"
+        },
+        {
+          "title": "CodeQL CLI",
+          "url": "https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-cli",
+          "note": "database create/analyze, github upload-results"
+        },
+        {
+          "title": "About autofix for code scanning",
+          "url": "https://docs.github.com/en/code-security/concepts/code-scanning/autofix-for-code-scanning",
+          "note": "Copilot Autofix vs. agentic autofix"
+        },
+        {
+          "title": "Resolving code scanning alerts",
+          "url": "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts",
+          "note": "Fix, dismiss, reopen, stale configurations"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "domain": "d5",
+      "title": "Security operations: best practices, prioritization, and remediation",
+      "file": "05-security-operations-prioritization-and-remediation.md",
+      "summary": "CVE/CWE/GHSA/CVSS/EPSS, remediation workflows, severity rulesets, campaigns and bulk triage, tuning detection, roles and delegated exceptions, shift-left controls.",
+      "docs": [
+        {
+          "title": "GitHub Advisory database",
+          "url": "https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/github-advisory-database",
+          "note": "GHSA IDs, CVSS levels, EPSS, advisory types"
+        },
+        {
+          "title": "Repository security advisories",
+          "url": "https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/repository-security-advisories",
+          "note": "Private fixes, CVE requests, publication"
+        },
+        {
+          "title": "About security campaigns",
+          "url": "https://docs.github.com/en/code-security/concepts/security-at-scale/about-security-campaigns",
+          "note": "Code vs. secret campaigns, assignment, Autofix"
+        },
+        {
+          "title": "Code scanning merge protection",
+          "url": "https://docs.github.com/en/code-security/concepts/code-scanning/merge-protection",
+          "note": "Rulesets that block merges by severity"
+        },
+        {
+          "title": "Delegated alert dismissal",
+          "url": "https://docs.github.com/en/code-security/concepts/security-at-scale/delegated-alert-dismissal",
+          "note": "Dismissal requests and reviewers"
+        },
+        {
+          "title": "CodeQL query suites",
+          "url": "https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-query-suites",
+          "note": "default, security-extended, security-and-quality"
+        },
+        {
+          "title": "Prioritizing Dependabot alerts using metrics",
+          "url": "https://docs.github.com/en/code-security/tutorials/manage-security-alerts/prioritizing-dependabot-alerts-using-metrics",
+          "note": "Severity, EPSS, scope, relationship"
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "domain": "d6",
+      "title": "GitHub Security suites administration",
+      "file": "06-github-security-suites-administration.md",
+      "summary": "Enabling features at enterprise/org/repo level, GHEC vs. GHES, security configurations and inheritance, policies and roles, CodeQL at scale, APIs and webhooks.",
+      "docs": [
+        {
+          "title": "Enabling security features at scale",
+          "url": "https://docs.github.com/en/code-security/concepts/security-at-scale/organization-security",
+          "note": "Security configurations vs. global settings"
+        },
+        {
+          "title": "Creating a custom security configuration",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-organization-security/establish-complete-coverage/create-custom-configuration",
+          "note": "Every setting in a configuration"
+        },
+        {
+          "title": "Applying a custom security configuration",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-organization-security/establish-complete-coverage/apply-custom-configuration",
+          "note": "Defaults, enforcement, archived and transferred repos"
+        },
+        {
+          "title": "Configuring default setup for code scanning at scale",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-organization-security/configure-specific-tools/code-scanning-at-scale",
+          "note": "Eligibility and org-wide customization"
+        },
+        {
+          "title": "Enforcing policies for code security and analysis for your enterprise",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-code-security-and-analysis-for-your-enterprise",
+          "note": "Enterprise Advanced Security policies"
+        },
+        {
+          "title": "REST API endpoints for security configurations",
+          "url": "https://docs.github.com/en/rest/code-security/configurations",
+          "note": "Create, attach, set defaults"
+        },
+        {
+          "title": "Enabling Dependabot for your enterprise (GHES)",
+          "url": "https://docs.github.com/en/enterprise-server@latest/admin/configuring-settings/configuring-github-connect/enabling-dependabot-for-your-enterprise",
+          "note": "GitHub Connect, hourly advisory sync, self-hosted runners"
+        },
+        {
+          "title": "Webhook events and payloads",
+          "url": "https://docs.github.com/en/webhooks/webhook-events-and-payloads#code_scanning_alert",
+          "note": "code_scanning_alert, secret_scanning_alert, dependabot_alert"
+        }
+      ]
+    }
+  ]
+}

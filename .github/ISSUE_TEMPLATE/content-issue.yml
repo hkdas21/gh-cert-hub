@@ -1,0 +1,30 @@
+name: Content issue
+description: Report an incorrect answer, outdated fact or broken documentation link
+labels: [content]
+body:
+  - type: dropdown
+    id: exam
+    attributes:
+      label: Exam
+      options: [GH-900, GH-100, GH-200, GH-300, GH-500, GH-600]
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options: [Study notes, Flashcard, Quiz question, Mock exam question, Resources, Other]
+    validations:
+      required: true
+  - type: input
+    id: ref
+    attributes:
+      label: Question / card id or chapter
+      placeholder: gh200-x-014
+  - type: textarea
+    id: detail
+    attributes:
+      label: What is wrong, and what does the official documentation say?
+      description: Please include the GitHub Docs or Microsoft Learn link.
+    validations:
+      required: true

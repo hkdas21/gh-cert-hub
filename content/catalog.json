@@ -1,0 +1,68 @@
+{
+  "site": {
+    "title": "GitHub Certification Study Hub",
+    "description": "Study notes, flashcards, quizzes and exam simulations for GitHub certifications."
+  },
+  "exams": [
+    {
+      "code": "GH-900",
+      "slug": "gh-900",
+      "title": "GitHub Foundations",
+      "level": "Beginner",
+      "accent": "#1f883d",
+      "tagline": "Git, repositories, collaboration, Projects, security basics and the GitHub community.",
+      "skillsAsOf": "January 2026",
+      "domainCount": 7
+    },
+    {
+      "code": "GH-100",
+      "slug": "gh-100",
+      "title": "GitHub Administration",
+      "level": "Intermediate",
+      "accent": "#0969da",
+      "tagline": "Identity and access, enterprise environments, compliance, Actions governance and usage monitoring.",
+      "skillsAsOf": "July 2026",
+      "domainCount": 5
+    },
+    {
+      "code": "GH-200",
+      "slug": "gh-200",
+      "title": "GitHub Actions",
+      "level": "Intermediate",
+      "accent": "#8250df",
+      "tagline": "Author, consume, troubleshoot, secure and govern GitHub Actions workflows and custom actions.",
+      "skillsAsOf": "January 2026",
+      "domainCount": 5
+    },
+    {
+      "code": "GH-300",
+      "slug": "gh-300",
+      "title": "GitHub Copilot",
+      "level": "Intermediate",
+      "accent": "#bf3989",
+      "tagline": "Responsible AI, Copilot features and CLI, data flow, prompt engineering, productivity and safeguards.",
+      "skillsAsOf": "August 7, 2026",
+      "domainCount": 6
+    },
+    {
+      "code": "GH-500",
+      "slug": "gh-500",
+      "title": "GitHub Advanced Security",
+      "level": "Intermediate",
+      "accent": "#cf222e",
+      "tagline": "Secret Protection, Code Security (CodeQL), supply chain security, security operations and rollout at scale.",
+      "skillsAsOf": "July 2026",
+      "domainCount": 6
+    },
+    {
+      "code": "GH-600",
+      "slug": "gh-600",
+      "title": "Developing in Agentic AI Systems",
+      "level": "Advanced",
+      "accent": "#bc4c00",
+      "tagline": "Agent architecture, tools and MCP, memory and state, evaluation, multi-agent orchestration and guardrails.",
+      "skillsAsOf": "May 2026",
+      "domainCount": 6
+    }
+  ]
+}

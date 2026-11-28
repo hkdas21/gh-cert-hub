@@ -1,0 +1,288 @@
+{
+  "chapters": [
+    {
+      "id": "d1",
+      "domain": "d1",
+      "title": "Prepare agent architecture and SDLC processes",
+      "file": "01-prepare-agent-architecture-and-sdlc-processes.md",
+      "summary": "Where agents fit in the issue → branch → PR → checks → review flow, task contracts, plan-before-act boundaries and choosing the degree of autonomy.",
+      "docs": [
+        {
+          "title": "Risks and mitigations for Copilot cloud agent",
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations",
+          "note": "One branch, draft PRs, no self-approval, workflow approval"
+        },
+        {
+          "title": "Starting GitHub Copilot sessions",
+          "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/start-copilot-sessions",
+          "note": "Issues, agents tab, CLI, IDEs and integrations as entry points"
+        },
+        {
+          "title": "Managing agent sessions",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents",
+          "note": "Session logs, steering, Stop session, archiving"
+        },
+        {
+          "title": "Review output from Copilot: workflow runs",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output#manage-github-actions-workflow-runs",
+          "note": "Approve and run workflows; approval counting"
+        },
+        {
+          "title": "Copilot CLI command reference: options",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#command-line-options",
+          "note": "--plan, --mode, --autopilot, --share"
+        },
+        {
+          "title": "Using autopilot mode in Copilot CLI",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/use-autopilot-mode#comparing-autopilot-mode---allow-all-and---no-ask-user",
+          "note": "Autopilot vs --allow-all vs --no-ask-user"
+        },
+        {
+          "title": "Deployments and environments: required reviewers",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments#required-reviewers",
+          "note": "Hold an implementing job until a human approves"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "domain": "d2",
+      "title": "Implement tool use and environment interaction",
+      "file": "02-implement-tool-use-and-environment-interaction.md",
+      "summary": "Custom agent tools and aliases, MCP configuration and governance, execution contexts, copilot-setup-steps, CI invocation and safe error handling.",
+      "docs": [
+        {
+          "title": "Custom agents configuration",
+          "url": "https://docs.github.com/en/copilot/reference/custom-agents-configuration#yaml-frontmatter-properties",
+          "note": "Frontmatter, tools, aliases, mcp-servers"
+        },
+        {
+          "title": "Configure MCP servers for your repository",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers#writing-a-json-configuration-for-mcp-servers",
+          "note": "mcpServers JSON, COPILOT_MCP_ secrets, GitHub MCP server"
+        },
+        {
+          "title": "Configure the development environment (copilot-setup-steps)",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment",
+          "note": "Job name, honored keys, runners, failure behavior"
+        },
+        {
+          "title": "Customizing or disabling the firewall for Copilot",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall",
+          "note": "Recommended and custom allowlists, limitations"
+        },
+        {
+          "title": "Restrict MCP server access to a custom registry",
+          "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/restrict-based-on-registry",
+          "note": "Registry URL, Allow all vs Registry only"
+        },
+        {
+          "title": "Configuring an MCP server allowlist for your enterprise",
+          "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist",
+          "note": "allowedMcpServers / deniedMcpServers evaluation"
+        },
+        {
+          "title": "Automating tasks with Copilot CLI and GitHub Actions",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions",
+          "note": "copilot -p, --allow-tool, --no-ask-user, tokens"
+        },
+        {
+          "title": "Delegating tasks to Copilot from the CLI",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/delegate-tasks-to-cca",
+          "note": "/delegate and & prefix → branch + draft PR"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "domain": "d3",
+      "title": "Manage memory, state, and execution",
+      "file": "03-manage-memory-state-and-execution.md",
+      "summary": "Short-term, long-term and external memory; Copilot Memory expiry; CLI session state and resume; drift detection; resolving conflicting and stale context.",
+      "docs": [
+        {
+          "title": "About GitHub Copilot Memory",
+          "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory#how-memories-are-reinforced-and-retired",
+          "note": "Repository facts vs user preferences, 90-day expiry, validation"
+        },
+        {
+          "title": "Copilot CLI configuration directory",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference",
+          "note": "session-state/<id>/events.jsonl, logs, settings.json, COPILOT_HOME"
+        },
+        {
+          "title": "Copilot CLI command reference: options",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#command-line-options",
+          "note": "--resume, --continue, --name, /session, /compact"
+        },
+        {
+          "title": "Adding repository custom instructions",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions#creating-path-specific-custom-instructions",
+          "note": "applyTo, excludeAgent, AGENTS.md precedence"
+        },
+        {
+          "title": "Agent skills",
+          "url": "https://docs.github.com/en/copilot/concepts/customizations/agent-skills#how-copilot-uses-agent-skills",
+          "note": "Skills load only when relevant"
+        },
+        {
+          "title": "Copilot hooks reference",
+          "url": "https://docs.github.com/en/copilot/reference/hooks-reference",
+          "note": "sessionStart additionalContext, agentStop block"
+        },
+        {
+          "title": "Custom agents configuration: versioning",
+          "url": "https://docs.github.com/en/copilot/reference/custom-agents-configuration#versioning",
+          "note": "Latest profile on the branch; PR keeps its version"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "domain": "d4",
+      "title": "Perform evaluation, error analysis, and tuning",
+      "file": "04-perform-evaluation-error-analysis-and-tuning.md",
+      "summary": "Turning intent into measurable signals, finding evidence in session logs and workflows, classifying root causes and choosing the right tuning lever.",
+      "docs": [
+        {
+          "title": "Risks and mitigations for Copilot cloud agent",
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations",
+          "note": "Built-in CodeQL, dependency, secret scanning and code review validation"
+        },
+        {
+          "title": "Troubleshooting Copilot cloud agent",
+          "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/troubleshoot-cloud-agent",
+          "note": "Stuck sessions, unanswered comments, retries"
+        },
+        {
+          "title": "Configure MCP servers: validating your configuration",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers#validating-your-mcp-configuration",
+          "note": "View session → Start MCP Servers"
+        },
+        {
+          "title": "Customizing or disabling the firewall for Copilot",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall",
+          "note": "Blocked-request warnings and coverage limits"
+        },
+        {
+          "title": "Available rules for rulesets",
+          "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets",
+          "note": "Required status checks, Require code scanning results"
+        },
+        {
+          "title": "Code scanning",
+          "url": "https://docs.github.com/en/code-security/concepts/code-scanning/code-scanning",
+          "note": "CodeQL and SARIF signals"
+        },
+        {
+          "title": "Push protection",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection",
+          "note": "Blocks secrets before they land"
+        },
+        {
+          "title": "Dependency review",
+          "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review",
+          "note": "Fails PRs that add vulnerable dependencies"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "domain": "d5",
+      "title": "Orchestrate multi-agent coordination",
+      "file": "05-orchestrate-multi-agent-coordination.md",
+      "summary": "Coordinator, fan-out, pipeline and matrix patterns; isolation and concurrency; hand-off artifacts; failure recovery and agent lifecycle.",
+      "docs": [
+        {
+          "title": "Delegating and parallelizing work with agents",
+          "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/delegating-and-parallelizing-work-with-agents",
+          "note": "/fleet orchestration and trade-offs"
+        },
+        {
+          "title": "Speeding up task completion with /fleet",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion",
+          "note": "--fleet, /tasks, plan → autopilot + fleet"
+        },
+        {
+          "title": "Workflow syntax: concurrency",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#concurrency",
+          "note": "group, cancel-in-progress, queue"
+        },
+        {
+          "title": "Control the concurrency of workflows and jobs",
+          "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency#example-queueing-multiple-pending-runs",
+          "note": "queue: max vs cancel-in-progress; head_ref fallback"
+        },
+        {
+          "title": "Workflow syntax: strategy.fail-fast",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstrategyfail-fast",
+          "note": "Matrix fan-out and failure behavior"
+        },
+        {
+          "title": "Store and share data with workflow artifacts",
+          "url": "https://docs.github.com/en/actions/tutorials/store-and-share-data",
+          "note": "upload/download artifacts for hand-offs"
+        },
+        {
+          "title": "Workflow commands: adding a job summary",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#adding-a-job-summary",
+          "note": "$GITHUB_STEP_SUMMARY and $GITHUB_OUTPUT"
+        },
+        {
+          "title": "Custom agents configuration: processing and versioning",
+          "url": "https://docs.github.com/en/copilot/reference/custom-agents-configuration#processing-of-custom-agents",
+          "note": "Precedence, deduplication, versioning"
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "domain": "d6",
+      "title": "Implement guardrails and accountability",
+      "file": "06-implement-guardrails-and-accountability.md",
+      "summary": "Risk-based autonomy levels, layered guardrails (tools, hooks, rulesets, environments), least privilege, velocity-preserving approvals and audit evidence.",
+      "docs": [
+        {
+          "title": "Copilot hooks reference: preToolUse decision control",
+          "url": "https://docs.github.com/en/copilot/reference/hooks-reference#pretooluse-decision-control",
+          "note": "allow/deny/ask, matcher, fail semantics"
+        },
+        {
+          "title": "Hooks for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/concepts/customizations/hooks",
+          "note": "Where hooks run and file format"
+        },
+        {
+          "title": "Customize agent workflows with hooks (cloud agent)",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/use-hooks",
+          "note": "Default branch, Linux, bash-only"
+        },
+        {
+          "title": "Risks and mitigations for Copilot cloud agent",
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations#copilot-cloud-agent-can-push-code-changes-to-your-repository",
+          "note": "Built-in protections"
+        },
+        {
+          "title": "About rulesets",
+          "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets",
+          "note": "Bypass lists, layering, enforcement status"
+        },
+        {
+          "title": "Deployments and environments: required reviewers",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments#required-reviewers",
+          "note": "Controlled path for irreversible changes"
+        },
+        {
+          "title": "Audit log events for agents",
+          "url": "https://docs.github.com/en/copilot/reference/enterprise-administrators/agentic-audit-log-events",
+          "note": "actor:Copilot, actor_is_agent, agent_session_id"
+        },
+        {
+          "title": "Audit log events for your organization",
+          "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization#copilot",
+          "note": "copilot.swe_agent_* and artifact.destroy events"
+        }
+      ]
+    }
+  ]
+}
